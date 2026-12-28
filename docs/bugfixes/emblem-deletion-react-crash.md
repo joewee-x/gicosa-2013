@@ -51,4 +51,4 @@ The shared header and footer already used Cloudinary; they were not the cause of
 ## Git
 
 - The local deletion of `src/assets/images/gicosa.jpg` was present before the fix and is not included in the fix commit.
-- Fix commit hash: to be recorded after commit creation.
+- Fix commit hash: `aeb7febfa5b1d4823fcc200196b8fc555a8c6217`.

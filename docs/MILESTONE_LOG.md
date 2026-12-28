@@ -198,7 +198,7 @@ Recreate the reference homepage composition at `/` using the GICOSA green/yellow
 ## Focused Bugfix — Deleted Local Emblem Imports
 
 - **Status:** **VERIFIED**
-- **Fix Commit:** To be recorded after the fix commit is created.
+- **Fix Commit:** `aeb7febfa5b1d4823fcc200196b8fc555a8c6217`
 - **Report:** [docs/bugfixes/emblem-deletion-react-crash.md](./bugfixes/emblem-deletion-react-crash.md)
 
 ### Root Cause and Changes

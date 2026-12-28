@@ -20,6 +20,8 @@
 
 **Focused bugfix:** Removed the homepage's broken imports of the deleted local emblem, added explicit Cloudinary-load fallbacks, and verified the app build and browser behavior. See [docs/bugfixes/emblem-deletion-react-crash.md](./docs/bugfixes/emblem-deletion-react-crash.md).
 
+Fix commit: `aeb7febfa5b1d4823fcc200196b8fc555a8c6217`.
+
 Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional branding`).
 
 ## Milestone Summary
