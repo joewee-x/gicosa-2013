@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import HeroSection from './HeroSection.jsx';
 import HighlightsStrip from './HighlightsStrip.jsx';
 import FoundationSection from './FoundationSection.jsx';
-import LegacySection from './LegacySection.jsx';
+import PrincipalSection from './PrincipalSection.jsx';
+import PresidentSection from './PresidentSection.jsx';
 import MissionVisionSection from './MissionVisionSection.jsx';
 import NetworkSection from './NetworkSection.jsx';
 import ArchivesSection from './ArchivesSection.jsx';
@@ -19,7 +20,8 @@ function HomePage() {
       <HeroSection />
       <HighlightsStrip />
       <FoundationSection />
-      <LegacySection />
+      <PrincipalSection />
+      <PresidentSection />
       <MissionVisionSection />
       <NetworkSection />
       <ArchivesSection />

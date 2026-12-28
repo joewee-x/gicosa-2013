@@ -16,11 +16,12 @@ Replace the `/` placeholder with a complete responsive homepage that follows the
 1. Hero: headline, description, About and Members CTAs, official emblem visual
 2. Highlights strip: Set, community, network, and purpose labels
 3. Foundation: neutral institutional overview
-4. Institutional identity: emblem and official identity card
-5. Mission/Vision: two editorial cards
-6. Community network: Members, Executives, Archives, and Businesses links
-7. Archives: placeholder archive grid and Gallery route CTA
-8. Gatherings: pending-announcement placeholder
+4. Principal’s Desk: picture placeholder and official speech placeholder
+5. President’s Desk: separate picture placeholder and official speech placeholder
+6. Mission/Vision: two editorial cards
+7. Community network: Members, Executives, Archives, and Businesses links
+8. Archives: placeholder archive grid and Gallery route CTA
+9. Gatherings: pending-announcement placeholder
 
 ## 3. Components Created
 
@@ -146,6 +147,7 @@ Viewport h1 verification:
 - Association history, leadership names, official statistics, testimonials, school photography, event dates, and announcement copy were not supplied.
 - The homepage does not claim those values or use them as facts.
 - Archive and gathering areas are intentionally placeholders.
+- The principal and president sections intentionally use portrait and speech placeholders until approved assets and copy are supplied.
 
 ## 13. Outstanding Work
 

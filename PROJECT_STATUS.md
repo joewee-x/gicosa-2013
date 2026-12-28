@@ -60,6 +60,7 @@ The `/` route now renders a responsive GICOSA homepage with hero, highlights, fo
   - Centralized primary and footer navigation data in `src/data/navigation.js`.
   - Homepage data centralized in `src/data/home.js`.
   - Homepage sections implemented in `src/components/home/`.
+  - Separate principal and president leadership sections use replaceable portrait and speech placeholders.
   - Official emblem asset used in the shared brand lockup: `src/assets/images/gicosa.jpg`.
   - Global institutional palette: green `#036632`, yellow `#FBE230`, dark green `#024B25`, light green `#EAF4ED`, pale yellow `#FFF9D9`, neutral `#F8F9F6`, text `#202820`, muted `#68736B`, border `#E1E8E1`.
   - Fixed `96px` public navbar with scroll-triggered glass state.

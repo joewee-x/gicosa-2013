@@ -20,11 +20,21 @@ export const HOME_CONTENT = {
     placeholder:
       'Detailed association history and approved institutional copy will appear here.',
   },
-  leadership: {
-    eyebrow: 'Institutional Identity',
-    title: 'Pride in our emblem and heritage.',
+  principal: {
+    eyebrow: "From the Principal's Desk",
+    title: 'Message from the Principal',
+    name: 'Principal',
+    role: 'COCIN Comprehensive College, Gindiri',
+    speech:
+      'The principal’s official message will appear here once approved.',
+  },
+  president: {
+    eyebrow: "From the President's Desk",
+    title: 'Message from the President',
+    name: 'President',
+    role: 'GICOSA Set 2013',
     description:
-      'The COCIN Comprehensive College, Gindiri emblem is the visual reference for the GICOSA Set 2013 community.',
+      'The president’s official message will appear here once approved.',
   },
   mission: [
     {
