@@ -14,6 +14,7 @@ function CloudinaryImage({
   priority = false,
   loading,
   className,
+  fallback = null,
   onLoad,
   onError,
   ...props
@@ -34,7 +35,7 @@ function CloudinaryImage({
         });
 
   if (!resolvedSrc || failed) {
-    return null;
+    return fallback;
   }
 
   return (

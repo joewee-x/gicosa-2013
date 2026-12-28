@@ -195,6 +195,30 @@ Recreate the reference homepage composition at `/` using the GICOSA green/yellow
 
 ---
 
+## Focused Bugfix — Deleted Local Emblem Imports
+
+- **Status:** **VERIFIED**
+- **Fix Commit:** To be recorded after the fix commit is created.
+- **Report:** [docs/bugfixes/emblem-deletion-react-crash.md](./bugfixes/emblem-deletion-react-crash.md)
+
+### Root Cause and Changes
+- `src/assets/images/gicosa.jpg` was deleted from the working tree, but `HeroSection.jsx` and `FoundationSection.jsx` still imported that path. Vite failed production build with two `UNRESOLVED_IMPORT` errors before React could mount.
+- Replaced both local imports with the existing `IMAGES.branding.emblem` configuration and `CloudinaryImage`.
+- Added a reusable `fallback` prop to `CloudinaryImage`; the shared header/footer and homepage emblem placements render clear accessible fallback content if delivery fails.
+- Updated image metadata with the verified source dimensions (`1061 × 1024`) and descriptive alt text.
+
+### Verification
+- `npm run build`: **PASSED**.
+- Vite development server started at `http://127.0.0.1:5174/`; all 12 registered routes and the not-found route rendered in-browser.
+- Cloudinary returned HTTP `200` (`image/jpeg`); all 4 emblem instances loaded at desktop (`1440 × 900`), tablet (`768 × 1024`), and mobile (`390 × 844`), preserving natural dimensions and aspect ratio.
+- No horizontal overflow or browser console errors/failed requests occurred in normal browser verification.
+- Simulated an image request failure by blocking the Cloudinary emblem URL; header, footer, hero, and foundation fallbacks displayed as expected. The resulting network errors were intentional in this failure-path test.
+
+### Working-Tree Note
+- The local emblem deletion was present before implementation and remains a user-owned unstaged change; it was not restored or included in the fix commit.
+
+---
+
 ## Upcoming Milestones (Not Started)
 
 - **Milestone 04:** Homepage Implementation — **COMPLETE**

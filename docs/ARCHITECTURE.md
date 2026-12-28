@@ -4,7 +4,7 @@ This document clearly separates what **currently exists** in the repository from
 
 ## 1. Current Architecture (Implemented)
 
-At the end of Milestone 03, the application is a React + Vite SPA with centralized routing, shared public/auth layouts, responsive navigation, a shared footer, replaceable configuration placeholders, and a global Tailwind CSS v4 design system.
+The application is a React + Vite SPA with centralized routing, shared public/auth layouts, responsive navigation, a shared footer, a homepage, replaceable configuration placeholders, public Cloudinary image delivery, and a global Tailwind CSS v4 design system.
 
 ### Application Flow (Current)
 
@@ -114,9 +114,15 @@ export const APP_ROUTES = [
   - `routes.js` — Route definitions (`path`, `label`, `title`).
   - `navigation.js` — Primary header and footer navigation links.
   - `cloudinary.js` — Cloud name, URL validation, and transformation URL helper.
-  - `images.js` — Centralized branding and future page image references.
+  - `images.js` — Centralized branding and future page image references, including the verified Cloudinary emblem.
   - `siteConfig.js` — Site-wide name (`GICOSA`), milestone tagline (`Milestone 02 — Design System & Visual Tokens`), and placeholder description.
 - **Planned:** Expand `src/data/` with replaceable modules (e.g., `home.js`, `about.js`, `members.js`, `executives.js`, `gallery.js`, `news.js`, `impact.js`, `businesses.js`, `donations.js`, `contact.js`) so no association-specific content is hardcoded in JSX.
+
+### Image Delivery
+
+- Render the official emblem via `IMAGES.branding.emblem` from `src/data/images.js` and `CloudinaryImage` from `src/components/common/CloudinaryImage.jsx`.
+- The verified asset is the Cloudinary Secure URL `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`; the helper and image library are the only configuration source.
+- The former local file `src/assets/images/gicosa.jpg` has been removed. Components must not import it; the Cloudinary component supports a visible fallback when image delivery fails.
 
 ## 5. Styling Architecture
 

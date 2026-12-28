@@ -16,7 +16,9 @@
 
 **Brand update:** The official GICOSA emblem green-and-yellow identity has been applied to the global tokens and shared navigation/footer components.
 
-**Cloudinary infrastructure:** Public image delivery is configured for cloud `ssmu1zpo`. The verified emblem is `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`.
+**Cloudinary infrastructure:** Public image delivery is configured for cloud `ssmu1zpo`. The verified emblem is `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`. Header, footer, homepage hero, and foundation sections read this image through the centralized library; no local emblem file is required.
+
+**Focused bugfix:** Removed the homepage's broken imports of the deleted local emblem, added explicit Cloudinary-load fallbacks, and verified the app build and browser behavior. See [docs/bugfixes/emblem-deletion-react-crash.md](./docs/bugfixes/emblem-deletion-react-crash.md).
 
 Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional branding`).
 
@@ -66,7 +68,7 @@ The `/` route now renders a responsive GICOSA homepage with hero, highlights, fo
   - Homepage data centralized in `src/data/home.js`.
   - Homepage sections implemented in `src/components/home/`.
   - Separate principal and president leadership sections use replaceable portrait and speech placeholders.
-  - Official emblem asset used in the shared brand lockup: `src/assets/images/gicosa.jpg`.
+  - Official emblem delivered via the centralized Cloudinary entry `IMAGES.branding.emblem`; no source import depends on `src/assets/images/gicosa.jpg`.
   - Global institutional palette: green `#036632`, yellow `#FBE230`, dark green `#024B25`, light green `#EAF4ED`, pale yellow `#FFF9D9`, neutral `#F8F9F6`, text `#202820`, muted `#68736B`, border `#E1E8E1`.
   - Fixed `96px` public navbar with scroll-triggered glass state.
   - Accessible mobile drawer with Escape handling and route-selection/body-scroll cleanup.

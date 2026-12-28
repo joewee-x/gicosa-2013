@@ -19,6 +19,15 @@ function BrandLink({ inverse = false }) {
         height={emblem.height}
         priority
         className="h-12 w-12 rounded-xl object-contain"
+        fallback={
+          <span
+            role="img"
+            aria-label="GICOSA emblem unavailable"
+            className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-yellow font-black text-brand-green"
+          >
+            G
+          </span>
+        }
       />
       <span className="leading-none">
         <span className="block text-sm font-black uppercase tracking-wider text-white">

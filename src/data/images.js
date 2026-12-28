@@ -4,9 +4,9 @@ export const IMAGES = {
       publicId: 'gicosa-logo',
       secureUrl:
         'https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg',
-      alt: 'GICOSA school emblem',
-      width: 160,
-      height: 160,
+      alt: 'COCIN Comprehensive College, Gindiri official emblem',
+      width: 1061,
+      height: 1024,
     },
   },
   home: {

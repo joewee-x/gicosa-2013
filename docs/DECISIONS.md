@@ -87,3 +87,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** The project is currently frontend-only and requires a reusable image infrastructure before future page and media implementation.
 - **Alternatives Considered:** Unsigned uploads or frontend secret credentials (rejected due to security risks); member upload implementation (rejected as out of scope without a backend).
 - **Consequences:** Complete Secure URLs remain unchanged, Public IDs generate `f_auto,q_auto,c_limit` URLs, and new assets can be added through the image library. No API secret or upload capability is exposed.
+
+### ADR-015: Centralized Cloudinary Emblem With Load Fallback
+- **Decision:** All shared-layout and homepage emblem instances use `IMAGES.branding.emblem` with `CloudinaryImage`; the removed local `src/assets/images/gicosa.jpg` is not an application dependency.
+- **Reason:** Removing the local emblem exposed unresolved static imports in the homepage hero and foundation sections, preventing Vite from building the application.
+- **Alternatives Considered:** Restore the deleted local asset or duplicate the Cloudinary URL at individual call sites (rejected because the existing public image infrastructure already centralizes the verified asset).
+- **Consequences:** The verified Cloudinary Secure URL is the sole emblem source. `CloudinaryImage` accepts a caller-provided fallback that is rendered after a load failure or invalid source; header, footer, and homepage provide visible accessible fallbacks. Image display still depends on network access to Cloudinary.

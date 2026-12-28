@@ -1,17 +1,30 @@
-import emblem from '../../assets/images/gicosa.jpg';
+import CloudinaryImage from '../common/CloudinaryImage.jsx';
 import { HOME_CONTENT } from '../../data/home.js';
+import { IMAGES } from '../../data/images.js';
 
 function FoundationSection() {
+  const emblem = IMAGES.branding.emblem;
+
   return (
     <section className="section-space bg-brand-neutral">
       <div className="site-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="overflow-hidden rounded-2xl border border-brand-border bg-brand-white p-6 md:p-10">
           <div className="flex aspect-4/5 items-center justify-center rounded-2xl bg-brand-light-green">
-            <img
-              src={emblem}
-              alt="GICOSA institutional emblem"
+            <CloudinaryImage
+              secureUrl={emblem.secureUrl}
+              alt={emblem.alt}
+              width={emblem.width}
+              height={emblem.height}
               className="h-[82%] w-[82%] object-contain"
-              loading="lazy"
+              fallback={
+                <span
+                  role="img"
+                  aria-label="GICOSA emblem unavailable"
+                  className="text-sm font-semibold text-brand-muted"
+                >
+                  Emblem unavailable
+                </span>
+              }
             />
           </div>
         </div>

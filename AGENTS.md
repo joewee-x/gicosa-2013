@@ -17,7 +17,7 @@
 - **Repository / Package:** `gicosa2013-frontend` (display identity is `"GICOSA"` with `"Set 2013"`).
 - **Type:** Frontend-only recreation of an alumni/class association website using React, Vite, JavaScript (ES Modules), and Tailwind CSS v4.
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
-- **Official Brand Palette:** Green `#036632` is primary, yellow `#FBE230` is secondary, and `src/assets/images/gicosa.jpg` is the emblem source of truth.
+- **Official Brand Palette:** Green `#036632` is primary and yellow `#FBE230` is secondary. The official emblem is delivered from Cloudinary through the centralized image library.
 - **Cloudinary:** Public delivery uses cloud name `ssmu1zpo`. Central helper: `src/data/cloudinary.js`; image library: `src/data/images.js`; reusable component: `src/components/common/CloudinaryImage.jsx`. Never add API secrets or upload credentials to frontend files.
 - **Core Rule:** Recreate the reference website's visual structure, responsiveness, and frontend functionality while keeping all association-specific identity, copy, media, and links replaceable. **Do not invent the target association's name, members, history, bank details, or contact information.**
 
@@ -128,6 +128,7 @@ Supporting references:
 - Use **JavaScript ES Modules** (`.js` / `.jsx`). Do not introduce TypeScript unless requested.
 - Follow React 19 functional component patterns with clean, explicit imports and default or named exports consistently.
 - Keep **application-wide configuration and mock/replaceable content** inside `src/data/` — never hardcode site branding, nav items, or association copy inside UI components.
+- Render configured images through `IMAGES` and `CloudinaryImage`; do not import the removed `src/assets/images/gicosa.jpg` or duplicate the emblem URL in components.
 - Place reusable UI primitives in `src/components/common/`, layout wrappers (header, footer, page shells) in `src/components/layout/`, navigation controls in `src/components/navigation/`, and route-level screens in `src/pages/`.
 - Reuse existing utilities and components before adding new abstractions. Do not create empty placeholder files for future features without a clear reason.
 - Use **semantic HTML** (`header`, `nav`, `main`, `section`, `article`, `footer`, proper heading hierarchy) and preserve keyboard/ARIA accessibility.
