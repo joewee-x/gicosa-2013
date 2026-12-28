@@ -178,7 +178,7 @@ Recreate the reference homepage composition at `/` using the GICOSA green/yellow
 
 - **Infrastructure Task:** Public Cloudinary image delivery setup
 - **Status:** **COMPLETE**
-- **Git Commit:** Pending final infrastructure commit
+- **Git Commit:** `e81d2f8` (full: `e81d2f8c99739635fe5c3ff428cb44c6a6250bdb`)
 - **Commit Message:** `feat: integrate Cloudinary image delivery`
 - **Detailed Record:** [docs/milestones/cloudinary-image-infrastructure.md](./milestones/cloudinary-image-infrastructure.md)
 

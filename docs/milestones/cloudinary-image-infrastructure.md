@@ -2,7 +2,7 @@
 
 - **Infrastructure Task:** Public Cloudinary image delivery setup
 - **Status:** COMPLETE
-- **Commit Hash:** Pending final infrastructure commit
+- **Commit Hash:** `e81d2f8c99739635fe5c3ff428cb44c6a6250bdb`
 - **Commit Message:** `feat: integrate Cloudinary image delivery`
 - **Scope:** Frontend image configuration, reusable image rendering, and verified emblem delivery
 
