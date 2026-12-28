@@ -111,7 +111,7 @@ None (reused Milestone 01 packages).
 - **Milestone Number:** 03
 - **Title:** Navigation and Shared Layout Implementation
 - **Approval Status:** **COMPLETE**
-- **Git Commit:** Pending follow-up hash recording
+- **Git Commit:** `99b1ef7` (full: `99b1ef7e963966fac2f4c7512bc6d7cff1670607`)
 - **Commit Message:** `feat: implement responsive navigation and shared layouts`
 - **Detailed Record:** [docs/milestones/03-navigation-and-shared-layout.md](./milestones/03-navigation-and-shared-layout.md)
 
