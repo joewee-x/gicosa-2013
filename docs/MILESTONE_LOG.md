@@ -106,7 +106,41 @@ None (reused Milestone 01 packages).
 
 ---
 
+## Milestone 03 — Navigation and Shared Layout Implementation
+
+- **Milestone Number:** 03
+- **Title:** Navigation and Shared Layout Implementation
+- **Approval Status:** **COMPLETE**
+- **Git Commit:** Pending follow-up hash recording
+- **Commit Message:** `feat: implement responsive navigation and shared layouts`
+- **Detailed Record:** [docs/milestones/03-navigation-and-shared-layout.md](./milestones/03-navigation-and-shared-layout.md)
+
+### Objective & Scope
+Implement the fixed responsive public header, mobile drawer, scroll-triggered glass state, shared 4-column footer, public/auth layout shells, and route integration without changing page content or adding future page functionality.
+
+### Summary of Completed Work
+- Added centralized primary and footer navigation data.
+- Added `Navbar`, `BrandLink`, `Footer`, `MainLayout`, and `AuthLayout`.
+- Integrated public and authentication routes with nested layout routes.
+- Preserved all 12 registered routes and wildcard fallback behavior.
+- Added Escape dismissal and body-scroll locking for the mobile drawer.
+
+### Testing & Build Results
+- `npm run build` succeeded with `dist/index.html 1.16 kB`, `dist/assets/index-CUNPUyr9.css 34.88 kB`, `dist/assets/index-Cgde8tnI.js 270.81 kB`.
+- All 12 routes loaded under the local Vite server.
+- Browser verification passed at `390×844`, `768×1024`, `1024×768`, `1280×900`, and `1440×900` with no horizontal overflow.
+- Mobile open, close, Escape, route-selection close, and scroll-lock behavior passed.
+- Scroll behavior changed the public header from navy to `.glass-nav` with `rgba(31,29,107,0.85)` and `blur(12px)`.
+- Desktop 10-link navigation was confirmed at `1280px` and `1440px`.
+
+### Known Limitations
+- The reference magazine PDF target is unavailable, so the Milestone 03 header action is a neutral placeholder label.
+- No association-specific logo, contact data, social URLs, or real association footer copy is available.
+- The mobile interface is intentionally used below `1280px` to prevent crowding of the 10-link desktop navigation.
+
+---
+
 ## Upcoming Milestones (Not Started)
 
-- **Milestone 03:** Navigation and Shared Layout Implementation — **PENDING APPROVAL**
+- **Milestone 03:** Navigation and Shared Layout Implementation — **COMPLETE**
 - Future milestones (homepage, inner pages, auth UI, QA/accessibility, deployment) are pending scoping and approval.

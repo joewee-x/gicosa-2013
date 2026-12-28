@@ -18,14 +18,14 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Center/Right (Desktop `>= 1024px`):** 10 inline links (`text-[13px] font-bold whitespace-nowrap`, `text-white/90`, active/hover `text-brand-red`): Home (`/`), About (`/about`), News & Articles (`/news`), Members (`/members`), Executives (`/executives`), Gallery (`/gallery`), Impact (`/impact`), Businesses (`/businesses`), Donate (`/donate`), Contact (`/contact`).
 - **Action Pills:** White `Magazine` pill (`text-brand-red`, `--shadow-nav-blue`) linking to a PDF, and red `Login` pill (`bg-brand-red text-white`, `--shadow-nav-red`) linking to `/login`.
 - **Responsive:** Desktop links and pills hide below `1024px` (`lg`), replaced by a `40×40px` hamburger toggle button. Mobile drawer contents/animation were **not yet inspected open**.
-- **Implementation Status:** Planned — **Milestone 03 (Pending Approval)**.
+- **Implementation Status:** Implemented in **Milestone 03**. Desktop navigation begins at `1280px`; the mobile drawer is used below `1280px`.
 
 ### 2. Footer
 - **Purpose:** Secondary navigation, association tagline, social links, and credits across public pages.
 - **Visual Structure:** `bg-[#090D24]`, `border-t border-white/10`, `pt-20 pb-10` (`482px` desktop, `786px` tablet, `1066px` mobile).
 - **Main Grid:** 4 columns on `lg+`, 2 columns on `md`, 1 column on mobile. Brand tagline heading (`text-2xl md:text-3xl font-light text-white` with red accent phrase), uppercase `text-xs tracking-widest` column headings, `text-sm text-brand-silver/70 hover:text-white hover:translate-x-1` links, and circular `40×40px` social buttons (`bg-white/5 border border-white/10`, hover `bg-brand-red`).
 - **Links Observed:** `/members`, `/gallery`, `/events`, `/impact`, `/businesses`, `/donate`, `/login`, `/join`, `/contact`, `/privacy` (**returned 404 on reference**), plus external links.
-- **Implementation Status:** Planned — **Milestone 03 (Pending Approval)**.
+- **Implementation Status:** Implemented in **Milestone 03** as a responsive 4-column footer using neutral placeholder identity and copy.
 
 ---
 

@@ -63,3 +63,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** Established by the Documentation and AI Knowledge Transfer task so any new agent can continue development accurately without chat history.
 - **Alternatives Considered:** Relying on chat transcripts (rejected because context is lost across sessions).
 - **Consequences:** Every future milestone has a mandatory documentation update checklist before final commit.
+
+### ADR-011: Shared Layout Shells and `1280px` Desktop Navigation Breakpoint *(Milestone 03)*
+- **Decision:** Use nested React Router layout routes for public and authentication pages, and switch from mobile drawer to desktop navigation at `1280px`.
+- **Reason:** The desktop header contains 10 navigation links plus two action elements. A `1024px` breakpoint caused crowding, while `1280px` retained a clean header and matched the established `xl` Tailwind breakpoint.
+- **Alternatives Considered:** Desktop navigation at `1024px` (rejected after viewport stress testing), hiding action pills at intermediate widths (rejected because it would reduce visual fidelity), and duplicating route trees (rejected to preserve centralized routing).
+- **Consequences:** Tablet and widths below `1280px` use the accessible mobile drawer. Public routes receive `MainLayout`; `/login` and `/register` receive `AuthLayout` without a navbar or footer.

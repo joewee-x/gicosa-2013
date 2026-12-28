@@ -4,7 +4,7 @@ This document clearly separates what **currently exists** in the repository from
 
 ## 1. Current Architecture (Implemented)
 
-At the end of Milestone 02, the application is a minimal single-page React + Vite shell with centralized routing, replaceable configuration placeholders, and a global Tailwind CSS v4 design system.
+At the end of Milestone 03, the application is a React + Vite SPA with centralized routing, shared public/auth layouts, responsive navigation, a shared footer, replaceable configuration placeholders, and a global Tailwind CSS v4 design system.
 
 ### Application Flow (Current)
 
@@ -16,8 +16,13 @@ index.html
               └── BrowserRouter (react-router-dom)
                     └── App (src/App.jsx)
                           └── Routes
-                                ├── Maps APP_ROUTES (src/data/routes.js)
-                                │     └── PlaceholderPage (src/pages/PlaceholderPage.jsx)
+                                ├── MainLayout
+                                │     ├── Navbar
+                                │     ├── Public APP_ROUTES
+                                │     │     └── PlaceholderPage
+                                │     └── Footer
+                                ├── AuthLayout
+                                │     └── Login/Register PlaceholderPage
                                 └── Fallback "*" route
                                       └── PlaceholderPage (isNotFound=true)
 ```
@@ -43,10 +48,11 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   └── images/.gitkeep        # Reserved for local images
     ├── components/
     │   ├── common/.gitkeep        # Reserved for shared UI primitives
-    │   ├── layout/.gitkeep        # Reserved for header, footer, layout shells
-    │   └── navigation/.gitkeep    # Reserved for nav links, mobile drawer
+    │   ├── layout/                # MainLayout, AuthLayout, Footer
+    │   └── navigation/            # Navbar, BrandLink
     ├── data/
     │   ├── routes.js              # Single source of truth for the 12 routes
+    │   ├── navigation.js          # Primary and footer navigation data
     │   └── siteConfig.js          # Neutral site name, tagline, placeholder copy
     ├── hooks/.gitkeep             # Reserved for custom hooks
     ├── pages/
@@ -101,8 +107,9 @@ export const APP_ROUTES = [
 
 - **Current (`src/data/`):**
   - `routes.js` — Route definitions (`path`, `label`, `title`).
+  - `navigation.js` — Primary header and footer navigation links.
   - `siteConfig.js` — Site-wide name (`Association Portal`), milestone tagline (`Milestone 02 — Design System & Visual Tokens`), and placeholder description.
-- **Planned:** Expand `src/data/` with replaceable modules (e.g., `navigation.js`, `home.js`, `about.js`, `members.js`, `executives.js`, `gallery.js`, `news.js`, `impact.js`, `businesses.js`, `donations.js`, `contact.js`, `footer.js`) so no association-specific content is hardcoded in JSX.
+- **Planned:** Expand `src/data/` with replaceable modules (e.g., `home.js`, `about.js`, `members.js`, `executives.js`, `gallery.js`, `news.js`, `impact.js`, `businesses.js`, `donations.js`, `contact.js`) so no association-specific content is hardcoded in JSX.
 
 ## 5. Styling Architecture
 
@@ -127,12 +134,15 @@ export const APP_ROUTES = [
 
 ## 7. Planned Architecture (Not Yet Implemented)
 
-### Planned Layout Shells (`src/components/layout/`)
+### Implemented Layout Shells (`src/components/layout/`)
 
-Mirroring the reference site's two layout modes:
+1. **Public Site Layout (`MainLayout`):** Fixed `96px` `Navbar`, `<Outlet />` content area, and responsive `Footer`. Used by `/`, `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, and `/contact`.
+2. **Standalone Auth Layout (`AuthLayout`):** Minimal light-gray canvas with floating `Back to Home` pill and ambient blurred glow — no global navbar or footer. Used by `/login` and `/register`.
 
-1. **Public Site Layout (`MainLayout`):** Fixed `96px` `Navbar`, `<Outlet />` content area, and 4-column `Footer`. Used by `/`, `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, and `/contact`.
-2. **Standalone Auth Layout (`AuthLayout`):** Minimal light-gray canvas with floating `Back to Home` pill, ambient blurred glow, and centered `rounded-3xl` card — no global navbar or footer. Used by `/login`, `/register` (and `/join` if approved).
+### Implemented Navigation Components (`src/components/navigation/`)
+
+- `Navbar` — fixed `96px` header, scroll state, desktop navigation, mobile drawer, Escape handling, body scroll lock, and active link state.
+- `BrandLink` — replaceable neutral association brand lockup reused by the header and footer.
 
 ### Planned Component Organization
 

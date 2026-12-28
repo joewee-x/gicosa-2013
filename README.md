@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestone 01 & Milestone 02 complete and approved. Milestone 03 (Navigation and Shared Layout) is **pending approval**.
+- **Current Stage:** Milestones 01–03 are complete. Milestone 03 (Navigation and Shared Layout) is awaiting user review; the next milestone is pending explicit approval.
 
 ## Technology Stack
 
@@ -74,17 +74,19 @@ npm run preview
 │   ├── DECISIONS.md            # Recorded architectural decisions (ADRs)
 │   └── milestones/
 │       ├── 01-project-foundation.md
-│       └── 02-design-system.md
+│       ├── 02-design-system.md
+│       └── 03-navigation-and-shared-layout.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
     │   └── icons/              # Custom SVG/icon assets (.gitkeep)
     ├── components/
     │   ├── common/             # Shared UI primitives (.gitkeep)
-    │   ├── layout/             # Header, footer, layout shells (.gitkeep)
-    │   └── navigation/         # Navigation menus & links (.gitkeep)
+    │   ├── layout/             # MainLayout, AuthLayout, Footer
+    │   └── navigation/         # Navbar and BrandLink
     ├── data/
     │   ├── routes.js           # Centralized route definitions (12 routes)
+    │   ├── navigation.js       # Primary and footer navigation data
     │   └── siteConfig.js       # Neutral site metadata & placeholder copy
     ├── hooks/                  # Custom React hooks (.gitkeep)
     ├── pages/
@@ -112,6 +114,7 @@ npm run preview
 | [docs/DECISIONS.md](./docs/DECISIONS.md) | Architectural Decision Records (ADRs) |
 | [docs/milestones/01-project-foundation.md](./docs/milestones/01-project-foundation.md) | Milestone 01 record (`a6bea31`) |
 | [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) | Milestone 02 record (`c669a3d`) |
+| [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) | Milestone 03 navigation and layout record |
 
 ## Git Workflow
 

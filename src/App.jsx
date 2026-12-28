@@ -1,17 +1,36 @@
 import { Route, Routes } from 'react-router-dom';
 import { APP_ROUTES } from './data/routes.js';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import MainLayout from './components/layout/MainLayout.jsx';
+import AuthLayout from './components/layout/AuthLayout.jsx';
 
 function App() {
   return (
     <Routes>
-      {APP_ROUTES.map((route) => (
-        <Route
-          key={route.path}
-          path={route.path}
-          element={<PlaceholderPage title={route.title} path={route.path} />}
-        />
-      ))}
+      <Route element={<MainLayout />}>
+        {APP_ROUTES.filter(
+          (route) => route.path !== '/login' && route.path !== '/register'
+        ).map((route) => (
+          <Route
+            key={route.path}
+            path={route.path}
+            element={<PlaceholderPage title={route.title} path={route.path} />}
+          />
+        ))}
+      </Route>
+
+      <Route element={<AuthLayout />}>
+        {APP_ROUTES.filter(
+          (route) => route.path === '/login' || route.path === '/register'
+        ).map((route) => (
+          <Route
+            key={route.path}
+            path={route.path}
+            element={<PlaceholderPage title={route.title} path={route.path} />}
+          />
+        ))}
+      </Route>
+
       <Route
         path="*"
         element={
