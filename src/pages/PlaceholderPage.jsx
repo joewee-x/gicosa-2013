@@ -10,50 +10,48 @@ function PlaceholderPage({ title, path, description, isNotFound = false }) {
   }, [title]);
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-6">
-      <section className="w-full max-w-3xl rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-        <header className="mb-6 border-b border-slate-200 pb-5">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-            <RouteIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{SITE_CONFIG.tagline}</span>
-          </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-            {title}
-          </h1>
-          <p className="mt-2 font-mono text-sm text-slate-600">
-            {isNotFound ? 'Unmatched route' : `Route: ${path}`}
+    <main className="min-h-screen bg-brand-ivory text-brand-slate flex items-center justify-center py-12">
+      <div className="site-container flex justify-center">
+        <section className="w-full max-w-3xl rounded-2xl border border-gray-200 bg-white p-8 md:p-10 shadow-lg">
+          <header className="mb-6 border-b border-gray-100 pb-5">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-blue/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-blue">
+              <RouteIcon className="h-3.5 w-3.5 text-brand-red" aria-hidden="true" />
+              <span>{SITE_CONFIG.tagline}</span>
+            </div>
+            <h1 className="type-section-title text-brand-slate">{title}</h1>
+            <p className="mt-2 font-mono text-sm text-gray-500">
+              {isNotFound ? 'Unmatched route' : `Route: ${path}`}
+            </p>
+          </header>
+
+          <p className="type-body mb-6 text-gray-600">
+            {description ?? SITE_CONFIG.placeholderNotice}
           </p>
-        </header>
 
-        <p className="mb-6 text-sm leading-relaxed text-slate-600">
-          {description ?? SITE_CONFIG.placeholderNotice}
-        </p>
-
-        <nav aria-label="Configured routes">
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Configured Routes
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {APP_ROUTES.map((route) => (
-              <li key={route.path}>
-                <NavLink
-                  to={route.path}
-                  end={route.path === '/'}
-                  className={({ isActive }) =>
-                    `inline-flex items-center rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'border-slate-900 bg-slate-900 text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
-                    }`
-                  }
-                >
-                  {route.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </section>
+          <nav aria-label="Configured routes">
+            <h2 className="type-caption mb-3 text-gray-500">Configured Routes</h2>
+            <ul className="flex flex-wrap gap-2">
+              {APP_ROUTES.map((route) => (
+                <li key={route.path}>
+                  <NavLink
+                    to={route.path}
+                    end={route.path === '/'}
+                    className={({ isActive }) =>
+                      `inline-flex items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'border-brand-blue bg-brand-blue text-white'
+                          : 'border-gray-200 bg-white text-brand-slate hover:border-brand-red hover:text-brand-red'
+                      }`
+                    }
+                  >
+                    {route.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </section>
+      </div>
     </main>
   );
 }
