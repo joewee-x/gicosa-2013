@@ -1,0 +1,65 @@
+# Technical & Architectural Decisions
+
+This document records verified architectural decisions made in the repository. It intentionally avoids inventing unrecorded historical rationale — newly formalized conventions are labeled clearly.
+
+---
+
+### ADR-001: React + Vite (JavaScript ES Modules)
+- **Decision:** Build the frontend with React 19, Vite 8, and JavaScript (`.js`/`.jsx`) ES Modules.
+- **Reason:** Specified in the Milestone 01 requirements; provides fast local HMR, zero-config ESM bundling, minimal setup overhead, and clean compatibility with Tailwind CSS v4 and React Router DOM without TypeScript boilerplate.
+- **Alternatives Considered:** None formally recorded in repository history (Next.js is used by the reference site, but a client-side React + Vite SPA was required for this project).
+- **Consequences:** Client-side routing requires SPA fallback rewrites when deployed to static hosts. No compile-time type checking exists unless TypeScript or JSDoc checks are introduced later.
+
+### ADR-002: Tailwind CSS v4 via Official `@tailwindcss/vite` Plugin
+- **Decision:** Use Tailwind CSS v4 configured CSS-first via `@tailwindcss/vite` in `vite.config.js` and `@theme static` in `src/styles/tokens.css` (no `tailwind.config.js`).
+- **Reason:** Matches the Milestone 01/02 specifications and aligns directly with the reference site (`https://msgoba-2-k13.vercel.app/`), which also uses Tailwind CSS v4 `@theme` custom properties.
+- **Alternatives Considered:** Legacy Tailwind v3 config-file setup (rejected because v4 official Vite plugin was explicitly required).
+- **Consequences:** `@theme` tree-shakes unused variables unless `@theme static` is used; therefore `@theme static` was chosen in Milestone 02 so all design tokens are emitted to `:root` immediately. Note: Tailwind v4 scans Markdown files by default unless excluded with `@source not`.
+
+### ADR-003: `@theme static` for Token Emission (Milestone 02)
+- **Decision:** Declare all design system tokens in `src/styles/tokens.css` using `@theme static { ... }` instead of plain `@theme { ... }`.
+- **Reason:** Plain `@theme` omitted unreferenced variables (such as `--color-brand-silver` and `--color-surface-navy`) from the compiled CSS bundle during Milestone 02 verification.
+- **Alternatives Considered:** Plain `@theme` (rejected because Milestone 02 required all tokens to be accessible immediately before future components reference them).
+- **Consequences:** Slightly larger initial CSS output (~1.4 kB increase before compression), guaranteeing all design tokens exist in `:root` for DevTools inspection and upcoming milestones.
+
+### ADR-004: Fontshare `Satoshi` + Google Fonts `Inter` Fallback
+- **Decision:** Load `Satoshi` (`300, 400, 500, 700, 900`) from Fontshare CDN as primary sans/heading font, and `Inter` (`300..800`) from Google Fonts as secondary fallback.
+- **Reason:** Direct match to the reference site's `<head>` stylesheet (`api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap`) and declared `Inter` fallback font.
+- **Alternatives Considered:** System sans-serif stack only (rejected because visual fidelity is prioritized).
+- **Consequences:** Fonts depend on external CDNs unless self-hosted later; `display=swap` ensures text remains visible if CDNs are slow or offline.
+
+### ADR-005: Frontend-Only Scope at Current Stage
+- **Decision:** Implement only the React frontend with replaceable client-side configuration/data (`src/data/`) and no backend API, database, or live authentication/payment service.
+- **Reason:** Required by project scope while recreating visual structure and frontend behavior before replacing association information or connecting real services.
+- **Alternatives Considered:** Full-stack backend integration (out of scope for current milestones).
+- **Consequences:** Directories, donation copy, and authentication screens will operate purely with client-side data/state until a backend milestone is approved.
+
+### ADR-006: Milestone-Driven Development with Approval Gates
+- **Decision:** Divide implementation into discrete, approved milestones (Foundation → Design System → Navigation & Layout → etc.) and stop for explicit user approval between milestones.
+- **Reason:** Explicitly mandated in Milestone 01 and Milestone 02 briefs to prevent scope creep, catch visual or structural regressions early, and keep Git history reviewable.
+- **Alternatives Considered:** Building all pages in one pass (rejected due to high risk of drift and harder review).
+- **Consequences:** Slower per-turn scope, but clean incremental verification and easy rollback via Git.
+
+### ADR-007: Visual Fidelity Prioritized Over Custom Redesign
+- **Decision:** Match the reference website's measured colors, typography, spacing, radii, shadows, and responsive structure rather than inventing custom aesthetics.
+- **Reason:** Explicitly mandated in Milestone 02 brief ("Visual fidelity is the highest priority. Do not introduce your own design preferences.").
+- **Alternatives Considered:** Customizing layout/colors early (rejected).
+- **Consequences:** Neutral placeholder branding is kept cleanly isolated in `src/data/` so only content/identity changes when replacing the original association's details.
+
+### ADR-008: Single Reusable `PlaceholderPage` + Centralized `APP_ROUTES`
+- **Decision:** Define the 12 routes once in `src/data/routes.js` and render them through one reusable `src/pages/PlaceholderPage.jsx` component during early milestones.
+- **Reason:** Milestone 01 explicitly instructed not to create empty files for every future page without a clear reason and to avoid hardcoded application-wide values.
+- **Alternatives Considered:** Creating 12 empty page files upfront (rejected as unnecessary boilerplate).
+- **Consequences:** Each route will gradually swap from `PlaceholderPage` to its dedicated page component in `src/pages/` as milestones proceed.
+
+### ADR-009: Verified Local Git Commits After Each Milestone (No Push)
+- **Decision:** Initialize Git locally on `master`, commit only after build/verification succeed using Conventional Commits messages, and do not push to GitHub unless requested.
+- **Reason:** Required across Milestone 01, Milestone 02, and documentation briefs to maintain clean, recoverable checkpoints.
+- **Alternatives Considered:** None.
+- **Consequences:** Commits exist only locally until the user configures a remote and requests a push.
+
+### ADR-010: Persistent Markdown Knowledge Base (`AGENTS.md` + `docs/`) *(Newly Established Convention)*
+- **Decision:** Maintain `AGENTS.md`, `PROJECT_STATUS.md`, and `docs/` as the authoritative, persistent source of truth for both humans and future AI coding agents, updated before every milestone commit.
+- **Reason:** Established by the Documentation and AI Knowledge Transfer task so any new agent can continue development accurately without chat history.
+- **Alternatives Considered:** Relying on chat transcripts (rejected because context is lost across sessions).
+- **Consequences:** Every future milestone has a mandatory documentation update checklist before final commit.

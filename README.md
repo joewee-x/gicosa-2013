@@ -1,65 +1,27 @@
 # Association Portal Frontend
 
-Frontend application foundation for recreating the association website structure and functionality with replaceable association data and branding.
+Frontend recreation of an alumni/class association website built with React, Vite, JavaScript (ES Modules), and Tailwind CSS v4. Visual structure and design tokens match the reference website while keeping association branding, copy, media, and data replaceable.
+
+- **Reference Website:** https://msgoba-2-k13.vercel.app/
+- **Package Name:** `gicosa2013-frontend`
+- **Current Stage:** Milestone 01 & Milestone 02 complete and approved. Milestone 03 (Navigation and Shared Layout) is **pending approval**.
 
 ## Technology Stack
 
-- React.js
-- Vite
-- JavaScript (ES Modules)
-- Tailwind CSS v4 (`@tailwindcss/vite`)
-- React Router DOM
-- Lucide React
-
-## Project Structure
-
-```text
-src/
-  assets/
-    images/         # Raster and static image assets
-    icons/          # Custom SVG/icon assets
-  components/
-    common/         # Shared reusable UI components
-    layout/         # Page layout shells (header, footer, containers)
-    navigation/     # Navigation menus and links
-  pages/
-    PlaceholderPage.jsx  # Temporary route view for Milestone 01
-  data/
-    routes.js       # Centralized application route definitions
-    siteConfig.js   # Centralized site metadata and placeholder copy
-  hooks/            # Custom React hooks
-  utils/            # Helper functions and formatters
-  styles/           # Additional stylesheets and design tokens
-  App.jsx           # Root router configuration
-  main.jsx          # Application entry point
-  index.css         # Tailwind CSS v4 entry import
-```
-
-## Configured Routes
-
-| Path | Label |
-| --- | --- |
-| `/` | Home |
-| `/about` | About |
-| `/members` | Members |
-| `/executives` | Executives |
-| `/gallery` | Gallery |
-| `/news` | News |
-| `/impact` | Impact |
-| `/businesses` | Businesses |
-| `/donate` | Donate |
-| `/contact` | Contact |
-| `/login` | Login |
-| `/register` | Register |
-
-Unmatched paths fall back to a temporary not-found placeholder view.
+- **React** (`^19.3.1`) & **React DOM** (`^19.3.1`)
+- **Vite** (`^8.4.6`) + `@vitejs/plugin-react` (`^6.4.0`)
+- **JavaScript** (ES Modules)
+- **Tailwind CSS v4** (`^4.3.5`) + `@tailwindcss/vite` (`^4.3.5`)
+- **React Router DOM** (`^7.18.8`)
+- **Lucide React** (`^1.96.0`)
+- **Typography:** Satoshi (Fontshare CDN) + Inter fallback (Google Fonts CDN)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18+ recommended; verified with v26.15.1)
-- npm (verified with v11.21.3)
+- Node.js (v18+ recommended; verified with `v26.15.1`)
+- npm (verified with `11.21.3`)
 
 ### Installation
 
@@ -67,9 +29,9 @@ Unmatched paths fall back to a temporary not-found placeholder view.
 npm install
 ```
 
-### Development Server
+### Development Commands
 
-Start the local Vite development server:
+Start the local Vite development server with HMR:
 
 ```bash
 npm run dev
@@ -77,7 +39,7 @@ npm run dev
 
 Open the local URL displayed in the terminal (typically `http://localhost:5173`).
 
-### Production Build
+### Production Build Commands
 
 Build the application into `dist/`:
 
@@ -85,10 +47,85 @@ Build the application into `dist/`:
 npm run build
 ```
 
-### Preview Production Build
-
-Serve the built `dist/` directory locally:
+Preview the production build locally:
 
 ```bash
 npm run preview
 ```
+
+## Folder Structure
+
+```text
+.
+├── AGENTS.md                   # Entry point & mandatory rules for AI agents
+├── PROJECT_STATUS.md           # Quick-reference project status
+├── README.md                   # Setup guide & documentation index
+├── index.html                  # HTML entry point & CDN font links
+├── package.json                # Dependencies and npm scripts
+├── vite.config.js              # Vite + React + Tailwind v4 configuration
+├── .gitignore                  # Excluded build/secret/dependency files
+├── docs/
+│   ├── PROJECT_CONTEXT.md      # Purpose, scope, pages, and constraints
+│   ├── ARCHITECTURE.md         # Current vs planned structure & routing
+│   ├── DESIGN_SYSTEM.md        # Exact tokens, colors, typography, utilities
+│   ├── REFERENCE_ANALYSIS.md   # Reference site page-by-page breakdown
+│   ├── DEVELOPMENT_GUIDELINES.md # Coding, a11y, testing & Git standards
+│   ├── MILESTONE_LOG.md        # Chronological history of milestones
+│   ├── DECISIONS.md            # Recorded architectural decisions (ADRs)
+│   └── milestones/
+│       ├── 01-project-foundation.md
+│       └── 02-design-system.md
+└── src/
+    ├── assets/
+    │   ├── images/             # Static image assets (.gitkeep)
+    │   └── icons/              # Custom SVG/icon assets (.gitkeep)
+    ├── components/
+    │   ├── common/             # Shared UI primitives (.gitkeep)
+    │   ├── layout/             # Header, footer, layout shells (.gitkeep)
+    │   └── navigation/         # Navigation menus & links (.gitkeep)
+    ├── data/
+    │   ├── routes.js           # Centralized route definitions (12 routes)
+    │   └── siteConfig.js       # Neutral site metadata & placeholder copy
+    ├── hooks/                  # Custom React hooks (.gitkeep)
+    ├── pages/
+    │   └── PlaceholderPage.jsx # Temporary route view for all routes
+    ├── styles/
+    │   └── tokens.css          # Tailwind v4 @theme static design tokens
+    ├── utils/                  # Utility helpers (.gitkeep)
+    ├── App.jsx                 # Root router table
+    ├── main.jsx                # React root & BrowserRouter mount
+    └── index.css               # Tailwind import, base rules & utilities
+```
+
+## Documentation Index
+
+| Document | Purpose |
+| --- | --- |
+| [AGENTS.md](./AGENTS.md) | Mandatory first read for AI coding agents |
+| [PROJECT_STATUS.md](./PROJECT_STATUS.md) | Single quick-reference status sheet |
+| [docs/PROJECT_CONTEXT.md](./docs/PROJECT_CONTEXT.md) | Project purpose, pages, scope, and constraints |
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Current vs planned architecture & routing |
+| [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | Complete Milestone 02 design token reference |
+| [docs/REFERENCE_ANALYSIS.md](./docs/REFERENCE_ANALYSIS.md) | Page-by-page reference website analysis |
+| [docs/DEVELOPMENT_GUIDELINES.md](./docs/DEVELOPMENT_GUIDELINES.md) | Engineering, a11y, testing, and Git rules |
+| [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md) | Full chronological milestone history |
+| [docs/DECISIONS.md](./docs/DECISIONS.md) | Architectural Decision Records (ADRs) |
+| [docs/milestones/01-project-foundation.md](./docs/milestones/01-project-foundation.md) | Milestone 01 record (`a6bea31`) |
+| [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) | Milestone 02 record (`c669a3d`) |
+
+## Git Workflow
+
+- Work proceeds in discrete, approved milestones on branch `master` (local only).
+- Use Conventional Commits (`chore:`, `feat:`, `fix:`, `docs:`, `refactor:`).
+- Update all relevant documentation (`PROJECT_STATUS.md`, `docs/MILESTONE_LOG.md`, milestone record, and affected topic docs) **before** committing each milestone.
+- Run `npm run build` and verify affected routes/UI before committing.
+- **Do not push to GitHub** unless explicitly requested.
+
+## Instructions for New AI Coding Agents
+
+Before modifying any file:
+
+1. Read [AGENTS.md](./AGENTS.md), [PROJECT_STATUS.md](./PROJECT_STATUS.md), [docs/PROJECT_CONTEXT.md](./docs/PROJECT_CONTEXT.md), [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md), and [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).
+2. Inspect the actual source files rather than trusting prior chat history.
+3. Confirm the active approved milestone before writing code; do not jump ahead to unapproved milestones.
+4. Follow the mandatory documentation update protocol in `AGENTS.md` before finishing any milestone.

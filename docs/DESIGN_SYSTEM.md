@@ -1,0 +1,155 @@
+# Design System Documentation
+
+Source of truth for the global visual system extracted during **Milestone 02** from `https://msgoba-2-k13.vercel.app/` and implemented in `src/styles/tokens.css`, `src/index.css`, and `index.html`.
+
+## 1. Provenance & Accuracy Legend
+
+- **Exact (CSS bundle):** Read directly from the reference site's compiled stylesheet (`/_next/static/chunks/16tm3pw5dsxjz.css`) and HTML `<head>`.
+- **Measured (DOM / classes):** Observed directly in reference Tailwind class names, section styles, and `boundingBox()` dimensions.
+- **Standard Tailwind v4:** Inherited default palette/scale matching what the reference CSS emits.
+- **Not verified via JS `getComputedStyle()`:** Browser sandbox did not permit `page.evaluate()`, so live computed style inspection and `document.fonts` status queries were unavailable.
+
+## 2. Color Palette
+
+### Brand Colors — Exact (Reference `@theme`)
+
+| CSS Variable | HEX | Reference Role | Implementation |
+| --- | --- | --- | --- |
+| `--color-brand-blue` | `#1f1d6b` | Primary brand accent, heading highlights, scrolled nav glass tint, form focus/submit | `src/styles/tokens.css` line 14 |
+| `--color-brand-red` | `#e31b23` | Primary CTA, active nav link, eyebrows, pull-quote border, `::selection` highlight | `src/styles/tokens.css` line 15 |
+| `--color-brand-ivory` | `#f8f7f4` | Default page body background (`body`), light accent bands | `src/styles/tokens.css` line 16 |
+| `--color-brand-slate` | `#111827` | Default body text (`body`), dark pill CTAs, `.glass-dark` base | `src/styles/tokens.css` line 17 |
+| `--color-brand-silver` | `#d9dce3` | Muted text on dark surfaces (footer links, dark bios) | `src/styles/tokens.css` line 18 |
+
+### Dark Surface Colors — Measured (Named Semantically in Repo)
+
+The reference uses these as arbitrary Tailwind hex classes (e.g., `bg-[#090D24]`, `bg-[#07090E]`). They were promoted to named tokens in `src/styles/tokens.css`:
+
+| CSS Variable | HEX | Reference Usage | Implementation |
+| --- | --- | --- | --- |
+| `--color-surface-navy` | `#090d24` | Fixed header (unscrolled) & footer background | `src/styles/tokens.css` line 23 |
+| `--color-surface-dark` | `#07090e` | Dark showcase bands & `/gallery` canvas | `src/styles/tokens.css` line 24 |
+| `--color-surface-abyss` | `#0a0d14` | `/about` outer dark wrapper | `src/styles/tokens.css` line 25 |
+| `--color-surface-night` | `#090d16` | Subtle dark overlay surface | `src/styles/tokens.css` line 26 |
+| `--color-surface-void` | `#04060a` | Deepest dark overlay | `src/styles/tokens.css` line 27 |
+
+### Neutral & Accent Colors — Exact Reference Tailwind v4 Palette
+
+Not duplicated as custom tokens in `tokens.css` (available natively via Tailwind CSS v4 utilities):
+
+- **Core:** White `#ffffff`, Black `#000000`
+- **Grays:** `50` `#f9fafb`, `100` `#f3f4f6`, `200` `#e5e7eb`, `300` `#d1d5dc`, `400` `#99a1af`, `500` `#6a7282`, `600` `#4a5565`, `700` `#364153`, `800` `#1e2939`, `900` `#101828`
+- **Slates observed in reference CSS:** `50` `#f8fafc`, `200` `#e2e8f0`, `600` `#45556c`
+- **Semantic/status hues present in reference CSS bundle (not yet assigned custom tokens):** Reds (`#fef2f2`, `#ffcaca`, `#ff6568`, `#fb2c36`, `#e40014`, `#bf000f`), Ambers (`#fffbeb`, `#dd7400`, `#b75000`), Greens/Emeralds (`#dcfce7`, `#016630`, `#ecfdf5`, `#00d294`, `#00bb7f`, `#009767`, `#007956`), Blue-50 (`#eff6ff`), Purple-500 (`#ac4bff`).
+
+## 3. Typography
+
+### Font Families
+
+| CSS Variable | Stack | Source / Status |
+| --- | --- | --- |
+| `--font-sans` | `"Satoshi", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif` | Exact primary family (`Satoshi`) + fallback stack. Loaded via Fontshare CDN in `index.html`. |
+| `--font-heading` | `"Satoshi", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif` | Matches reference (`--font-heading: "Satoshi", sans-serif`). |
+| `--font-inter` | `"Inter", "Inter Fallback", Arial, sans-serif` | Loaded via Google Fonts CDN (`300;400;500;600;700;800`) in `index.html`. **Audit note:** `"Inter Fallback"` `@font-face` override metrics present on the reference are not defined in our CSS. |
+| `--font-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` | Exact match to reference CSS. |
+
+**External Font Links (`index.html`):**
+- Satoshi: `https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap`
+- Inter: `https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap`
+
+### Type Scale — Exact (Reference `@theme`)
+
+| Variable | Size | Line Height | Usage Observed on Reference |
+| --- | --- | --- | --- |
+| `--text-xs` | `0.75rem` (`12px`) | `1rem` (`16px`) | Eyebrows, stat labels, form labels, footer column headings |
+| `--text-sm` | `0.875rem` (`14px`) | `1.25rem` (`20px`) | Footer links, search inputs, secondary CTAs (`13px` used in nav links/pills) |
+| `--text-base` | `1rem` (`16px`) | `1.5rem` (`24px`) | Default body, mobile hero subtitle & buttons |
+| `--text-lg` | `1.125rem` (`18px`) | `1.75rem` (`28px`) | Desktop hero CTAs, dark section body paragraphs |
+| `--text-xl` | `1.25rem` (`20px`) | `1.75rem` (`28px`) | Tablet/small-screen hero subtitle |
+| `--text-2xl` | `1.5rem` (`24px`) | `2rem` (`32px`) | Desktop hero subtitle, card headings (`h4`), footer tagline |
+| `--text-3xl` | `1.875rem` (`30px`) | `2.25rem` (`36px`) | Mobile `h1`/`h2`/`h3`, desktop event/quote headings |
+| `--text-4xl` | `2.25rem` (`36px`) | `2.5rem` (`40px`) | Desktop bio/event/president quote headings |
+| `--text-5xl` | `3rem` (`48px`) | `1` | Stat figures on desktop, `sm:` section titles |
+| `--text-6xl` | `3.75rem` (`60px`) | `1` | Desktop feature section `h2` |
+| `--text-7xl` | `4.5rem` (`72px`) | `1` | Desktop hero `h1`, inner page banner `h1`, archives/events `h2` |
+| `--text-8xl` | `6rem` (`96px`) | `1` | Declared in reference `@theme` |
+
+### Weights, Line Heights & Letter Spacing
+
+- **Font Weights:** `light` `300`, `normal` `400`, `medium` `500`, `semibold` `600`, `bold` `700`, `black` `900`.
+- **Line Heights:** `--leading-display: 1.05`, `--leading-heading: 1.1`, `--leading-subheading: 1.2`, `--leading-tight: 1.25`, `--leading-snug: 1.375`, `--leading-relaxed: 1.625`.
+- **Letter Spacing:** `--tracking-tighter: -0.05em`, `--tracking-tight: -0.025em`, `--tracking-wide: 0.025em`, `--tracking-wider: 0.05em`, `--tracking-widest: 0.1em`, `--tracking-eyebrow: 0.2em`, `--tracking-eyebrow-wide: 0.3em`.
+
+## 4. Spacing, Containers, Radii, Shadows & Blur
+
+### Spacing & Containers (`src/styles/tokens.css`)
+
+| Variable | Value | Role |
+| --- | --- | --- |
+| `--spacing` | `0.25rem` (`4px`) | Base Tailwind spacing unit |
+| `--header-height` | `6rem` (`96px`) | Measured fixed header height on desktop/tablet/mobile |
+| `--section-py-compact` | `4rem` (`64px`) | Directory & Archives vertical padding (`py-16`) |
+| `--section-py-default` | `5rem` (`80px`) | Foundation & Mission/Vision vertical padding (`py-20`) |
+| `--section-py-spacious` | `6rem` (`96px`) | Featured & Events vertical padding (`py-24`) |
+| `--container-content` | `80rem` (`1280px`) | Resolved desktop `.container` width observed at `1440px` |
+| `--container-prose` | `42rem` (`672px`) | `max-w-2xl` |
+| `--container-narrow` | `48rem` (`768px`) | `max-w-3xl` |
+| `--container-form` | `28rem` (`448px`) | `max-w-md` (reference `/login` & `/register` cards) |
+| `--container-form-wide` | `36rem` (`576px`) | `max-w-xl` (reference `/join` card) |
+
+### Border Radii — Exact
+
+- `--radius-lg`: `0.5rem` (`8px`) — Hero primary/secondary buttons
+- `--radius-xl`: `0.75rem` (`12px`) — Inputs, icon badges, inner action buttons
+- `--radius-2xl`: `1rem` (`16px`) — Content cards, portraits
+- `--radius-3xl`: `1.5rem` (`24px`) — Auth & join modal cards
+- Pills: `9999px` (`rounded-full`) — Header CTAs, dark pill CTAs, search inputs
+
+### Shadows & Glassmorphism — Exact
+
+- `--shadow-nav-blue`: `0 4px 14px 0 rgba(31, 29, 107, 0.39)`
+- `--shadow-nav-blue-hover`: `0 6px 20px rgba(31, 29, 107, 0.23)`
+- `--shadow-nav-red`: `0 4px 14px 0 rgba(220, 38, 38, 0.39)`
+- `--shadow-nav-red-hover`: `0 6px 20px rgba(220, 38, 38, 0.23)`
+- `--shadow-glass-nav`: `0 4px 30px rgba(0, 0, 0, 0.1)`
+- `--shadow-glass-dark`: `0 4px 30px rgba(0, 0, 0, 0.5)`
+- `--shadow-card`: `0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)`
+- `--shadow-card-elevated`: `0 25px 50px -12px rgba(0, 0, 0, 0.25)`
+- `--text-shadow-sm`: `0 2px 4px rgba(0, 0, 0, 0.5)`
+
+### Blur & Transitions — Exact
+
+- Blurs: `--blur-sm: 8px`, `--blur-md: 12px`, `--blur-xl: 24px`, `--blur-2xl: 40px`, `--blur-3xl: 64px`
+- Default transition: `0.15s cubic-bezier(0.4, 0, 0.2, 1)`
+- UI transition (`--transition-ui`): `300ms cubic-bezier(0.4, 0, 0.2, 1)`
+
+## 5. Responsive Breakpoints & Mobile Observations
+
+Breakpoints in `src/styles/tokens.css` (standard Tailwind v4):
+- `sm`: `40rem` (`640px`)
+- `md`: `48rem` (`768px`)
+- `lg`: `64rem` (`1024px`)
+- `xl`: `80rem` (`1280px`)
+- `2xl`: `96rem` (`1536px`)
+
+Observed reference behavior:
+- **Desktop (`1440px`):** Inline 10-link header + 2 pill CTAs; 2-column hero (`h1` `72px`, subtitle `24px`, side-by-side CTAs, `512×640px` `4:5` image); `64px` container padding (`md:px-16`); 4-col stats strip & footer.
+- **Tablet (`768px`):** Desktop nav collapses to `40×40px` hamburger below `1024px`; hero stacks vertically (`h1` `72px`, side-by-side CTAs, centered `384×480px` image); Mission/Vision and Footer use 2 columns.
+- **Mobile (`390px`):** Container horizontal padding drops to `16px` (`px-4`); hero `h1` scales to `30px` (`leading 1.05`), subtitle & body to `16px`, section headings to `30px`; CTAs stack full-width (`px-6 py-4`); stats strip uses 2 columns; cards and footer collapse to 1 column.
+
+## 6. Tailwind CSS v4 Conventions & Reusable Classes
+
+- Uses `@theme static { ... }` in `src/styles/tokens.css` so every variable is emitted to `:root` even when not yet referenced in templates. *(Audit note: line 4 comment currently writes `(@theme)` while line 10 actually uses `@theme static`.)*
+- Base rules live in `@layer base` in `src/index.css` so utilities always win cascade order.
+- Reusable `@layer components` utilities in `src/index.css`:
+
+| Class | Purpose | Usage / Verification Status |
+| --- | --- | --- |
+| `.site-container` | Centered `1280px` max-width container (`16px` mobile / `64px` `md+` padding) | Used in `PlaceholderPage.jsx` — verified |
+| `.type-section-title` | Responsive heading (`30px` → `48px` → `60px`) | Used in `PlaceholderPage.jsx` — verified |
+| `.type-body` | `16px`, light `300`, `1.625` leading | Used in `PlaceholderPage.jsx` — verified |
+| `.type-caption` | `12px`, semibold, uppercase, `0.1em` tracking | Used in `PlaceholderPage.jsx` — verified |
+| `.section-space`, `-compact`, `-spacious` | Vertical section padding (`80px` / `64px` / `96px`) | Implemented, **not yet used on live pages** |
+| `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label` | Reference typography presets | Implemented, **not yet used on live pages** |
+| `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-outline-red`, `.btn-brand-blue`, `.btn-pill` | Reference button presets | Implemented, **not yet used on live pages** |
+| `.glass-nav`, `.glass-dark`, `.text-shadow-sm` | Exact glassmorphism & text-shadow helpers | Implemented, **not yet used on live pages** |

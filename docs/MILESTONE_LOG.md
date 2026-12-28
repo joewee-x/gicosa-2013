@@ -1,0 +1,110 @@
+# Milestone Log
+
+Chronological history of the project. Every milestone record must be backed by actual repository state and Git history — never invent hashes or unrun test results.
+
+---
+
+## Milestone 01 — Project Foundation and Architecture
+
+- **Milestone Number:** 01
+- **Title:** Project Foundation and Architecture
+- **Approval Status:** **COMPLETE AND APPROVED**
+- **Git Commit:** `a6bea31` (full: `a6bea315d02c0616da15ea734fc265e123a100e0`)
+- **Commit Date:** `2026-12-28 20:13:43 +0100`
+- **Commit Message:** `chore: initialize React application and project architecture`
+- **Detailed Record:** [docs/milestones/01-project-foundation.md](./milestones/01-project-foundation.md)
+
+### Objective & Scope
+Initialize the React + Vite (JavaScript) application with Tailwind CSS v4, React Router DOM, and Lucide React, establish the complete `src/` directory structure, register 12 temporary placeholder routes, set up Git + `.gitignore`, and document setup/status. No design tokens, navigation shell, or page designs were included.
+
+### Summary of Completed Work
+- Initialized React + Vite project (`package.json`, `vite.config.js` with `@vitejs/plugin-react` and `@tailwindcss/vite`, `index.html`).
+- Created full `src/` directory structure with `.gitkeep` markers for empty folders.
+- Centralized route config (`src/data/routes.js`) and neutral site config (`src/data/siteConfig.js`).
+- Implemented reusable `PlaceholderPage.jsx` and wired 12 routes + `*` fallback in `src/App.jsx`.
+- Created `.gitignore`, `README.md`, and `PROJECT_STATUS.md`.
+
+### Files Created (21 files)
+`.gitignore`, `PROJECT_STATUS.md`, `README.md`, `index.html`, `package-lock.json`, `package.json`, `vite.config.js`, `src/App.jsx`, `src/main.jsx`, `src/index.css`, `src/data/routes.js`, `src/data/siteConfig.js`, `src/pages/PlaceholderPage.jsx`, and `.gitkeep` files in `src/assets/icons/`, `src/assets/images/`, `src/components/common/`, `src/components/layout/`, `src/components/navigation/`, `src/hooks/`, `src/styles/`, `src/utils/`.
+
+### Files Modified
+None (initial root commit).
+
+### Dependencies Installed
+- Runtime: `react ^19.3.1`, `react-dom ^19.3.1`, `react-router-dom ^7.18.8`, `lucide-react ^1.96.0`
+- Dev: `vite ^8.4.6`, `@vitejs/plugin-react ^6.4.0`, `tailwindcss ^4.3.5`, `@tailwindcss/vite ^4.3.5`
+
+### Testing & Build Results
+- `npm run build` succeeded (`dist/index.html 0.40 kB`, `dist/assets/index-UqBOviv4.css 9.95 kB`, `dist/assets/index-Bz2kDCZR.js 262.34 kB`, built in `1.69s`).
+- Tailwind CSS v4 utility compilation verified in CSS output (`min-h-screen`, `bg-slate-50`, `display:flex`).
+- Vite dev server verified HTTP `200` on all 12 routes with `<div id="root">`.
+- `lucide-react` `Route` export verified via Node.
+- Live browser console check was **not** run during Milestone 01 (later verified in Milestone 02).
+
+### Known Issues at Completion
+- No live browser DOM check performed in Milestone 01.
+- LF/CRLF Git warnings on Windows (harmless).
+
+---
+
+## Milestone 02 — Design System and Visual Reconnaissance
+
+- **Milestone Number:** 02
+- **Title:** Design System and Visual Reconnaissance
+- **Approval Status:** **COMPLETE AND APPROVED**
+- **Git Commit:** `c669a3d` (full: `c669a3dd8ebd7cec4c1f00e0ead76cf731b0a63f`)
+- **Commit Date:** `2026-12-28 20:35:37 +0100`
+- **Commit Message:** `feat: establish global design system and visual tokens`
+- **Detailed Record:** [docs/milestones/02-design-system.md](./milestones/02-design-system.md)
+
+### Objective & Scope
+Inspect `https://msgoba-2-k13.vercel.app/` in a browser across desktop (`1440px`), tablet (`768px`), and mobile (`390px`) viewports plus accessible inner routes, extract the visual design system, implement centralized Tailwind CSS v4 tokens, typography, global base styles, and minimal reusable utilities without building navigation, footer, or page layouts.
+
+### Summary of Completed Work
+- Inspected reference site CSS bundle (`/_next/static/chunks/16tm3pw5dsxjz.css`), DOM classes, and bounding boxes across desktop, tablet, mobile, and inner routes.
+- Created `src/styles/tokens.css` using `@theme static` so every token emits to `:root` immediately (brand palette, dark surfaces, fonts, type scale, weights, leading, tracking, spacing, containers, radii, shadows, blurs, transitions, breakpoints).
+- Added Fontshare `Satoshi` and Google Fonts `Inter` `<link>` tags in `index.html`.
+- Updated `src/index.css` with `@layer base` defaults (`::selection`, smooth scroll, body ivory/slate, Satoshi) and `@layer components` utilities (`.site-container`, `.section-space*`, `.type-*`, `.eyebrow-label`, `.btn*`, `.glass-nav`, `.glass-dark`, `.text-shadow-sm`).
+- Aligned `PlaceholderPage.jsx` and `src/data/siteConfig.js` to demonstrate the new tokens and updated `PROJECT_STATUS.md`.
+
+### Files Created
+- `src/styles/tokens.css`
+
+### Files Modified
+- `index.html`
+- `src/index.css`
+- `src/pages/PlaceholderPage.jsx`
+- `src/data/siteConfig.js`
+- `PROJECT_STATUS.md`
+
+### Dependencies Installed
+None (reused Milestone 01 packages).
+
+### Testing & Build Results
+- Static token check confirmed all brand colors, dark surfaces, fonts, shadows, radii, container tokens, spacing tokens, glass utilities, and `::selection` are emitted in compiled CSS.
+- Dev server route script confirmed HTTP `200` on all 12 routes with `<div id="root">`.
+- Browser verification (`127.0.0.1:4175`) passed at desktop (`1440×900`) and mobile (`390×844`) with `0` console errors, `17/17` same-origin `200 OK` requests, no horizontal overflow, and verified navigation across `/`, `/about`, `/members`, and `/login`.
+- Final `npm run build` succeeded (`dist/index.html 1.16 kB`, `dist/assets/index-_owP5A6L.css 17.50 kB`, `dist/assets/index-Bzm7mF2f.js 262.43 kB`, built in `1.40s`).
+
+### Known Issues / Limitations
+- Direct `getComputedStyle()` / `document.fonts` JS queries were unavailable in the browser worker sandbox; exact CSS tokens were read from the reference CSS bundle instead.
+- External CDN font requests (`api.fontshare.com`, `fonts.googleapis.com`) were not recorded in the local same-origin browser network log, though `<link>` tags are present and Satoshi rendered visually.
+- `src/styles/tokens.css` comment line 4 mentions `(@theme)` while line 10 uses `@theme static`.
+- `"Inter Fallback"` `@font-face` metrics are not declared in our CSS.
+- Tailwind CSS v4 scans Markdown files by default (utility names mentioned in docs slightly increase CSS size unless `@source not` is added later).
+- Partially inspected inner routes remain documented in `docs/REFERENCE_ANALYSIS.md`.
+
+---
+
+## Pending Task — Documentation & Knowledge Transfer (Current)
+
+- **Status:** In progress (documentation-only; no source code changes).
+- **Commit Message Planned:** `docs: establish comprehensive project knowledge base`
+- **Commit Hash:** Not yet committed at the time of writing this line (verify via `git log -1` after commit).
+
+---
+
+## Upcoming Milestones (Not Started)
+
+- **Milestone 03:** Navigation and Shared Layout Implementation — **Pending Approval**
+- Future milestones (homepage, inner pages, auth UI, QA/accessibility, deployment) are pending scoping and approval.

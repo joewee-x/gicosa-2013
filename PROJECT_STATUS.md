@@ -1,91 +1,74 @@
 # Project Status
 
+> **Quick-Reference Source of Truth** — Read [AGENTS.md](./AGENTS.md) first before starting any task.
+
+## Project Identity
+
+- **Project Name:** Association Portal Frontend (package: `gicosa2013-frontend`; target association details not yet provided)
+- **Reference Website:** https://msgoba-2-k13.vercel.app/
+- **Repository Branch:** `master` (local only; no remote push)
+
+## Current Phase
+
+**Documentation & AI Knowledge Transfer Complete — Ready for Milestone 03 Approval**
+
+## Milestone Summary
+
+| Milestone | Title | Status | Git Commit |
+| --- | --- | --- | --- |
+| **MILESTONE 01** | Project Foundation and Architecture | **COMPLETE AND APPROVED** | `a6bea31` |
+| **MILESTONE 02** | Design System and Visual Reconnaissance | **COMPLETE AND APPROVED** | `c669a3d` |
+| **MILESTONE 03** | Navigation and Shared Layout Implementation | **PENDING APPROVAL** | — |
+
 ## Current Milestone
 
-**Milestone 02: Design System and Visual Reconnaissance** — Complete (awaiting approval before proceeding to Milestone 03).
+**Documentation and Knowledge Base Establishment** (complete once committed as `docs: establish comprehensive project knowledge base`).
 
-## Completed in Milestone 01
+No application source code was modified during this documentation phase.
 
-- Initialized React + Vite (JavaScript, ES Modules) frontend project.
-- Configured Tailwind CSS v4 using the official `@tailwindcss/vite` plugin.
-- Installed core dependencies: `react`, `react-dom`, `react-router-dom`, `lucide-react`.
-- Established the full `src/` directory architecture (`assets/images`, `assets/icons`, `components/common`, `components/layout`, `components/navigation`, `pages`, `data`, `hooks`, `utils`, `styles`).
-- Centralized route configuration in `src/data/routes.js` and site metadata in `src/data/siteConfig.js`.
-- Configured React Router DOM with all 12 required routes plus a `*` fallback route.
-- Created a reusable `PlaceholderPage` component, `.gitignore`, `README.md`, and `PROJECT_STATUS.md`.
-- Committed as `a6bea31` (`chore: initialize React application and project architecture`).
+## Pending Milestones
 
-## Completed in Milestone 02
+1. **Milestone 03 — Navigation and Shared Layout Implementation** *(Pending Approval)*
+   - Fixed `96px` responsive navbar (`.glass-nav` scrolled state, desktop links, action pills, mobile drawer below `1024px`).
+   - Shared 4-column footer (`bg-surface-navy`).
+   - `MainLayout` wrapper for public routes and `AuthLayout` shell for `/login` and `/register`.
+2. **Homepage Implementation (`/`)**
+3. **Public Inner Pages** (`/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`)
+4. **Authentication Pages** (`/login`, `/register` — confirm whether `/join` should also be added)
+5. **Association Content & Media Replacement** (replace neutral placeholders with user-provided association data)
+6. **QA, Accessibility & Responsive Polish**
+7. **Deployment Configuration** (SPA rewrite rules for client-side routing)
 
-### Reference Website Reconnaissance (`https://msgoba-2-k13.vercel.app/`)
+## Last Verified Code Commit
 
-- Inspected homepage and accessible inner routes at Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`).
-- Extracted exact Tailwind v4 `@theme` tokens, color values, fonts, glassmorphism utilities, shadows, radii, and layout dimensions directly from the reference site's compiled CSS bundle and DOM bounding boxes.
-- Audited inner routes:
-  - Accessible (HTTP 200): `/`, `/about`, `/news`, `/members`, `/executives`, `/gallery`, `/impact`, `/businesses`, `/donate`, `/contact`, `/login`, `/register`, `/join`.
-  - Redirect: `/events` resolves to `/gallery`.
-  - Broken on reference: `/privacy` (404) and `/MSGOBA-10th-Anniversary-Magazine.pdf?_rsc=...` (404 on Next.js RSC prefetch).
+- **`c669a3d`** (`c669a3dd8ebd7cec4c1f00e0ead76cf731b0a63f`) — `feat: establish global design system and visual tokens`
+  - Verified build: `dist/index.html 1.16 kB`, `dist/assets/index-_owP5A6L.css 17.50 kB`, `dist/assets/index-Bzm7mF2f.js 262.43 kB` (`1.40s`).
+  - Verified in browser at `1440×900` and `390×844` with `0` console errors and `17/17` same-origin `200 OK` requests.
 
-### Extracted Design Tokens (`src/styles/tokens.css`)
+## Current Application State
 
-Configured using Tailwind CSS v4 `@theme static` so every token is emitted to `:root` immediately:
+- **Implemented & Verified:**
+  - React 19 + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`) + React Router DOM 7 + Lucide React setup.
+  - Full `src/` folder scaffold (`.gitkeep` in empty reserved directories).
+  - 12 routes (`/`, `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`, `/login`, `/register`) plus `*` fallback rendered via `src/pages/PlaceholderPage.jsx`.
+  - Global design tokens (`src/styles/tokens.css` via `@theme static`), Fontshare `Satoshi` & Google Fonts `Inter` links (`index.html`), base styles, and core typography/container utilities (`src/index.css`).
+- **Implemented, Not Yet Visually Exercised on Live Pages:**
+  - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-nav`, `.glass-dark`, `.text-shadow-sm`.
+- **Not Yet Implemented:**
+  - Navbar, mobile drawer, footer, layout shells, homepage, inner pages, auth pages, real association content/assets, backend integration, automated tests, linter/formatter, deployment config.
 
-- **Brand Colors:**
-  - `--color-brand-blue`: `#1f1d6b`
-  - `--color-brand-red`: `#e31b23`
-  - `--color-brand-ivory`: `#f8f7f4`
-  - `--color-brand-slate`: `#111827`
-  - `--color-brand-silver`: `#d9dce3`
-- **Dark Surface Colors (measured from reference sections):**
-  - `--color-surface-navy`: `#090d24` (header & footer)
-  - `--color-surface-dark`: `#07090e` (dark showcase bands & gallery canvas)
-  - `--color-surface-abyss`: `#0a0d14` (about dark wrapper)
-  - `--color-surface-night`: `#090d16` (overlay surface)
-  - `--color-surface-void`: `#04060a` (deepest dark overlay)
-- **Standard Neutrals Used in Reference:** Tailwind v4 gray scale (`#f9fafb`, `#f3f4f6`, `#e5e7eb`, `#d1d5dc`, `#99a1af`, `#6a7282`, `#4a5565`, `#364153`, `#1e2939`, `#101828`), white (`#ffffff`), black (`#000000`).
-- **Spacing & Containers:** `4px` base grid (`--spacing: 0.25rem`); header height `96px` (`6rem`); section vertical padding `64px` (compact), `80px` (default), `96px` (spacious); resolved desktop `.container` width `1280px` (`80rem`); form card widths `448px` (`max-w-md`) and `576px` (`max-w-xl`).
-- **Border Radii:** `lg` `8px`, `xl` `12px`, `2xl` `16px`, `3xl` `24px`, pills `9999px`.
-- **Shadows:** `--shadow-nav-blue`, `--shadow-nav-blue-hover`, `--shadow-nav-red`, `--shadow-nav-red-hover`, `--shadow-glass-nav`, `--shadow-glass-dark`, `--shadow-card`, `--shadow-card-elevated`, and `--text-shadow-sm`.
-- **Breakpoints:** Standard Tailwind v4 breakpoints (`sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`, `2xl: 1536px`).
+## Known Issues & Limitations
 
-### Typography & Font Choices
+- Target association name, branding, copy, photography, bank details, and contact details are still pending from the user.
+- `package.json` uses `"gicosa2013-frontend"` while `index.html` and `src/data/siteConfig.js` use neutral placeholder `"Association Portal"`.
+- Reference site's mobile nav drawer (open state) and pages `/executives`, `/news`, `/impact`, `/businesses`, `/contact`, and `/register` need deeper visual inspection before implementing those milestones.
+- Reference site's `/privacy` link returns HTTP `404`; `/events` redirects to `/gallery`; `/join` exists on reference footer but is not in `src/data/routes.js`.
+- Minor code audit notes: `src/styles/tokens.css` line 4 comment says `(@theme)` while line 10 uses `@theme static`; `"Inter Fallback"` `@font-face` override metrics are not declared; Tailwind v4 scans `.md` files unless `@source not` is added.
+- Reference inspection could not run JS `getComputedStyle()` / `document.fonts` inside the browser worker sandbox (values were read directly from the reference CSS bundle and DOM bounding boxes).
+- No ESLint, Prettier, or automated test runner is installed.
 
-- **Primary Sans & Headings:** `Satoshi` (`300, 400, 500, 700, 900`) loaded via Fontshare CDN (`https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap`), matching the reference exactly.
-- **Secondary / Fallback Sans:** `Inter` (`300..800`) loaded via Google Fonts (`display=swap`), matching the reference's declared fallback variable.
-- **Type Scale:** `--text-xs` (`12px`) through `--text-8xl` (`96px`), display leading `1.05`, section heading leading `1.1–1.25`, body leading `1.625`, eyebrow tracking `0.2em` / `0.3em`.
+## Immediate Next Action
 
-### Global Styles & Reusable Utilities (`src/index.css`)
+**STOP and wait for user approval before beginning Milestone 03 (Navigation and shared layout implementation).**
 
-- Low-specificity `@layer base`: `box-sizing: border-box`, smooth scrolling, body ivory background & slate text, Satoshi font family, font smoothing, responsive media defaults, button/input font inheritance, and `::selection` (`#e31b23` background, white text).
-- Minimal `@layer components` utilities: `.site-container`, `.section-space*`, `.type-display`, `.type-page-title`, `.type-section-title`, `.type-card-title`, `.type-body`, `.type-body-lg`, `.type-caption`, `.eyebrow-label`, `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-outline-red`, `.btn-brand-blue`, `.btn-pill`, `.glass-nav`, `.glass-dark`, `.text-shadow-sm`.
-
-### Responsive Observations
-
-- **Desktop (`1440px`):** Fixed `96px` header with logo, 10 inline nav links, `Magazine` & `Login` pills. Hero displays 2-column row (`h1` `72px` / `leading 1.05`, subtitle `24px`, side-by-side CTAs, `4:5` image `512×640px`). Resolved container width `1280px` with `64px` horizontal padding (`md:px-16`). Stats strip 4-col; footer 4-col (`482px` tall).
-- **Tablet (`768px`):** Desktop nav switches to `40×40px` hamburger below `1024px`. Hero stacks vertically with `72px` `h1`, `24px` subtitle, side-by-side CTAs, centered `384×480px` hero image. Stats strip stays 4-col; Mission/Vision and Footer switch to 2-col.
-- **Mobile (`390px`):** Container horizontal padding drops to `16px` (`px-4`). Hero `h1` scales to `30px`, subtitle and body to `16px`, section headings to `30px`. CTAs stack full-width (`px-6 py-4`). Stats strip collapses to 2-col; cards and footer collapse to 1-col (`1066px` tall).
-
-### Estimated Values & Reference Inspection Limitations
-
-- **Direct `getComputedStyle()` / `document.fonts` JS queries:** Unavailable inside the browser worker sandbox. Instead, exact rules and custom properties were read directly from the reference site's loaded stylesheet (`/_next/static/chunks/16tm3pw5dsxjz.css`), DOM classes, and `boundingBox()` measurements.
-- **External font CDN logging:** The local verification browser check confirmed `<link>` tags loaded and Satoshi rendered visually, though its same-origin network logger only recorded requests to `127.0.0.1:4175` (not external Fontshare/Google Fonts CDN calls).
-- **No invented values:** All core brand hexes, radii, shadows, glassmorphism rules, and type scales come directly from the reference CSS bundle.
-
-### Files Created / Modified in Milestone 02
-
-- Created: `src/styles/tokens.css`
-- Modified: `index.html`, `src/index.css`, `src/pages/PlaceholderPage.jsx`, `src/data/siteConfig.js`, `PROJECT_STATUS.md`
-
-## Outstanding Tasks (Future Milestones)
-
-- **Navigation & Layout Shell:** Shared header, responsive mobile navigation, footer, and page wrappers.
-- **Content & Data Modeling:** Replaceable association data files and media assets.
-- **Public Pages:** Implement Home (`/`), About (`/about`), Members (`/members`), Executives (`/executives`), Gallery (`/gallery`), News (`/news`), Impact (`/impact`), Businesses (`/businesses`), Donate (`/donate`), and Contact (`/contact`).
-- **Authentication Pages:** Implement Login (`/login`) and Register (`/register`) interfaces and flows.
-- **QA & Accessibility:** Responsive verification, keyboard/screen-reader accessibility checks, and final polish.
-- **Deployment:** Configure production hosting and SPA rewrite rules for client-side routing.
-
-## Notes
-
-- No navbar, footer, homepage, or inner page implementations have been started yet per Milestone 02 scope.
-- Git repository remains local (not pushed to GitHub).
+Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).
