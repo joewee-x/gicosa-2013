@@ -146,6 +146,8 @@ Result:
 
 ## Brand Update
 
+Verified brand update commit: `a4a7082` (`feat: adopt green and yellow institutional branding`).
+
 The shared layouts now use the official COCIN Comprehensive College, Gindiri identity:
 
 - Forest green `#036632`

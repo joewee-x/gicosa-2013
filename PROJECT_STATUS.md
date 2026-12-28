@@ -14,6 +14,8 @@
 
 **Brand update:** The official GICOSA emblem green-and-yellow identity has been applied to the global tokens and shared navigation/footer components.
 
+Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional branding`).
+
 ## Milestone Summary
 
 | Milestone | Title | Status | Git Commit |
