@@ -96,15 +96,17 @@ None (reused Milestone 01 packages).
 
 ---
 
-## Pending Task — Documentation & Knowledge Transfer (Current)
+## Documentation & Knowledge Transfer — Complete
 
-- **Status:** In progress (documentation-only; no source code changes).
-- **Commit Message Planned:** `docs: establish comprehensive project knowledge base`
-- **Commit Hash:** Not yet committed at the time of writing this line (verify via `git log -1` after commit).
+- **Status:** **COMPLETE** (documentation-only; no application source code changes).
+- **Git Commit:** `85e52b8` (full: `85e52b8ed855baf1fd7401bb49351e7d4a8c738e`)
+- **Commit Date:** `2026-12-28 20:42:47 +0100`
+- **Commit Message:** `docs: establish comprehensive project knowledge base`
+- **Scope:** Established the comprehensive project knowledge base (`AGENTS.md`, `PROJECT_STATUS.md`, `README.md`, and `docs/` records) so future AI agents can continue without chat history.
 
 ---
 
 ## Upcoming Milestones (Not Started)
 
-- **Milestone 03:** Navigation and Shared Layout Implementation — **Pending Approval**
+- **Milestone 03:** Navigation and Shared Layout Implementation — **PENDING APPROVAL**
 - Future milestones (homepage, inner pages, auth UI, QA/accessibility, deployment) are pending scoping and approval.
