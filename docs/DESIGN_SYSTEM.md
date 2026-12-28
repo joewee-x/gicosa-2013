@@ -160,6 +160,15 @@ Observed reference behavior:
 | `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-outline-green`, `.btn-brand-green`, `.btn-pill` | Institutional button presets | Implemented; use green for primary and yellow for secondary emphasis |
 | `.glass-nav`, `.glass-dark`, `.text-shadow-sm` | Exact glassmorphism & text-shadow helpers | Implemented, **not yet used on live pages** |
 
+## 8. Cloudinary Emblem Delivery
+
+The shared header and footer brand lockup uses `CloudinaryImage` with the verified emblem:
+
+- Public ID: `gicosa-logo`
+- Secure URL: `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`
+
+The image preserves its original aspect ratio with `object-contain`. It uses the same GICOSA branding and is responsive at all header widths.
+
 ## 7. Homepage Implementation
 
 Milestone 04 introduces homepage-only components under `src/components/home/`:

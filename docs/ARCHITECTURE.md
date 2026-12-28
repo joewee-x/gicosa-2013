@@ -47,13 +47,17 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   ├── icons/.gitkeep         # Reserved for custom SVGs/icons
     │   └── images/.gitkeep        # Reserved for local images
     ├── components/
-    │   ├── common/.gitkeep        # Reserved for shared UI primitives
+    │   ├── common/
+    │   │   ├── CloudinaryImage.jsx
+    │   │   └── CloudinaryImageTest.jsx
     │   ├── layout/                # MainLayout, AuthLayout, Footer
     │   ├── home/                  # Homepage-only sections
     │   └── navigation/            # Navbar, BrandLink
     ├── data/
     │   ├── routes.js              # Single source of truth for the 12 routes
     │   ├── navigation.js          # Primary and footer navigation data
+    │   ├── cloudinary.js          # Cloud name and URL transformation helper
+    │   ├── images.js              # Centralized image references
     │   └── siteConfig.js          # Neutral site name, tagline, placeholder copy
     ├── hooks/.gitkeep             # Reserved for custom hooks
     ├── pages/
@@ -109,6 +113,8 @@ export const APP_ROUTES = [
 - **Current (`src/data/`):**
   - `routes.js` — Route definitions (`path`, `label`, `title`).
   - `navigation.js` — Primary header and footer navigation links.
+  - `cloudinary.js` — Cloud name, URL validation, and transformation URL helper.
+  - `images.js` — Centralized branding and future page image references.
   - `siteConfig.js` — Site-wide name (`GICOSA`), milestone tagline (`Milestone 02 — Design System & Visual Tokens`), and placeholder description.
 - **Planned:** Expand `src/data/` with replaceable modules (e.g., `home.js`, `about.js`, `members.js`, `executives.js`, `gallery.js`, `news.js`, `impact.js`, `businesses.js`, `donations.js`, `contact.js`) so no association-specific content is hardcoded in JSX.
 

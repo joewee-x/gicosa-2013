@@ -12,7 +12,11 @@
 
 **Milestone 04 Complete — Awaiting Review and Milestone 05 Approval**
 
+**Cloudinary infrastructure:** COMPLETE — public emblem delivery verified.
+
 **Brand update:** The official GICOSA emblem green-and-yellow identity has been applied to the global tokens and shared navigation/footer components.
+
+**Cloudinary infrastructure:** Public image delivery is configured for cloud `ssmu1zpo`. The verified emblem is `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`.
 
 Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional branding`).
 
@@ -25,6 +29,7 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **Documentation** | Documentation & AI Knowledge Transfer | **COMPLETE** | `85e52b8` |
 | **MILESTONE 03** | Navigation and Shared Layout Implementation | **COMPLETE** | `99b1ef7` |
 | **MILESTONE 04** | Homepage Implementation | **COMPLETE** | `67a1c7a` |
+| **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | Pending commit hash |
 
 ## Current Milestone
 
@@ -67,6 +72,8 @@ The `/` route now renders a responsive GICOSA homepage with hero, highlights, fo
   - Accessible mobile drawer with Escape handling and route-selection/body-scroll cleanup.
   - Shared responsive 4-column footer.
   - `MainLayout` for public routes and `AuthLayout` for `/login` and `/register`.
+  - Central Cloudinary URL helper, image library, reusable image component, and header emblem integration.
+  - Verified Cloudinary emblem: `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`.
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
   - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-dark`, `.text-shadow-sm`.
 - **Not Yet Implemented:**

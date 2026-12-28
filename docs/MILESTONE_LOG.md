@@ -174,6 +174,27 @@ Recreate the reference homepage composition at `/` using the GICOSA green/yellow
 
 ---
 
+## Cloudinary Image Infrastructure
+
+- **Infrastructure Task:** Public Cloudinary image delivery setup
+- **Status:** **COMPLETE**
+- **Git Commit:** Pending final infrastructure commit
+- **Commit Message:** `feat: integrate Cloudinary image delivery`
+- **Detailed Record:** [docs/milestones/cloudinary-image-infrastructure.md](./milestones/cloudinary-image-infrastructure.md)
+
+### Summary
+- Added cloud name and URL helper in `src/data/cloudinary.js`.
+- Added centralized image categories in `src/data/images.js`.
+- Added reusable `CloudinaryImage` and development-only test component.
+- Replaced the shared header/footer emblem with the verified Cloudinary secure URL.
+- Verified HTTP `200`, natural dimensions `1061 × 1024`, responsive rendering, and no console errors.
+
+### Security
+- No API secret or upload credentials are stored.
+- Member uploads and unsigned uploads remain unimplemented.
+
+---
+
 ## Upcoming Milestones (Not Started)
 
 - **Milestone 04:** Homepage Implementation — **COMPLETE**

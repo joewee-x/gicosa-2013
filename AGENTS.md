@@ -18,6 +18,7 @@
 - **Type:** Frontend-only recreation of an alumni/class association website using React, Vite, JavaScript (ES Modules), and Tailwind CSS v4.
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Official Brand Palette:** Green `#036632` is primary, yellow `#FBE230` is secondary, and `src/assets/images/gicosa.jpg` is the emblem source of truth.
+- **Cloudinary:** Public delivery uses cloud name `ssmu1zpo`. Central helper: `src/data/cloudinary.js`; image library: `src/data/images.js`; reusable component: `src/components/common/CloudinaryImage.jsx`. Never add API secrets or upload credentials to frontend files.
 - **Core Rule:** Recreate the reference website's visual structure, responsiveness, and frontend functionality while keeping all association-specific identity, copy, media, and links replaceable. **Do not invent the target association's name, members, history, bank details, or contact information.**
 
 ## 2. Technology Stack
@@ -62,6 +63,7 @@ Supporting references:
 - [docs/DECISIONS.md](./docs/DECISIONS.md) — Recorded technical and architectural decisions.
 - [docs/milestones/01-project-foundation.md](./docs/milestones/01-project-foundation.md) — Milestone 01 record.
 - [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) — Milestone 02 record.
+- [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) — Cloudinary configuration and usage.
 - [README.md](./README.md) — Developer setup, commands, and overview.
 
 ## 5. Current Folder Structure

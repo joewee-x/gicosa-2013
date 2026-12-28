@@ -1,18 +1,24 @@
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../../data/siteConfig.js';
-import emblem from '../../assets/images/gicosa.jpg';
+import CloudinaryImage from '../common/CloudinaryImage.jsx';
+import { IMAGES } from '../../data/images.js';
 
 function BrandLink({ inverse = false }) {
+  const emblem = IMAGES.branding.emblem;
+
   return (
     <Link
       to="/"
       className="flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
       aria-label={`${SITE_CONFIG.name} home`}
     >
-      <img
+      <CloudinaryImage
+        secureUrl={emblem.secureUrl}
+        alt={emblem.alt}
+        width={emblem.width}
+        height={emblem.height}
+        priority
         className="h-12 w-12 rounded-xl object-contain"
-        src={emblem}
-        alt=""
       />
       <span className="leading-none">
         <span className="block text-sm font-black uppercase tracking-wider text-white">

@@ -29,6 +29,16 @@ Frontend recreation of an alumni/class association website built with React, Vit
 npm install
 ```
 
+### Cloudinary Configuration
+
+Copy `.env.example` to `.env.local` if an environment override is needed:
+
+```text
+VITE_CLOUDINARY_CLOUD_NAME=ssmu1zpo
+```
+
+The frontend uses public image delivery only. No API secret or upload credential belongs in this repository or Vite environment variables.
+
 ### Development Commands
 
 Start the local Vite development server with HMR:
@@ -82,13 +92,15 @@ npm run preview
     │   ├── images/             # Static image assets (.gitkeep)
     │   └── icons/              # Custom SVG/icon assets (.gitkeep)
     ├── components/
-    │   ├── common/             # Shared UI primitives (.gitkeep)
+    │   ├── common/             # Shared UI primitives and CloudinaryImage
     │   ├── layout/             # MainLayout, AuthLayout, Footer
     │   ├── navigation/         # Navbar and BrandLink
     │   └── home/               # Homepage sections
     ├── data/
     │   ├── routes.js           # Centralized route definitions (12 routes)
     │   ├── navigation.js       # Primary and footer navigation data
+    │   ├── cloudinary.js       # Cloud name and Cloudinary URL helper
+    │   ├── images.js           # Centralized image references
     │   └── siteConfig.js       # Neutral site metadata & placeholder copy
     ├── hooks/                  # Custom React hooks (.gitkeep)
     ├── pages/
@@ -118,6 +130,8 @@ npm run preview
 | [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) | Milestone 02 record (`c669a3d`) |
 | [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) | Milestone 03 navigation and layout record |
 | [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) | Milestone 04 homepage record |
+| [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
+| [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 
 ## Git Workflow
 

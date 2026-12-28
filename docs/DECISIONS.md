@@ -81,3 +81,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** Milestone 04 requires visual fidelity, while project context explicitly prohibits inventing association-specific facts or media.
 - **Alternatives Considered:** Using random stock photography (rejected as misleading) and displaying reference-original MSGOBA content (rejected as not representing GICOSA).
 - **Consequences:** The homepage includes clearly replaceable foundation copy, institutional identity content, archive placeholders, and an event-details placeholder. Approved GICOSA content and photography can be substituted later.
+
+### ADR-014: Public Cloudinary Image Delivery
+- **Decision:** Use Cloudinary public delivery URLs for frontend images, with cloud name `ssmu1zpo`, centralized in `src/data/cloudinary.js` and `src/data/images.js`.
+- **Reason:** The project is currently frontend-only and requires a reusable image infrastructure before future page and media implementation.
+- **Alternatives Considered:** Unsigned uploads or frontend secret credentials (rejected due to security risks); member upload implementation (rejected as out of scope without a backend).
+- **Consequences:** Complete Secure URLs remain unchanged, Public IDs generate `f_auto,q_auto,c_limit` URLs, and new assets can be added through the image library. No API secret or upload capability is exposed.
