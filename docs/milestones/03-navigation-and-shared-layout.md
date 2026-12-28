@@ -14,10 +14,12 @@ Implement the shared responsive navigation and layout system while preserving th
 ## 2. Implemented Features
 
 - Fixed `96px` public header
-- Deep-navy unscrolled header state
+- Dark-green unscrolled header state
 - Scroll-triggered `.glass-nav` state
 - Centralized 10-link primary navigation
-- Neutral `Association Portal` brand lockup
+- Neutral `GICOSA.` brand lockup with `Set 2013` subtitle
+- Official `src/assets/images/gicosa.jpg` emblem used in the header/footer brand lockup
+- Green and yellow institutional brand palette
 - Desktop Magazine placeholder and Login action
 - Accessible mobile hamburger and drawer
 - Escape-key drawer dismissal
@@ -141,6 +143,24 @@ Result:
 - No real authentication behavior was implemented.
 - The full page designs remain placeholders.
 - Mobile drawer open-state visual details are now implemented; deeper per-page visual inspection remains future work.
+
+## Brand Update
+
+The shared layouts now use the official COCIN Comprehensive College, Gindiri identity:
+
+- Forest green `#036632`
+- Golden yellow `#FBE230`
+- Dark green `#024B25`
+- Light green `#EAF4ED`
+- Pale yellow `#FFF9D9`
+- Neutral `#F8F9F6`
+- Text `#202820`
+- Muted text `#68736B`
+- Border `#E1E8E1`
+- Black `#030303`
+- White `#FFFFFF`
+
+The emblem source of truth is `src/assets/images/gicosa.jpg`. It is not recoloured or stretched. White text is used on green, while black text is used on yellow.
 
 ## 11. Outstanding Work
 

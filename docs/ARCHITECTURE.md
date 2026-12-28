@@ -108,7 +108,7 @@ export const APP_ROUTES = [
 - **Current (`src/data/`):**
   - `routes.js` — Route definitions (`path`, `label`, `title`).
   - `navigation.js` — Primary header and footer navigation links.
-  - `siteConfig.js` — Site-wide name (`Association Portal`), milestone tagline (`Milestone 02 — Design System & Visual Tokens`), and placeholder description.
+  - `siteConfig.js` — Site-wide name (`GICOSA.`), milestone tagline (`Milestone 02 — Design System & Visual Tokens`), and placeholder description.
 - **Planned:** Expand `src/data/` with replaceable modules (e.g., `home.js`, `about.js`, `members.js`, `executives.js`, `gallery.js`, `news.js`, `impact.js`, `businesses.js`, `donations.js`, `contact.js`) so no association-specific content is hardcoded in JSX.
 
 ## 5. Styling Architecture

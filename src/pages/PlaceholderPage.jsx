@@ -10,15 +10,15 @@ function PlaceholderPage({ title, path, description, isNotFound = false }) {
   }, [title]);
 
   return (
-    <main className="min-h-screen bg-brand-ivory text-brand-slate flex items-center justify-center py-12">
+    <main className="min-h-screen bg-brand-neutral text-brand-text flex items-center justify-center py-12">
       <div className="site-container flex justify-center">
         <section className="w-full max-w-3xl rounded-2xl border border-gray-200 bg-white p-8 md:p-10 shadow-lg">
           <header className="mb-6 border-b border-gray-100 pb-5">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-blue/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-blue">
-              <RouteIcon className="h-3.5 w-3.5 text-brand-red" aria-hidden="true" />
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-light-green px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-green">
+              <RouteIcon className="h-3.5 w-3.5 text-brand-green" aria-hidden="true" />
               <span>{SITE_CONFIG.tagline}</span>
             </div>
-            <h1 className="type-section-title text-brand-slate">{title}</h1>
+            <h1 className="type-section-title text-brand-green">{title}</h1>
             <p className="mt-2 font-mono text-sm text-gray-500">
               {isNotFound ? 'Unmatched route' : `Route: ${path}`}
             </p>
@@ -39,8 +39,8 @@ function PlaceholderPage({ title, path, description, isNotFound = false }) {
                     className={({ isActive }) =>
                       `inline-flex items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'border-brand-blue bg-brand-blue text-white'
-                          : 'border-gray-200 bg-white text-brand-slate hover:border-brand-red hover:text-brand-red'
+                          ? 'border-brand-green bg-brand-green text-white'
+                          : 'border-brand-border bg-white text-brand-text hover:border-brand-green hover:text-brand-green'
                       }`
                     }
                   >

@@ -130,7 +130,7 @@ Implement the fixed responsive public header, mobile drawer, scroll-triggered gl
 - All 12 routes loaded under the local Vite server.
 - Browser verification passed at `390×844`, `768×1024`, `1024×768`, `1280×900`, and `1440×900` with no horizontal overflow.
 - Mobile open, close, Escape, route-selection close, and scroll-lock behavior passed.
-- Scroll behavior changed the public header from navy to `.glass-nav` with `rgba(31,29,107,0.85)` and `blur(12px)`.
+- The official green/yellow brand update uses dark-green header surfaces, a green glass scroll state, yellow active accents, and the emblem asset in `src/assets/images/gicosa.jpg`.
 - Desktop 10-link navigation was confirmed at `1280px` and `1440px`.
 
 ### Known Limitations

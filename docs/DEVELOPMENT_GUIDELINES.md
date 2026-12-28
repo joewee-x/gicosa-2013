@@ -43,7 +43,7 @@ Engineering standards for all human developers and AI coding agents working on t
 
 - Define global design tokens in `src/styles/tokens.css` inside `@theme static { ... }` (for Tailwind utilities + `:root` variables) or `:root { ... }` (for semantic CSS-only variables).
 - Keep base resets in `@layer base` and shared reusable presets in `@layer components` inside `src/index.css`.
-- Prefer Tailwind v4 utility classes referencing design tokens (`bg-brand-blue`, `text-brand-red`, `bg-brand-ivory`, `text-brand-slate`, `font-heading`) over arbitrary hex values when a token exists.
+- Prefer Tailwind v4 utility classes referencing official institutional tokens (`bg-brand-green`, `text-brand-yellow`, `bg-brand-light-green`, `text-brand-text`, `font-heading`) over arbitrary hex values when a token exists.
 - Avoid inline `style={{ ... }}` unless computing dynamic runtime values (e.g., scroll progress percentages).
 - Do not add `tailwind.config.js` or competing CSS frameworks.
 
@@ -54,7 +54,7 @@ Engineering standards for all human developers and AI coding agents working on t
 - Mark decorative icons `aria-hidden="true"` and provide `aria-label` on icon-only buttons (e.g., mobile hamburger toggle, close button, social icon links).
 - Provide descriptive `alt` text for meaningful images (`alt=""` for purely decorative visuals).
 - Preserve keyboard navigation, visible focus states (`focus:ring-4` / `focus-visible`), and `aria-current="page"` on active `<NavLink>` items (handled automatically by React Router).
-- Check sufficient color contrast on dark (`#090d24`, `#07090e`) and light (`#ffffff`, `#f8f7f4`) surfaces.
+- Check sufficient contrast on green (`#036632`, `#024B25`) and yellow (`#FBE230`) surfaces. Use white text on green and black text on yellow; never use yellow text on white.
 
 ## 7. Responsive Development
 

@@ -3,7 +3,9 @@
 ## 1. Project Identity
 
 - **Package Name:** `gicosa2013-frontend` (set in `package.json`, derived from workspace folder `Gicosa2013/frontend`)
-- **Current Display Title:** `Association Portal` (neutral placeholder in `index.html` and `src/data/siteConfig.js`)
+- **Current Display Title:** `GICOSA.` (`Set 2013` in the header and footer brand subtitle)
+- **Official Emblem:** `src/assets/images/gicosa.jpg`
+- **Brand Identity:** Forest green `#036632` as dominant; golden yellow `#FBE230` as secondary; dark green, neutral, and text tokens support the interface.
 - **Target Association Name & Details:** **Not yet provided.** The original reference association's branding, copy, people, projects, banking details, and media will eventually be replaced with the user's own association information. Do not invent or assume target association details.
 
 ## 2. Project Purpose & Objective

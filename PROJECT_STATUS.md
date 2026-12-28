@@ -4,13 +4,15 @@
 
 ## Project Identity
 
-- **Project Name:** Association Portal Frontend (package: `gicosa2013-frontend`; target association details not yet provided)
+- **Project Name:** GICOSA. — Set 2013 (package: `gicosa2013-frontend`)
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Repository Branch:** `master` (local only; no remote push)
 
 ## Current Phase
 
 **Milestone 03 Complete — Awaiting Review and Milestone 04 Approval**
+
+**Brand update:** The official GICOSA emblem green-and-yellow identity has been applied to the global tokens and shared navigation/footer components.
 
 ## Milestone Summary
 
@@ -51,6 +53,8 @@ The fixed public navigation, mobile drawer, scroll state, shared footer, `MainLa
   - 12 routes (`/`, `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`, `/login`, `/register`) plus `*` fallback rendered via `src/pages/PlaceholderPage.jsx`.
   - Global design tokens (`src/styles/tokens.css` via `@theme static`), Fontshare `Satoshi` & Google Fonts `Inter` links (`index.html`), base styles, and core typography/container utilities (`src/index.css`).
   - Centralized primary and footer navigation data in `src/data/navigation.js`.
+  - Official emblem asset used in the shared brand lockup: `src/assets/images/gicosa.jpg`.
+  - Global institutional palette: green `#036632`, yellow `#FBE230`, dark green `#024B25`, light green `#EAF4ED`, pale yellow `#FFF9D9`, neutral `#F8F9F6`, text `#202820`, muted `#68736B`, border `#E1E8E1`.
   - Fixed `96px` public navbar with scroll-triggered glass state.
   - Accessible mobile drawer with Escape handling and route-selection/body-scroll cleanup.
   - Shared responsive 4-column footer.
@@ -63,7 +67,7 @@ The fixed public navigation, mobile drawer, scroll state, shared footer, `MainLa
 ## Known Issues & Limitations
 
 - Target association name, branding, copy, photography, bank details, and contact details are still pending from the user.
-- `package.json` uses `"gicosa2013-frontend"` while `index.html` and `src/data/siteConfig.js` use neutral placeholder `"Association Portal"`.
+- `package.json` uses `"gicosa2013-frontend"` while `index.html` and `src/data/siteConfig.js` use the supplied identity `"GICOSA."` and `"Set 2013"`.
 - Reference site's mobile nav drawer (open state) and pages `/executives`, `/news`, `/impact`, `/businesses`, `/contact`, and `/register` need deeper visual inspection before implementing those milestones.
 - Reference site's `/privacy` link returns HTTP `404`; `/events` redirects to `/gallery`; `/join` exists on reference footer but is not in `src/data/routes.js`.
 - Minor code audit notes: `src/styles/tokens.css` line 4 comment says `(@theme)` while line 10 uses `@theme static`; `"Inter Fallback"` `@font-face` override metrics are not declared; Tailwind v4 scans `.md` files unless `@source not` is added.

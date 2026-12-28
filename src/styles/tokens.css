@@ -2,25 +2,31 @@
    Design System Tokens
    Extracted from reference website: https://msgoba-2-k13.vercel.app/
    Configured for Tailwind CSS v4 (@theme) so tokens generate both CSS
-   custom properties on :root and utility classes (e.g. bg-brand-blue).
+   custom properties on :root and utility classes (e.g. bg-brand-green).
    ========================================================================== */
 
 /* Use `@theme static` so every design token is emitted to :root and available
    immediately in CSS/DevTools even before future milestones reference it. */
 @theme static {
   /* ------------------------------------------------------------------------
-     Brand Colors (exact reference tokens)
+     Official GICOSA Brand Colors
      ------------------------------------------------------------------------ */
-  --color-brand-blue: #1f1d6b;
-  --color-brand-red: #e31b23;
-  --color-brand-ivory: #f8f7f4;
-  --color-brand-slate: #111827;
-  --color-brand-silver: #d9dce3;
+  --color-brand-green: #036632;
+  --color-brand-yellow: #fbe230;
+  --color-brand-dark-green: #024b25;
+  --color-brand-light-green: #eaf4ed;
+  --color-brand-pale-yellow: #fff9d9;
+  --color-brand-neutral: #f8f9f6;
+  --color-brand-text: #202820;
+  --color-brand-muted: #68736b;
+  --color-brand-border: #e1e8e1;
+  --color-brand-black: #030303;
+  --color-brand-white: #ffffff;
 
   /* ------------------------------------------------------------------------
      Surface & Dark Canvas Colors (measured from reference sections)
      ------------------------------------------------------------------------ */
-  --color-surface-navy: #090d24;   /* Header & footer background */
+  --color-surface-header: #024b25; /* Header & footer background */
   --color-surface-dark: #07090e;   /* Dark showcase sections & gallery canvas */
   --color-surface-abyss: #0a0d14;  /* About page outer dark wrapper */
   --color-surface-night: #090d16;  /* Subtle dark overlay surface */
@@ -111,10 +117,10 @@
   /* ------------------------------------------------------------------------
      Shadows (exact reference values)
      ------------------------------------------------------------------------ */
-  --shadow-nav-blue: 0 4px 14px 0 rgba(31, 29, 107, 0.39);
-  --shadow-nav-blue-hover: 0 6px 20px rgba(31, 29, 107, 0.23);
-  --shadow-nav-red: 0 4px 14px 0 rgba(220, 38, 38, 0.39);
-  --shadow-nav-red-hover: 0 6px 20px rgba(220, 38, 38, 0.23);
+  --shadow-nav-green: 0 4px 14px 0 rgba(3, 102, 50, 0.39);
+  --shadow-nav-green-hover: 0 6px 20px rgba(3, 102, 50, 0.23);
+  --shadow-nav-yellow: 0 4px 14px 0 rgba(251, 226, 48, 0.39);
+  --shadow-nav-yellow-hover: 0 6px 20px rgba(251, 226, 48, 0.23);
   --shadow-glass-nav: 0 4px 30px rgba(0, 0, 0, 0.1);
   --shadow-glass-dark: 0 4px 30px rgba(0, 0, 0, 0.5);
   --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);

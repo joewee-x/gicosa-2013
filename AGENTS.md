@@ -14,9 +14,10 @@
 
 ## 1. Project Overview
 
-- **Repository / Package:** `gicosa2013-frontend` (configured as `"Association Portal"` in `index.html` and `src/data/siteConfig.js` pending final brand content replacement).
+- **Repository / Package:** `gicosa2013-frontend` (display identity is `"GICOSA."` with `"Set 2013"`).
 - **Type:** Frontend-only recreation of an alumni/class association website using React, Vite, JavaScript (ES Modules), and Tailwind CSS v4.
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
+- **Official Brand Palette:** Green `#036632` is primary, yellow `#FBE230` is secondary, and `src/assets/images/gicosa.jpg` is the emblem source of truth.
 - **Core Rule:** Recreate the reference website's visual structure, responsiveness, and frontend functionality while keeping all association-specific identity, copy, media, and links replaceable. **Do not invent the target association's name, members, history, bank details, or contact information.**
 
 ## 2. Technology Stack
@@ -129,7 +130,7 @@ Supporting references:
 
 - Design tokens live in `src/styles/tokens.css` inside `@theme static { ... }` and `:root { ... }`.
 - Global base styles and minimal reusable component classes live in `src/index.css` inside `@layer base` and `@layer components`.
-- Use Tailwind CSS v4 utility classes and registered token utilities (`bg-brand-blue`, `text-brand-red`, `bg-brand-ivory`, `text-brand-slate`, `text-brand-silver`, `bg-surface-navy`, `bg-surface-dark`, `font-heading`, `font-sans`, etc.).
+- Use Tailwind CSS v4 utility classes and registered institutional tokens (`bg-brand-green`, `text-brand-yellow`, `bg-brand-light-green`, `text-brand-text`, `text-brand-muted`, `bg-surface-header`, `bg-surface-dark`, `font-heading`, `font-sans`, etc.).
 - Do not introduce a conflicting CSS framework, `tailwind.config.js` (Tailwind v4 uses CSS-first configuration), or unnecessary inline styles.
 - Preserve visual fidelity to `https://msgoba-2-k13.vercel.app/` — do not invent personal design preferences.
 

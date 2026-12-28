@@ -1,6 +1,6 @@
 # Design System Documentation
 
-Source of truth for the global visual system extracted during **Milestone 02** from `https://msgoba-2-k13.vercel.app/` and implemented in `src/styles/tokens.css`, `src/index.css`, and `index.html`.
+Source of truth for the global visual system. The layout basis was extracted during **Milestone 02** from `https://msgoba-2-k13.vercel.app/`; the official GICOSA institutional brand palette was updated from `src/assets/images/gicosa.jpg` and is implemented in `src/styles/tokens.css`, `src/index.css`, and `index.html`.
 
 ## 1. Provenance & Accuracy Legend
 
@@ -11,15 +11,21 @@ Source of truth for the global visual system extracted during **Milestone 02** f
 
 ## 2. Color Palette
 
-### Brand Colors — Exact (Reference `@theme`)
+### Official GICOSA Brand Colors
 
 | CSS Variable | HEX | Reference Role | Implementation |
 | --- | --- | --- | --- |
-| `--color-brand-blue` | `#1f1d6b` | Primary brand accent, heading highlights, scrolled nav glass tint, form focus/submit | `src/styles/tokens.css` line 14 |
-| `--color-brand-red` | `#e31b23` | Primary CTA, active nav link, eyebrows, pull-quote border, `::selection` highlight | `src/styles/tokens.css` line 15 |
-| `--color-brand-ivory` | `#f8f7f4` | Default page body background (`body`), light accent bands | `src/styles/tokens.css` line 16 |
-| `--color-brand-slate` | `#111827` | Default body text (`body`), dark pill CTAs, `.glass-dark` base | `src/styles/tokens.css` line 17 |
-| `--color-brand-silver` | `#d9dce3` | Muted text on dark surfaces (footer links, dark bios) | `src/styles/tokens.css` line 18 |
+| `--color-brand-green` | `#036632` | Primary navigation, buttons, active states, headings and important links |
+| `--color-brand-yellow` | `#FBE230` | Secondary buttons, badges, accents and highlighted states |
+| `--color-brand-dark-green` | `#024B25` | Header/footer, hover surfaces and deep green emphasis |
+| `--color-brand-light-green` | `#EAF4ED` | Light selected states and soft green backgrounds |
+| `--color-brand-pale-yellow` | `#FFF9D9` | Pale yellow accents and secondary-button hover |
+| `--color-brand-neutral` | `#F8F9F6` | Neutral page background |
+| `--color-brand-text` | `#202820` | Primary text |
+| `--color-brand-muted` | `#68736B` | Muted text |
+| `--color-brand-border` | `#E1E8E1` | Borders and dividers |
+| `--color-brand-black` | `#030303` | High-contrast text and emblem-derived black |
+| `--color-brand-white` | `#FFFFFF` | Text and surfaces on dark green |
 
 ### Dark Surface Colors — Measured (Named Semantically in Repo)
 
@@ -27,7 +33,7 @@ The reference uses these as arbitrary Tailwind hex classes (e.g., `bg-[#090D24]`
 
 | CSS Variable | HEX | Reference Usage | Implementation |
 | --- | --- | --- | --- |
-| `--color-surface-navy` | `#090d24` | Fixed header (unscrolled) & footer background | `src/styles/tokens.css` line 23 |
+| `--color-surface-header` | `#024B25` | Fixed header (unscrolled) & footer background |
 | `--color-surface-dark` | `#07090e` | Dark showcase bands & `/gallery` canvas | `src/styles/tokens.css` line 24 |
 | `--color-surface-abyss` | `#0a0d14` | `/about` outer dark wrapper | `src/styles/tokens.css` line 25 |
 | `--color-surface-night` | `#090d16` | Subtle dark overlay surface | `src/styles/tokens.css` line 26 |
@@ -107,10 +113,10 @@ Not duplicated as custom tokens in `tokens.css` (available natively via Tailwind
 
 ### Shadows & Glassmorphism — Exact
 
-- `--shadow-nav-blue`: `0 4px 14px 0 rgba(31, 29, 107, 0.39)`
-- `--shadow-nav-blue-hover`: `0 6px 20px rgba(31, 29, 107, 0.23)`
-- `--shadow-nav-red`: `0 4px 14px 0 rgba(220, 38, 38, 0.39)`
-- `--shadow-nav-red-hover`: `0 6px 20px rgba(220, 38, 38, 0.23)`
+- `--shadow-nav-green`: `0 4px 14px 0 rgba(3, 102, 50, 0.39)`
+- `--shadow-nav-green-hover`: `0 6px 20px rgba(3, 102, 50, 0.23)`
+- `--shadow-nav-yellow`: `0 4px 14px 0 rgba(251, 226, 48, 0.39)`
+- `--shadow-nav-yellow-hover`: `0 6px 20px rgba(251, 226, 48, 0.23)`
 - `--shadow-glass-nav`: `0 4px 30px rgba(0, 0, 0, 0.1)`
 - `--shadow-glass-dark`: `0 4px 30px rgba(0, 0, 0, 0.5)`
 - `--shadow-card`: `0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)`
@@ -151,5 +157,5 @@ Observed reference behavior:
 | `.type-caption` | `12px`, semibold, uppercase, `0.1em` tracking | Used in `PlaceholderPage.jsx` — verified |
 | `.section-space`, `-compact`, `-spacious` | Vertical section padding (`80px` / `64px` / `96px`) | Implemented, **not yet used on live pages** |
 | `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label` | Reference typography presets | Implemented, **not yet used on live pages** |
-| `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-outline-red`, `.btn-brand-blue`, `.btn-pill` | Reference button presets | Implemented, **not yet used on live pages** |
+| `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-outline-green`, `.btn-brand-green`, `.btn-pill` | Institutional button presets | Implemented; use green for primary and yellow for secondary emphasis |
 | `.glass-nav`, `.glass-dark`, `.text-shadow-sm` | Exact glassmorphism & text-shadow helpers | Implemented, **not yet used on live pages** |

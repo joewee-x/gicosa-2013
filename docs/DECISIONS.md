@@ -69,3 +69,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** The desktop header contains 10 navigation links plus two action elements. A `1024px` breakpoint caused crowding, while `1280px` retained a clean header and matched the established `xl` Tailwind breakpoint.
 - **Alternatives Considered:** Desktop navigation at `1024px` (rejected after viewport stress testing), hiding action pills at intermediate widths (rejected because it would reduce visual fidelity), and duplicating route trees (rejected to preserve centralized routing).
 - **Consequences:** Tablet and widths below `1280px` use the accessible mobile drawer. Public routes receive `MainLayout`; `/login` and `/register` receive `AuthLayout` without a navbar or footer.
+
+### ADR-012: Official GICOSA Green and Yellow Institutional Palette
+- **Decision:** Replace the reference-site blue/red identity with forest green `#036632`, golden yellow `#FBE230`, dark green `#024B25`, and the supplied neutral supporting palette.
+- **Reason:** The supplied `src/assets/images/gicosa.jpg` emblem establishes green and yellow as the school's official institutional identity.
+- **Alternatives Considered:** Retaining blue/red as legacy brand accents (rejected because they no longer represent the official identity); creating extra palette variations (rejected in favor of a small, accessible token set).
+- **Consequences:** Shared navigation, footer, placeholder, authentication, buttons, links, and selection styles use centralized green/yellow tokens. Yellow is reserved for accents and black-text interactions; it is not used as low-contrast white text.

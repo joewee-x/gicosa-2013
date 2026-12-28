@@ -1,4 +1,4 @@
-# Association Portal Frontend
+# GICOSA. — Set 2013 Frontend
 
 Frontend recreation of an alumni/class association website built with React, Vite, JavaScript (ES Modules), and Tailwind CSS v4. Visual structure and design tokens match the reference website while keeping association branding, copy, media, and data replaceable.
 
