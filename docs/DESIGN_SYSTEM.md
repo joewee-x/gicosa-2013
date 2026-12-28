@@ -159,3 +159,19 @@ Observed reference behavior:
 | `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label` | Reference typography presets | Implemented, **not yet used on live pages** |
 | `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-outline-green`, `.btn-brand-green`, `.btn-pill` | Institutional button presets | Implemented; use green for primary and yellow for secondary emphasis |
 | `.glass-nav`, `.glass-dark`, `.text-shadow-sm` | Exact glassmorphism & text-shadow helpers | Implemented, **not yet used on live pages** |
+
+## 7. Homepage Implementation
+
+Milestone 04 introduces homepage-only components under `src/components/home/`:
+
+- `HomePage.jsx` composes the complete route
+- `HeroSection.jsx`
+- `HighlightsStrip.jsx`
+- `FoundationSection.jsx`
+- `LegacySection.jsx`
+- `MissionVisionSection.jsx`
+- `NetworkSection.jsx`
+- `ArchivesSection.jsx`
+- `GatheringsSection.jsx`
+
+Homepage copy is centralized in `src/data/home.js`. Official association-specific facts and media are deliberately not invented. The emblem at `src/assets/images/gicosa.jpg` is the only official homepage image asset.

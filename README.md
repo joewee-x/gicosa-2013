@@ -1,10 +1,10 @@
-# GICOSA. — Set 2013 Frontend
+# GICOSA — Set 2013 Frontend
 
 Frontend recreation of an alumni/class association website built with React, Vite, JavaScript (ES Modules), and Tailwind CSS v4. Visual structure and design tokens match the reference website while keeping association branding, copy, media, and data replaceable.
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–03 are complete. Milestone 03 (Navigation and Shared Layout) is awaiting user review; the next milestone is pending explicit approval.
+- **Current Stage:** Milestones 01–04 are complete. Milestone 04 (Homepage Implementation) is awaiting user review; the next milestone is pending explicit approval.
 
 ## Technology Stack
 
@@ -75,7 +75,8 @@ npm run preview
 │   └── milestones/
 │       ├── 01-project-foundation.md
 │       ├── 02-design-system.md
-│       └── 03-navigation-and-shared-layout.md
+│       ├── 03-navigation-and-shared-layout.md
+│       └── 04-homepage-implementation.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
@@ -83,7 +84,8 @@ npm run preview
     ├── components/
     │   ├── common/             # Shared UI primitives (.gitkeep)
     │   ├── layout/             # MainLayout, AuthLayout, Footer
-    │   └── navigation/         # Navbar and BrandLink
+    │   ├── navigation/         # Navbar and BrandLink
+    │   └── home/               # Homepage sections
     ├── data/
     │   ├── routes.js           # Centralized route definitions (12 routes)
     │   ├── navigation.js       # Primary and footer navigation data
@@ -115,6 +117,7 @@ npm run preview
 | [docs/milestones/01-project-foundation.md](./docs/milestones/01-project-foundation.md) | Milestone 01 record (`a6bea31`) |
 | [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) | Milestone 02 record (`c669a3d`) |
 | [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) | Milestone 03 navigation and layout record |
+| [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) | Milestone 04 homepage record |
 
 ## Git Workflow
 

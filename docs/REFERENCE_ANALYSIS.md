@@ -45,7 +45,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Reusable Components:** Eyebrow label, section heading block, stat item, Mission/Vision card, portrait frame with glass badge, pill & rectangular CTAs.
 - **Interactive Elements:** Navigation links, Hero CTAs (external WhatsApp link on reference + `/members`), Archives link (`/gallery`), Events links (`/events`).
 - **Responsive Observations:** Hero image moves below text on tablet/mobile; CTAs stay side-by-side at `768px` and stack full-width at `390px`; stats grid `4→4→2`; Mission/Vision grid `2→2→1`; Foundation image moves above text on mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Implemented in **Milestone 04** using the official GICOSA green/yellow palette and neutral, replaceable content. Official section photography and association statistics were unavailable, so the emblem and documented placeholders are used.
 
 ### 2. About (`/about`) — *Fully Inspected (Desktop)*
 - **Purpose:** Detailed history, heritage, mission, vision, and foundation narrative.

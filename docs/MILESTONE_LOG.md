@@ -140,7 +140,42 @@ Implement the fixed responsive public header, mobile drawer, scroll-triggered gl
 
 ---
 
+## Milestone 04 — Homepage Implementation
+
+- **Milestone Number:** 04
+- **Title:** Homepage Implementation
+- **Approval Status:** **COMPLETE**
+- **Git Commit:** Pending follow-up hash recording
+- **Commit Message:** `feat: implement responsive GICOSA homepage`
+- **Detailed Record:** [docs/milestones/04-homepage-implementation.md](./milestones/04-homepage-implementation.md)
+
+### Objective & Scope
+Recreate the reference homepage composition at `/` using the GICOSA green/yellow institutional identity, official emblem, shared layouts, and neutral replaceable content.
+
+### Summary of Completed Work
+- Added centralized homepage content in `src/data/home.js`.
+- Added the hero, highlights, foundation, legacy, mission/vision, network, archives, and gatherings sections.
+- Added `HomePage.jsx` and replaced the `/` placeholder route.
+- Preserved registered inner routes and shared navigation/footer behavior.
+- Avoided fabricated GICOSA history, statistics, testimonials, leadership names, event details, or official photography.
+
+### Testing & Build Results
+- `npm run build` succeeded after the homepage components were implemented.
+- Final bundle: `dist/assets/index-BvWYHtBB.js` (`285.33 kB`) and `dist/assets/index-6uE9OE2I.css` (`37.63 kB`).
+- All 12 registered routes loaded in the local Vite server.
+- Desktop, tablet, and mobile viewport checks confirmed no horizontal overflow.
+- Homepage h1 measured `72px` at desktop/tablet and `30px` at mobile.
+- The emblem loaded successfully, mobile drawer behavior remained usable, and no browser console errors were captured.
+
+### Known Limitations
+- The reference's association-specific photography and official GICOSA copy were unavailable.
+- The foundation, leadership, archive, and gathering areas intentionally use replaceable placeholders.
+- The reference's upcoming-event and testimonial data must not be copied because it belongs to another association.
+
+---
+
 ## Upcoming Milestones (Not Started)
 
-- **Milestone 03:** Navigation and Shared Layout Implementation — **COMPLETE**
-- Future milestones (homepage, inner pages, auth UI, QA/accessibility, deployment) are pending scoping and approval.
+- **Milestone 04:** Homepage Implementation — **COMPLETE**
+- **Milestone 05:** Public Inner Pages — **PENDING APPROVAL**
+- Future milestones (auth UI, QA/accessibility, deployment) are pending scoping and approval.

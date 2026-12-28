@@ -4,13 +4,13 @@
 
 ## Project Identity
 
-- **Project Name:** GICOSA. — Set 2013 (package: `gicosa2013-frontend`)
+- **Project Name:** GICOSA — Set 2013 (package: `gicosa2013-frontend`)
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Repository Branch:** `master` (local only; no remote push)
 
 ## Current Phase
 
-**Milestone 03 Complete — Awaiting Review and Milestone 04 Approval**
+**Milestone 04 Complete — Awaiting Review and Milestone 05 Approval**
 
 **Brand update:** The official GICOSA emblem green-and-yellow identity has been applied to the global tokens and shared navigation/footer components.
 
@@ -24,24 +24,27 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 02** | Design System and Visual Reconnaissance | **COMPLETE AND APPROVED** | `c669a3d` |
 | **Documentation** | Documentation & AI Knowledge Transfer | **COMPLETE** | `85e52b8` |
 | **MILESTONE 03** | Navigation and Shared Layout Implementation | **COMPLETE** | `99b1ef7` |
+| **MILESTONE 04** | Homepage Implementation | **COMPLETE** | Pending commit hash |
 
 ## Current Milestone
 
-**Milestone 03 — Navigation and Shared Layout Implementation** — **COMPLETE**.
+**Milestone 04 — Homepage Implementation** — **COMPLETE**.
 
-The fixed public navigation, mobile drawer, scroll state, shared footer, `MainLayout`, `AuthLayout`, and route integration are implemented and verified. The milestone documentation and final Git commit are being completed.
+The `/` route now renders a responsive GICOSA homepage with hero, highlights, foundation, institutional identity, mission/vision, community, archive, and gathering sections.
 
 ## Pending Milestones
 
-1. **Homepage Implementation (`/`)** *(Pending Approval)*
-2. **Public Inner Pages** (`/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`)
-3. **Authentication Pages** (`/login`, `/register` — confirm whether `/join` should also be added)
-4. **Association Content & Media Replacement** (replace neutral placeholders with user-provided association data)
-5. **QA, Accessibility & Responsive Polish**
-6. **Deployment Configuration** (SPA rewrite rules for client-side routing)
+1. **Public Inner Pages** (`/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`) *(Pending Approval)*
+2. **Authentication Pages** (`/login`, `/register` — confirm whether `/join` should also be added)
+3. **Association Content & Media Replacement** (replace neutral placeholders with user-provided association data)
+4. **QA, Accessibility & Responsive Polish**
+5. **Deployment Configuration** (SPA rewrite rules for client-side routing)
 
 ## Last Verified Code State
 
+- Final Milestone 04 build: `dist/index.html 1.15 kB`, `dist/assets/index-6uE9OE2I.css 37.63 kB`, `dist/assets/index-BvWYHtBB.js 285.33 kB` (`412ms`).
+- All 12 routes loaded under the local Vite server; no horizontal overflow or captured console errors.
+- Homepage verified at `1440×900`, `768×1024`, and `390×844`; h1 sizes were `72px`, `72px`, and `30px`.
 - Final Milestone 03 build: `dist/index.html 1.16 kB`, `dist/assets/index-CUNPUyr9.css 34.88 kB`, `dist/assets/index-Cgde8tnI.js 270.81 kB` (`400ms`).
 - Browser route verification covered all 12 registered routes with no horizontal overflow and no captured console errors.
 - Verified viewports: `390×844`, `768×1024`, `1024×768`, `1280×900`, and `1440×900`.
@@ -55,6 +58,8 @@ The fixed public navigation, mobile drawer, scroll state, shared footer, `MainLa
   - 12 routes (`/`, `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`, `/login`, `/register`) plus `*` fallback rendered via `src/pages/PlaceholderPage.jsx`.
   - Global design tokens (`src/styles/tokens.css` via `@theme static`), Fontshare `Satoshi` & Google Fonts `Inter` links (`index.html`), base styles, and core typography/container utilities (`src/index.css`).
   - Centralized primary and footer navigation data in `src/data/navigation.js`.
+  - Homepage data centralized in `src/data/home.js`.
+  - Homepage sections implemented in `src/components/home/`.
   - Official emblem asset used in the shared brand lockup: `src/assets/images/gicosa.jpg`.
   - Global institutional palette: green `#036632`, yellow `#FBE230`, dark green `#024B25`, light green `#EAF4ED`, pale yellow `#FFF9D9`, neutral `#F8F9F6`, text `#202820`, muted `#68736B`, border `#E1E8E1`.
   - Fixed `96px` public navbar with scroll-triggered glass state.
@@ -64,12 +69,12 @@ The fixed public navigation, mobile drawer, scroll state, shared footer, `MainLa
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
   - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-dark`, `.text-shadow-sm`.
 - **Not Yet Implemented:**
-  - Homepage, inner pages, real auth pages, real association content/assets, backend integration, automated tests, linter/formatter, and deployment config.
+  - Inner pages, real auth pages, real association history/statistics/leadership/event content, backend integration, automated tests, linter/formatter, and deployment config.
 
 ## Known Issues & Limitations
 
 - Target association name, branding, copy, photography, bank details, and contact details are still pending from the user.
-- `package.json` uses `"gicosa2013-frontend"` while `index.html` and `src/data/siteConfig.js` use the supplied identity `"GICOSA."` and `"Set 2013"`.
+- `package.json` uses `"gicosa2013-frontend"` while `index.html` and `src/data/siteConfig.js` use the supplied identity `"GICOSA"` and `"Set 2013"`.
 - Reference site's mobile nav drawer (open state) and pages `/executives`, `/news`, `/impact`, `/businesses`, `/contact`, and `/register` need deeper visual inspection before implementing those milestones.
 - Reference site's `/privacy` link returns HTTP `404`; `/events` redirects to `/gallery`; `/join` exists on reference footer but is not in `src/data/routes.js`.
 - Minor code audit notes: `src/styles/tokens.css` line 4 comment says `(@theme)` while line 10 uses `@theme static`; `"Inter Fallback"` `@font-face` override metrics are not declared; Tailwind v4 scans `.md` files unless `@source not` is added.
@@ -78,6 +83,6 @@ The fixed public navigation, mobile drawer, scroll state, shared footer, `MainLa
 
 ## Immediate Next Action
 
-**STOP. Milestone 03 is complete and awaiting user review. Do not begin Milestone 04 or another milestone without explicit approval.**
+**STOP. Milestone 04 is complete and awaiting user review. Do not begin Milestone 05 or another milestone without explicit approval.**
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

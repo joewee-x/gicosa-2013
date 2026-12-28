@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 - **Package Name:** `gicosa2013-frontend` (set in `package.json`, derived from workspace folder `Gicosa2013/frontend`)
-- **Current Display Title:** `GICOSA.` (`Set 2013` in the header and footer brand subtitle)
+- **Current Display Title:** `GICOSA` (`Set 2013` in the header and footer brand subtitle)
 - **Official Emblem:** `src/assets/images/gicosa.jpg`
 - **Brand Identity:** Forest green `#036632` as dominant; golden yellow `#FBE230` as secondary; dark green, neutral, and text tokens support the interface.
 - **Target Association Name & Details:** **Not yet provided.** The original reference association's branding, copy, people, projects, banking details, and media will eventually be replaced with the user's own association information. Do not invent or assume target association details.
@@ -22,7 +22,7 @@ The reference site represents a graduating class old-boys/alumni association por
 
 | Path | Label | Purpose | Current State |
 | --- | --- | --- | --- |
-| `/` | Home | Association landing showcase | Temporary `PlaceholderPage` |
+| `/` | Home | Association landing showcase | Implemented in Milestone 04 |
 | `/about` | About | History, mission, vision, and foundation | Temporary `PlaceholderPage` |
 | `/members` | Members | Searchable alumni/member directory | Temporary `PlaceholderPage` |
 | `/executives` | Executives | Executive committee profiles | Temporary `PlaceholderPage` |

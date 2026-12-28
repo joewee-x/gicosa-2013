@@ -75,3 +75,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** The supplied `src/assets/images/gicosa.jpg` emblem establishes green and yellow as the school's official institutional identity.
 - **Alternatives Considered:** Retaining blue/red as legacy brand accents (rejected because they no longer represent the official identity); creating extra palette variations (rejected in favor of a small, accessible token set).
 - **Consequences:** Shared navigation, footer, placeholder, authentication, buttons, links, and selection styles use centralized green/yellow tokens. Yellow is reserved for accents and black-text interactions; it is not used as low-contrast white text.
+
+### ADR-013: Homepage Composition With Neutral Replaceable Content
+- **Decision:** Implement the reference homepage section order using neutral GICOSA content and the official emblem rather than fabricating association history, statistics, leadership, testimonials, or events.
+- **Reason:** Milestone 04 requires visual fidelity, while project context explicitly prohibits inventing association-specific facts or media.
+- **Alternatives Considered:** Using random stock photography (rejected as misleading) and displaying reference-original MSGOBA content (rejected as not representing GICOSA).
+- **Consequences:** The homepage includes clearly replaceable foundation copy, institutional identity content, archive placeholders, and an event-details placeholder. Approved GICOSA content and photography can be substituted later.

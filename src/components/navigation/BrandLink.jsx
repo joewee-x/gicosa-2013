@@ -18,7 +18,7 @@ function BrandLink({ inverse = false }) {
         <span className="block text-sm font-black uppercase tracking-wider text-white">
           {SITE_CONFIG.name}
         </span>
-        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-muted">
+        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70">
           Set 2013
         </span>
       </span>

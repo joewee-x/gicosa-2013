@@ -17,7 +17,7 @@ Implement the shared responsive navigation and layout system while preserving th
 - Dark-green unscrolled header state
 - Scroll-triggered `.glass-nav` state
 - Centralized 10-link primary navigation
-- Neutral `GICOSA.` brand lockup with `Set 2013` subtitle
+- Neutral `GICOSA` brand lockup with `Set 2013` subtitle
 - Official `src/assets/images/gicosa.jpg` emblem used in the header/footer brand lockup
 - Green and yellow institutional brand palette
 - Desktop Magazine placeholder and Login action

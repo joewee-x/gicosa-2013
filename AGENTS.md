@@ -14,7 +14,7 @@
 
 ## 1. Project Overview
 
-- **Repository / Package:** `gicosa2013-frontend` (display identity is `"GICOSA."` with `"Set 2013"`).
+- **Repository / Package:** `gicosa2013-frontend` (display identity is `"GICOSA"` with `"Set 2013"`).
 - **Type:** Frontend-only recreation of an alumni/class association website using React, Vite, JavaScript (ES Modules), and Tailwind CSS v4.
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Official Brand Palette:** Green `#036632` is primary, yellow `#FBE230` is secondary, and `src/assets/images/gicosa.jpg` is the emblem source of truth.
@@ -41,7 +41,8 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 02 (`c669a3d`):** Complete and Approved — Design System and Visual Reconnaissance.
 - **Documentation & Knowledge Transfer (`85e52b8`):** Complete — Comprehensive project knowledge base established.
 - **Milestone 03:** Navigation and Shared Layout Implementation — **COMPLETE** and awaiting review.
-- **Milestone 04 (Next):** Not started — **PENDING EXPLICIT APPROVAL**.
+- **Milestone 04:** Homepage Implementation — **COMPLETE** and awaiting review.
+- **Milestone 05 (Next):** Public inner pages — **PENDING EXPLICIT APPROVAL**.
 
 ## 4. Documentation Map
 
@@ -86,7 +87,8 @@ Supporting references:
 │   └── milestones/
 │       ├── 01-project-foundation.md
 │       ├── 02-design-system.md
-│       └── 03-navigation-and-shared-layout.md
+│       ├── 03-navigation-and-shared-layout.md
+│       └── 04-homepage-implementation.md
 └── src/
     ├── assets/
     │   ├── icons/.gitkeep
@@ -97,9 +99,12 @@ Supporting references:
     │   │   ├── AuthLayout.jsx
     │   │   ├── Footer.jsx
     │   │   └── MainLayout.jsx
-    │   └── navigation/
+    │   ├── navigation/
     │       ├── BrandLink.jsx
     │       └── Navbar.jsx
+    │   └── home/
+    │       ├── HomePage.jsx
+    │       └── homepage section components
     ├── data/
     │   ├── routes.js
     │   ├── navigation.js
