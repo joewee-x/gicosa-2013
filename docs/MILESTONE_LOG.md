@@ -145,7 +145,7 @@ Implement the fixed responsive public header, mobile drawer, scroll-triggered gl
 - **Milestone Number:** 04
 - **Title:** Homepage Implementation
 - **Approval Status:** **COMPLETE**
-- **Git Commit:** Pending follow-up hash recording
+- **Git Commit:** `67a1c7a` (full: `67a1c7abe4e211c20814a21115bc7d4190de4154`)
 - **Commit Message:** `feat: implement responsive GICOSA homepage`
 - **Detailed Record:** [docs/milestones/04-homepage-implementation.md](./milestones/04-homepage-implementation.md)
 
