@@ -219,8 +219,41 @@ Recreate the reference homepage composition at `/` using the GICOSA green/yellow
 
 ---
 
+## Milestone 05 — Public Inner Pages
+
+- **Milestone Number:** 05
+- **Title:** Public Inner Pages
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending feature commit; record the actual hash after commit.
+- **Detailed Record:** [docs/milestones/05-public-inner-pages.md](./milestones/05-public-inner-pages.md)
+
+### Objective & Scope
+Implement dedicated responsive pages for `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, and `/contact`, preserving the homepage, authentication placeholders, shared layouts, and all registered routes.
+
+### Summary of Completed Work
+- Added nine page components, reusable inner-page primitives, centralized replaceable copy, and shared document-title handling.
+- Mapped the nine public inner routes to their pages while preserving `/`, `/login`, `/register`, and the unmatched-route fallback.
+- Reused the centralized Cloudinary emblem on About; did not invent additional media IDs or URLs.
+- Used explicit pending/empty states for unavailable member, executive, gallery, news, impact, business, donation, and contact information. Search and gallery category controls remain disabled where there is no approved data.
+- Updated the shared footer's stale temporary-placeholder description without redesigning the shared shell.
+- Updated the reference analysis to record all nine inspected routes and the measured reference `/members` overflow observation. Reference association identity/content was not copied.
+
+### Testing & Build Results
+- `npm run build`: **PASSED** (`dist/index.html` 1.15 kB, CSS 40.14 kB, JS 308.89 kB; Vite 8.4.6, built in 510 ms).
+- Browser verification: all 12 registered routes loaded at `1440×900`, `768×1024`, and `390×844`; every route rendered one `h1` and the expected GICOSA document title.
+- No horizontal overflow, broken `<img>` elements, invalid internal route links, browser console errors, or failed browser requests were observed in the route/viewport run.
+- Mobile navigation opened and closed at `390×844`; the unmatched-route fallback also rendered as expected.
+- About's emblem and shared header/footer emblems loaded from the verified Cloudinary URL. Natural size was `1061×1024`; images used `object-fit: contain` and retained their aspect ratio.
+
+### Limitations and Next Steps
+- Approved association records, profiles, photos, articles, project metrics, business listings, bank instructions, and contact channels are still needed to replace pending states.
+- Authentication implementation, backend services, upload workflows, and deployment configuration remain outside this milestone.
+- Do not begin another milestone until the user reviews and approves this work.
+
+---
+
 ## Upcoming Milestones (Not Started)
 
 - **Milestone 04:** Homepage Implementation — **COMPLETE**
-- **Milestone 05:** Public Inner Pages — **PENDING APPROVAL**
+- **Milestone 05:** Public Inner Pages — **IMPLEMENTED; AWAITING USER REVIEW**
 - Future milestones (auth UI, QA/accessibility, deployment) are pending scoping and approval.

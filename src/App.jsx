@@ -4,6 +4,27 @@ import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import MainLayout from './components/layout/MainLayout.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
 import HomePage from './components/home/HomePage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
+import MembersPage from './pages/MembersPage.jsx';
+import ExecutivesPage from './pages/ExecutivesPage.jsx';
+import GalleryPage from './pages/GalleryPage.jsx';
+import NewsPage from './pages/NewsPage.jsx';
+import ImpactPage from './pages/ImpactPage.jsx';
+import BusinessesPage from './pages/BusinessesPage.jsx';
+import DonatePage from './pages/DonatePage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
+
+const PUBLIC_PAGE_COMPONENTS = {
+  '/about': AboutPage,
+  '/members': MembersPage,
+  '/executives': ExecutivesPage,
+  '/gallery': GalleryPage,
+  '/news': NewsPage,
+  '/impact': ImpactPage,
+  '/businesses': BusinessesPage,
+  '/donate': DonatePage,
+  '/contact': ContactPage,
+};
 
 function App() {
   return (
@@ -18,13 +39,22 @@ function App() {
             route.path !== '/' &&
             route.path !== '/login' &&
             route.path !== '/register'
-        ).map((route) => (
-          <Route
-            key={route.path}
-            path={route.path}
-            element={<PlaceholderPage title={route.title} path={route.path} />}
-          />
-        ))}
+        ).map((route) => {
+          const Page = PUBLIC_PAGE_COMPONENTS[route.path];
+          return (
+            <Route
+              key={route.path}
+              path={route.path}
+              element={
+                Page ? (
+                  <Page />
+                ) : (
+                  <PlaceholderPage title={route.title} path={route.path} />
+                )
+              }
+            />
+          );
+        })}
       </Route>
 
       <Route element={<AuthLayout />}>

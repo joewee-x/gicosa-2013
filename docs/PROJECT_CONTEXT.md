@@ -4,7 +4,7 @@
 
 - **Package Name:** `gicosa2013-frontend` (set in `package.json`, derived from workspace folder `Gicosa2013/frontend`)
 - **Current Display Title:** `GICOSA` (`Set 2013` in the header and footer brand subtitle)
-- **Official Emblem:** `src/assets/images/gicosa.jpg`
+- **Official Emblem:** Cloudinary asset `gicosa-logo` (`https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`); the former local image is removed.
 - **Verified Cloudinary Emblem:** Public ID `gicosa-logo`; Secure URL `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`
 - **Brand Identity:** Forest green `#036632` as dominant; golden yellow `#FBE230` as secondary; dark green, neutral, and text tokens support the interface.
 - **Target Association Name & Details:** **Not yet provided.** The original reference association's branding, copy, people, projects, banking details, and media will eventually be replaced with the user's own association information. Do not invent or assume target association details.
@@ -24,17 +24,17 @@ The reference site represents a graduating class old-boys/alumni association por
 | Path | Label | Purpose | Current State |
 | --- | --- | --- | --- |
 | `/` | Home | Association landing showcase | Implemented in Milestone 04 |
-| `/about` | About | History, mission, vision, and foundation | Temporary `PlaceholderPage` |
-| `/members` | Members | Searchable alumni/member directory | Temporary `PlaceholderPage` |
-| `/executives` | Executives | Executive committee profiles | Temporary `PlaceholderPage` |
-| `/gallery` | Gallery | Photo and video archives / albums | Temporary `PlaceholderPage` |
-| `/news` | News | News and articles listing | Temporary `PlaceholderPage` |
-| `/impact` | Impact | Community impact and projects | Temporary `PlaceholderPage` |
-| `/businesses` | Businesses | Member-owned business directory | Temporary `PlaceholderPage` |
-| `/donate` | Donate | Contribution / bank transfer details | Temporary `PlaceholderPage` |
-| `/contact` | Contact | Association contact channels | Temporary `PlaceholderPage` |
-| `/login` | Login | Member portal sign-in UI | Temporary `PlaceholderPage` |
-| `/register` | Register | Member registration UI | Temporary `PlaceholderPage` |
+| `/about` | About | Verified association background, mission, and vision | Dedicated page; content placeholders pending approval |
+| `/members` | Members | Alumni/member directory | Directory shell; no member records or backend |
+| `/executives` | Executives | Executive committee profiles | Leadership shell; profiles pending verified information |
+| `/gallery` | Gallery | Photo and video archive | Gallery shell; no GICOSA media currently available |
+| `/news` | News | News and articles listing | Listing shell; articles pending approved content |
+| `/impact` | Impact | Community impact and projects | Project shell; no statistics or project claims displayed |
+| `/businesses` | Businesses | Member-owned business directory | Directory shell; listings pending approved information |
+| `/donate` | Donate | Official contribution instructions | Information page; no payment flow or bank details |
+| `/contact` | Contact | Association contact channels | Contact shell; official channels not yet supplied |
+| `/login` | Login | Member portal sign-in UI | Placeholder; authentication milestone not started |
+| `/register` | Register | Member registration UI | Placeholder; authentication milestone not started |
 | `*` | Fallback | Unmatched route handler (`Page Not Found`) | Temporary `PlaceholderPage` |
 
 ### Additional Routes Observed on Reference (Not Yet Registered)
@@ -50,7 +50,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 
 - Responsive public navigation bar (fixed desktop header with scrolled glassmorphism state, mobile drawer/menu below `1024px`) and multi-column footer.
 - Home showcase sections (hero, stats strip, foundation overview, featured tribute/leadership desk, testimonials/mission & vision, archives teaser, upcoming events).
-- Searchable/filterable client-side directories for members, businesses, news, and gallery albums using structured data from `src/data/`.
+- Public inner-page shells for directories, news, archives, projects, donation instructions, and contact details. Search and gallery controls remain disabled until verified records or media are supplied.
 - Interactive UI controls such as copy-to-clipboard donation details, mobile menu toggles, modal/lightbox previews where needed, and client-side form interfaces (contact, login, register).
 - Standalone authentication card layouts matching the reference (`/login`, `/register`, and potentially `/join`).
 
@@ -81,6 +81,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 
 ## 8. Current Project Stage
 
-- **Completed & Approved:** Milestone 01 (Project Foundation & Architecture) and Milestone 02 (Design System & Visual Reconnaissance).
+- **Completed & Approved:** Milestones 01 (Project Foundation & Architecture) and 02 (Design System & Visual Reconnaissance).
 - **Documentation & AI Knowledge Transfer:** Complete (`85e52b8`).
-- **Next Milestone:** Milestone 03 — Navigation and Shared Layout Implementation (**PENDING APPROVAL**).
+- **Milestones 03–05:** Navigation/shared layout, homepage, and nine public inner pages are implemented; Milestone 05 is awaiting review.
+- **Next Milestone:** Authentication pages (`/login`, `/register`) (**PENDING EXPLICIT APPROVAL**); backend authentication is not part of that UI scope unless separately approved.

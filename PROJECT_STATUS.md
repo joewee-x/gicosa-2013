@@ -10,7 +10,7 @@
 
 ## Current Phase
 
-**Milestone 04 Complete — Awaiting Review and Milestone 05 Approval**
+**Milestone 05 Complete — Awaiting Review**
 
 **Cloudinary infrastructure:** COMPLETE — public emblem delivery verified.
 
@@ -33,25 +33,29 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **Documentation** | Documentation & AI Knowledge Transfer | **COMPLETE** | `85e52b8` |
 | **MILESTONE 03** | Navigation and Shared Layout Implementation | **COMPLETE** | `99b1ef7` |
 | **MILESTONE 04** | Homepage Implementation | **COMPLETE** | `67a1c7a` |
+| **MILESTONE 05** | Public Inner Pages | **COMPLETE — awaiting review** | Pending commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 04 — Homepage Implementation** — **COMPLETE**.
+**Milestone 05 — Public Inner Pages** — **COMPLETE; awaiting user review**.
 
-The `/` route now renders a responsive GICOSA homepage with hero, highlights, foundation, institutional identity, mission/vision, community, archive, and gathering sections.
+The nine public inner routes now have dedicated responsive pages. Their content is centralized and intentionally shows empty states until approved GICOSA records, photos, contact details, and donation instructions are supplied. The homepage and authentication pages were not rebuilt.
 
 ## Pending Milestones
 
-1. **Public Inner Pages** (`/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`) *(Pending Approval)*
-2. **Authentication Pages** (`/login`, `/register` — confirm whether `/join` should also be added)
-3. **Association Content & Media Replacement** (replace neutral placeholders with user-provided association data)
-4. **QA, Accessibility & Responsive Polish**
-5. **Deployment Configuration** (SPA rewrite rules for client-side routing)
+1. **Authentication Pages** (`/login`, `/register`) — pending explicit approval; backend/authentication remains out of scope.
+2. **Association Content & Media Replacement** — requires approved GICOSA information and assets.
+3. **QA, Accessibility & Responsive Polish** — further review after the inner-page milestone.
+4. **Deployment Configuration** — SPA rewrite rules for client-side routing.
 
 ## Last Verified Code State
 
-- Final Milestone 04 build: `dist/index.html 1.15 kB`, `dist/assets/index-6uE9OE2I.css 37.63 kB`, `dist/assets/index-BvWYHtBB.js 285.33 kB` (`412ms`).
+- Final Milestone 05 build: `npm run build` **passed** (`dist/index.html 1.15 kB`, CSS 40.14 kB, JS 308.89 kB; Vite 8.4.6, 510 ms).
+- Browser verification covered all 12 routes at `1440×900`, `768×1024`, and `390×844`: no horizontal overflow, broken `<img>` elements, invalid internal links, captured console errors, or failed browser requests. Mobile navigation open/close and the unknown-route fallback were verified.
+- About and shared header/footer emblems loaded from the verified Cloudinary URL with natural dimensions `1061×1024` and `object-fit: contain`.
+- Detailed Milestone 05 route and viewport results are recorded in [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md).
+- Historical Milestone 04 build: `dist/index.html 1.15 kB`, `dist/assets/index-6uE9OE2I.css 37.63 kB`, `dist/assets/index-BvWYHtBB.js 285.33 kB` (`412ms`).
 - All 12 routes loaded under the local Vite server; no horizontal overflow or captured console errors.
 - Homepage verified at `1440×900`, `768×1024`, and `390×844`; h1 sizes were `72px`, `72px`, and `30px`.
 - Final Milestone 03 build: `dist/index.html 1.16 kB`, `dist/assets/index-CUNPUyr9.css 34.88 kB`, `dist/assets/index-Cgde8tnI.js 270.81 kB` (`400ms`).
@@ -64,11 +68,12 @@ The `/` route now renders a responsive GICOSA homepage with hero, highlights, fo
 - **Implemented & Verified:**
   - React 19 + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`) + React Router DOM 7 + Lucide React setup.
   - Full `src/` folder scaffold (`.gitkeep` in empty reserved directories).
-  - 12 routes (`/`, `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, `/contact`, `/login`, `/register`) plus `*` fallback rendered via `src/pages/PlaceholderPage.jsx`.
+  - 12 registered routes; the nine public inner pages use dedicated components, `/` uses the Milestone 04 homepage, `/login` and `/register` remain placeholders, and `*` retains the existing fallback.
   - Global design tokens (`src/styles/tokens.css` via `@theme static`), Fontshare `Satoshi` & Google Fonts `Inter` links (`index.html`), base styles, and core typography/container utilities (`src/index.css`).
   - Centralized primary and footer navigation data in `src/data/navigation.js`.
   - Homepage data centralized in `src/data/home.js`.
-  - Homepage sections implemented in `src/components/home/`.
+  - Nine public inner-page components in `src/pages/`, with shared page primitives in `src/components/common/` and content in `src/data/innerPages.js`.
+  - Homepage sections implemented in `src/components/home/`; Milestone 05 did not rebuild the homepage.
   - Separate principal and president leadership sections use replaceable portrait and speech placeholders.
   - Official emblem delivered via the centralized Cloudinary entry `IMAGES.branding.emblem`; no source import depends on `src/assets/images/gicosa.jpg`.
   - Global institutional palette: green `#036632`, yellow `#FBE230`, dark green `#024B25`, light green `#EAF4ED`, pale yellow `#FFF9D9`, neutral `#F8F9F6`, text `#202820`, muted `#68736B`, border `#E1E8E1`.
@@ -81,13 +86,14 @@ The `/` route now renders a responsive GICOSA homepage with hero, highlights, fo
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
   - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-dark`, `.text-shadow-sm`.
 - **Not Yet Implemented:**
-  - Inner pages, real auth pages, real association history/statistics/leadership/event content, backend integration, automated tests, linter/formatter, and deployment config.
+  - Authentication UI beyond placeholders, verified association-specific history/statistics/leadership/event/news/business/donation/contact content, backend integration, automated tests, linter/formatter, and deployment config.
 
 ## Known Issues & Limitations
 
 - Target association name, branding, copy, photography, bank details, and contact details are still pending from the user.
 - `package.json` uses `"gicosa2013-frontend"` while `index.html` and `src/data/siteConfig.js` use the supplied identity `"GICOSA"` and `"Set 2013"`.
-- Reference site's mobile nav drawer (open state) and pages `/executives`, `/news`, `/impact`, `/businesses`, `/contact`, and `/register` need deeper visual inspection before implementing those milestones.
+- Official member, executive, news, gallery, project, business, contact, and donation content/media are still unavailable; all such UI remains explicitly empty or pending.
+- The reference `/members` page showed horizontal overflow at the inspected desktop and tablet widths; the GICOSA implementation has no horizontal overflow at the required viewports.
 - Reference site's `/privacy` link returns HTTP `404`; `/events` redirects to `/gallery`; `/join` exists on reference footer but is not in `src/data/routes.js`.
 - Minor code audit notes: `src/styles/tokens.css` line 4 comment says `(@theme)` while line 10 uses `@theme static`; `"Inter Fallback"` `@font-face` override metrics are not declared; Tailwind v4 scans `.md` files unless `@source not` is added.
 - Reference inspection could not run JS `getComputedStyle()` / `document.fonts` inside the browser worker sandbox (values were read directly from the reference CSS bundle and DOM bounding boxes).
@@ -95,6 +101,6 @@ The `/` route now renders a responsive GICOSA homepage with hero, highlights, fo
 
 ## Immediate Next Action
 
-**STOP. Milestone 04 is complete and awaiting user review. Do not begin Milestone 05 or another milestone without explicit approval.**
+**STOP. Milestone 05 is complete and awaiting user review. Do not begin authentication UI, backend work, or another milestone without explicit approval.**
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

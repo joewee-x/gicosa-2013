@@ -37,7 +37,7 @@ function Footer() {
               <span className="block text-brand-yellow">United for the future.</span>
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-muted">
-              {SITE_CONFIG.placeholderNotice}
+              {SITE_CONFIG.footerDescription}
             </p>
           </div>
 

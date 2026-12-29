@@ -41,9 +41,10 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 01 (`a6bea31`):** Complete and Approved — Project Foundation and Architecture.
 - **Milestone 02 (`c669a3d`):** Complete and Approved — Design System and Visual Reconnaissance.
 - **Documentation & Knowledge Transfer (`85e52b8`):** Complete — Comprehensive project knowledge base established.
-- **Milestone 03:** Navigation and Shared Layout Implementation — **COMPLETE** and awaiting review.
-- **Milestone 04:** Homepage Implementation — **COMPLETE** and awaiting review.
-- **Milestone 05 (Next):** Public inner pages — **PENDING EXPLICIT APPROVAL**.
+- **Milestone 03:** Navigation and Shared Layout Implementation — **COMPLETE**.
+- **Milestone 04:** Homepage Implementation — **COMPLETE**.
+- **Milestone 05:** Public inner pages — **COMPLETE; awaiting user review**.
+- **Next milestone:** Authentication page implementation — **PENDING EXPLICIT APPROVAL**.
 
 ## 4. Documentation Map
 
@@ -63,6 +64,9 @@ Supporting references:
 - [docs/DECISIONS.md](./docs/DECISIONS.md) — Recorded technical and architectural decisions.
 - [docs/milestones/01-project-foundation.md](./docs/milestones/01-project-foundation.md) — Milestone 01 record.
 - [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) — Milestone 02 record.
+- [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) — Milestone 03 record.
+- [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) — Milestone 04 record.
+- [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) — Milestone 05 record.
 - [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) — Cloudinary configuration and usage.
 - [README.md](./README.md) — Developer setup, commands, and overview.
 
@@ -96,7 +100,7 @@ Supporting references:
     │   ├── icons/.gitkeep
     │   └── images/.gitkeep
     ├── components/
-    │   ├── common/.gitkeep
+    │   ├── common/              # CloudinaryImage, shared inner-page primitives
     │   ├── layout/
     │   │   ├── AuthLayout.jsx
     │   │   ├── Footer.jsx
@@ -104,16 +108,26 @@ Supporting references:
     │   ├── navigation/
     │       ├── BrandLink.jsx
     │       └── Navbar.jsx
-    │   └── home/
-    │       ├── HomePage.jsx
-    │       └── homepage section components
+    │   └── home/                # Homepage and section components
     ├── data/
     │   ├── routes.js
     │   ├── navigation.js
+    │   ├── innerPages.js
+    │   ├── images.js
     │   └── siteConfig.js
-    ├── hooks/.gitkeep
+    ├── hooks/
+    │   └── useDocumentTitle.js
     ├── pages/
-    │   └── PlaceholderPage.jsx
+    │   ├── AboutPage.jsx
+    │   ├── MembersPage.jsx
+    │   ├── ExecutivesPage.jsx
+    │   ├── GalleryPage.jsx
+    │   ├── NewsPage.jsx
+    │   ├── ImpactPage.jsx
+    │   ├── BusinessesPage.jsx
+    │   ├── DonatePage.jsx
+    │   ├── ContactPage.jsx
+    │   └── PlaceholderPage.jsx (auth routes and unknown-route fallback)
     ├── styles/
     │   ├── .gitkeep
     │   └── tokens.css

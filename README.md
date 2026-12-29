@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–04 are complete. Milestone 04 (Homepage Implementation) is awaiting user review; the next milestone is pending explicit approval.
+- **Current Stage:** Milestones 01–05 are implemented. Milestone 05 (Public Inner Pages) is awaiting user review; authentication-page work requires separate approval.
 
 ## Technology Stack
 
@@ -86,13 +86,14 @@ npm run preview
 │       ├── 01-project-foundation.md
 │       ├── 02-design-system.md
 │       ├── 03-navigation-and-shared-layout.md
-│       └── 04-homepage-implementation.md
+│       ├── 04-homepage-implementation.md
+│       └── 05-public-inner-pages.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
     │   └── icons/              # Custom SVG/icon assets (.gitkeep)
     ├── components/
-    │   ├── common/             # Shared UI primitives and CloudinaryImage
+    │   ├── common/             # Shared UI primitives, page blocks, CloudinaryImage
     │   ├── layout/             # MainLayout, AuthLayout, Footer
     │   ├── navigation/         # Navbar and BrandLink
     │   └── home/               # Homepage sections
@@ -101,10 +102,11 @@ npm run preview
     │   ├── navigation.js       # Primary and footer navigation data
     │   ├── cloudinary.js       # Cloud name and Cloudinary URL helper
     │   ├── images.js           # Centralized image references
+    │   ├── innerPages.js       # Replaceable public-page copy and empty states
     │   └── siteConfig.js       # Neutral site metadata & placeholder copy
-    ├── hooks/                  # Custom React hooks (.gitkeep)
-    ├── pages/
-    │   └── PlaceholderPage.jsx # Temporary route view for all routes
+    ├── hooks/
+    │   └── useDocumentTitle.js # Shared page-title hook
+    ├── pages/                  # Nine public pages plus auth/fallback placeholder
     ├── styles/
     │   └── tokens.css          # Tailwind v4 @theme static design tokens
     ├── utils/                  # Utility helpers (.gitkeep)
@@ -130,6 +132,7 @@ npm run preview
 | [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) | Milestone 02 record (`c669a3d`) |
 | [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) | Milestone 03 navigation and layout record |
 | [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) | Milestone 04 homepage record |
+| [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) | Milestone 05 public pages record |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

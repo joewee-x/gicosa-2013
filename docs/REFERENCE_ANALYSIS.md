@@ -1,10 +1,11 @@
 # Reference Website Analysis
 
-Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` during Milestone 02.
+Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` during Milestones 02 and 05.
 
 > **Important Note on Inspection Depth:**
-> - Fully inspected with screenshots + CSS/DOM analysis: **Homepage (`/`)** (desktop `1440px`, tablet `768px`, mobile `390px`), **Header**, **Footer**, **About (`/about`)**, **Members (`/members`)**, **Gallery (`/gallery`)**, **Donate (`/donate`)**, **Login (`/login`)**, and **Join (`/join`)**.
-> - Partially inspected (confirmed HTTP `200`, key layout/styling classes observed, no dedicated screenshot archived): **News (`/news`)**, **Executives (`/executives`)**, **Impact (`/impact`)**, **Businesses (`/businesses`)**, **Contact (`/contact`)**, **Register (`/register`)**.
+> - The Milestone 02 notes below are a historical snapshot of the earlier inspection.
+> - Before Milestone 05 implementation, all nine planned public inner routes were visited individually. Their rendered page structure, heading hierarchy, and visible controls were inspected at desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`) viewports.
+> - The reference `/members` page exhibited horizontal overflow at the inspected desktop and tablet widths. External media requests sometimes returned 404 or aborted during navigation; these were reference-site issues, not evidence that the corresponding assets are available for GICOSA.
 > - All content values on the reference belong to the original association and **must be replaced** with the user's own association data when building pages.
 
 ---
@@ -53,7 +54,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Main Sections / Components:** Shared inner page header, alternating editorial light/dark narrative bands, Mission/Vision cards.
 - **Interactive Elements:** Standard nav/footer links.
 - **Responsive Observations:** Not yet individually inspected at tablet/mobile (inherits responsive banner/grid scale).
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. The verified emblem is reused; association history and leadership copy remain replaceable, and no unavailable biography or portrait is fabricated.
 
 ### 3. Members Directory (`/members`) — *Fully Inspected (Desktop)*
 - **Purpose:** Searchable directory of association members.
@@ -61,7 +62,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Reusable Components:** Inner page header, rounded-full search input, member card, contact link (`text-xs text-gray-500 hover:text-brand-blue`).
 - **Interactive Elements:** Search/filter input, member contact links.
 - **Responsive Observations:** Not yet individually inspected at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. The directory is an explicit empty state; search remains disabled until approved member records are supplied.
 
 ### 4. Executives (`/executives`) — *Partially Inspected*
 - **Purpose:** Executive committee leadership roster and roles.
@@ -69,7 +70,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Main Sections / Reusable Components:** Shared inner header, executive profile cards (exact card internals **not yet fully inspected**).
 - **Interactive Elements:** Standard nav/footer links; contact/social links if present (unverified).
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. It explains that verified executive names, roles, biographies, and portraits are pending; no sample executives are presented as real.
 
 ### 5. Gallery / Archives (`/gallery`) — *Fully Inspected (Desktop)*
 - **Purpose:** Photo and video archive albums (also target of `/events` redirect on reference).
@@ -78,7 +79,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Interactive Elements:** Search/filter input, album navigation, video/photo playback.
 - **Notes:** Reference logged aborted MP4 video/image fetches during fast navigation.
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. Gallery content and categories remain empty/disabled until approved media is available; no reference images are reused.
 
 ### 6. News & Articles (`/news`) — *Partially Inspected*
 - **Purpose:** Articles, announcements, and news updates.
@@ -86,7 +87,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Main Sections / Reusable Components:** Shared inner header, search bar, article card grid (article detail modal/route **not yet inspected**).
 - **Interactive Elements:** Search input, article links/filters (unverified).
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. The news archive is an explicit empty state and search is disabled until verified articles are provided.
 
 ### 7. Impact & Projects (`/impact`) — *Partially Inspected*
 - **Purpose:** Community outreach, alumni projects, and measurable impact.
@@ -94,7 +95,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Main Sections / Reusable Components:** Project showcase blocks/cards (**exact sections not yet fully inspected**).
 - **Interactive Elements:** Action/donation CTAs (**unverified**).
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. Project and impact information is presented without invented outcomes, metrics, or testimonials.
 
 ### 8. Business Network (`/businesses`) — *Partially Inspected*
 - **Purpose:** Member-owned businesses directory.
@@ -102,7 +103,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Main Sections / Reusable Components:** Directory grid, business cards, contact links (**exact fields/filters not yet fully inspected**).
 - **Interactive Elements:** Search/category controls (**unverified**), contact links.
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. The directory has no invented business records; verified listings and contact data are pending.
 
 ### 9. Donate / Contribute (`/donate`) — *Fully Inspected (Desktop)*
 - **Purpose:** Association bank transfer / contribution details.
@@ -110,7 +111,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Reusable Components:** Inner page header, bank detail row with icon tile, copy-to-clipboard pill button.
 - **Interactive Elements:** Copy buttons (replace real account numbers with placeholders until user provides target details).
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. No bank name, account number, or other contribution instruction is displayed until the project owner supplies verified details.
 
 ### 10. Contact (`/contact`) — *Partially Inspected*
 - **Purpose:** Contact channels and inquiry interface.
@@ -118,7 +119,7 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Main Sections / Reusable Components:** Contact info cards / inquiry form (**exact form fields not yet fully inspected**).
 - **Interactive Elements:** Contact form / external links (**unverified**).
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. Contact channels remain pending; the page does not invent an email address, telephone number, or inquiry backend.
 
 ### 11. Login (`/login`) — *Fully Inspected (Desktop)*
 - **Purpose:** Member portal sign-in screen.
@@ -126,14 +127,14 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Reusable Components:** Standalone auth shell, uppercase `text-xs tracking-widest` labels, `bg-gray-50 rounded-xl` inputs (`focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10`), solid `bg-brand-blue rounded-xl` submit button.
 - **Interactive Elements:** Email/password form inputs, link to `/register`, back link to `/`. (Frontend UI only; no backend auth).
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Still a placeholder by design; authentication is outside Milestone 05.
 
 ### 12. Register (`/register`) — *Partially Inspected*
 - **Purpose:** Member registration screen linked from `/login`.
 - **Visual Structure:** Mirrors `/login` standalone `bg-gray-50` shell with centered `rounded-3xl p-10 max-w-md` white card and `brand-blue` focus/submit accents.
 - **Interactive Elements:** Registration inputs (**exact field list not yet fully inspected**), link to `/login`, back link.
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Temporary `PlaceholderPage`.
+- **Implementation Status:** Still a placeholder by design; registration and authentication are outside Milestone 05.
 
 ### Additional Reference Routes (Not Registered in Our App)
 - **`/join` (Request Access, *Inspected Desktop*):** Standalone `bg-gray-50` shell linked from footer, wider `max-w-xl p-10 md:p-14` card using `brand-red` focus/submit accents and `appearance-none` `<select>`.
@@ -142,9 +143,12 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 
 ---
 
-## Pages Requiring Deeper Inspection Before Implementation
+## Milestone 05 Implementation Scope and Follow-up
 
-Before implementing each respective milestone, perform focused visual inspection (desktop + mobile) of:
-1. Mobile navigation drawer (open state on `390px` viewport).
-2. `/executives`, `/news` (plus article view if any), `/impact`, `/businesses`, `/contact`, and `/register`.
-3. `/about`, `/members`, `/gallery` (including album/lightbox view), `/donate`, and `/login` at mobile `390px` and tablet `768px`.
+The nine public inner pages now have dedicated GICOSA components. The reference was used to understand page purpose and broad information architecture, not as a source of GICOSA identity, copy, member records, images, account details, or contact information. Missing project-owner content is represented as pending/empty rather than fabricated. Search and gallery category controls are disabled until their underlying approved data exists.
+
+The responsive layout of the GICOSA implementation was checked at the three viewport sizes listed above. The reference site's `/members` overflow is recorded as an observation only; it was not copied into the GICOSA implementation.
+
+## Remaining Reference Inspection
+
+Before implementing future authentication or interactive archive features, inspect the reference's mobile navigation drawer, `/register`, and any article, album, or lightbox detail views. These features are not part of the Milestone 05 public-page implementation.

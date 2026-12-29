@@ -4,7 +4,7 @@ This document clearly separates what **currently exists** in the repository from
 
 ## 1. Current Architecture (Implemented)
 
-The application is a React + Vite SPA with centralized routing, shared public/auth layouts, responsive navigation, a shared footer, a homepage, replaceable configuration placeholders, public Cloudinary image delivery, and a global Tailwind CSS v4 design system.
+The application is a React + Vite SPA with centralized routing, shared public/auth layouts, responsive navigation, a shared footer, a completed homepage, nine public inner pages, replaceable page content, public Cloudinary image delivery, and a global Tailwind CSS v4 design system.
 
 ### Application Flow (Current)
 
@@ -19,7 +19,15 @@ index.html
                                 ├── MainLayout
                                 │     ├── Navbar
                                 │     ├── `/` → HomePage
-                                │     ├── Other public APP_ROUTES → PlaceholderPage
+                                │     ├── `/about` → AboutPage
+                                │     ├── `/members` → MembersPage
+                                │     ├── `/executives` → ExecutivesPage
+                                │     ├── `/gallery` → GalleryPage
+                                │     ├── `/news` → NewsPage
+                                │     ├── `/impact` → ImpactPage
+                                │     ├── `/businesses` → BusinessesPage
+                                │     ├── `/donate` → DonatePage
+                                │     ├── `/contact` → ContactPage
                                 │     └── Footer
                                 ├── AuthLayout
                                 │     └── Login/Register PlaceholderPage
@@ -47,21 +55,20 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   ├── icons/.gitkeep         # Reserved for custom SVGs/icons
     │   └── images/.gitkeep        # Reserved for local images
     ├── components/
-    │   ├── common/
-    │   │   ├── CloudinaryImage.jsx
-    │   │   └── CloudinaryImageTest.jsx
+    │   ├── common/                # Cloudinary image and reusable inner-page blocks
     │   ├── layout/                # MainLayout, AuthLayout, Footer
     │   ├── home/                  # Homepage-only sections
     │   └── navigation/            # Navbar, BrandLink
     ├── data/
     │   ├── routes.js              # Single source of truth for the 12 routes
     │   ├── navigation.js          # Primary and footer navigation data
+    │   ├── innerPages.js          # Replaceable copy and pending states for inner pages
     │   ├── cloudinary.js          # Cloud name and URL transformation helper
     │   ├── images.js              # Centralized image references
-    │   └── siteConfig.js          # Neutral site name, tagline, placeholder copy
-    ├── hooks/.gitkeep             # Reserved for custom hooks
-    ├── pages/
-    │   └── PlaceholderPage.jsx    # Single reusable temporary view for all routes
+    │   └── siteConfig.js          # Site identity, footer copy, fallback copy
+    ├── hooks/
+    │   └── useDocumentTitle.js    # Shared page-title hook
+    ├── pages/                     # Nine public screens and auth/fallback placeholder
     ├── styles/
     │   ├── .gitkeep
     │   └── tokens.css             # Tailwind v4 @theme static tokens + :root vars
@@ -103,9 +110,10 @@ export const APP_ROUTES = [
 ];
 ```
 
-- All 12 routes render `PlaceholderPage` with `title` and `path`.
+- `/` renders `HomePage`; the nine public inner routes map to their dedicated page components through `PUBLIC_PAGE_COMPONENTS` in `src/App.jsx`.
+- `/login` and `/register` remain on `PlaceholderPage` inside `AuthLayout`; authentication is not part of Milestone 05.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
-- `PlaceholderPage` updates `document.title` via `useEffect` using `SITE_CONFIG.name`.
+- Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
 - Active route state uses React Router `<NavLink>` (`end={route.path === '/'}`).
 
 ## 4. Data Organization
@@ -113,10 +121,11 @@ export const APP_ROUTES = [
 - **Current (`src/data/`):**
   - `routes.js` — Route definitions (`path`, `label`, `title`).
   - `navigation.js` — Primary header and footer navigation links.
+  - `innerPages.js` — Replaceable inner-page copy and explicit empty-state text; no member or association-specific sample records.
   - `cloudinary.js` — Cloud name, URL validation, and transformation URL helper.
   - `images.js` — Centralized branding and future page image references, including the verified Cloudinary emblem.
-  - `siteConfig.js` — Site-wide name (`GICOSA`), milestone tagline (`Milestone 02 — Design System & Visual Tokens`), and placeholder description.
-- **Planned:** Expand `src/data/` with replaceable modules (e.g., `home.js`, `about.js`, `members.js`, `executives.js`, `gallery.js`, `news.js`, `impact.js`, `businesses.js`, `donations.js`, `contact.js`) so no association-specific content is hardcoded in JSX.
+  - `siteConfig.js` — Site-wide identity (`GICOSA`) and neutral footer/fallback copy.
+- `home.js` — Homepage copy and replaceable content.
 
 ### Image Delivery
 
@@ -140,12 +149,12 @@ export const APP_ROUTES = [
 | --- | --- |
 | `react` / `react-dom` | UI rendering and component lifecycle |
 | `react-router-dom` | Client-side SPA routing (`BrowserRouter`, `Routes`, `Route`, `NavLink`) |
-| `lucide-react` | UI icons (currently only `Route` icon is imported in `PlaceholderPage.jsx`) |
+| `lucide-react` | Accessible decorative and interface icons across shared and page-specific components |
 | `vite` | Dev server, HMR, ESM bundling, production build into `dist/` |
 | `@vitejs/plugin-react` | React Fast Refresh and JSX transform |
 | `tailwindcss` / `@tailwindcss/vite` | Tailwind CSS v4 compilation inside Vite pipeline |
 
-## 7. Planned Architecture (Not Yet Implemented)
+## 7. Current Shared Components and Future Work
 
 ### Implemented Layout Shells (`src/components/layout/`)
 
@@ -157,13 +166,20 @@ export const APP_ROUTES = [
 - `Navbar` — fixed `96px` header, scroll state, desktop navigation, mobile drawer, Escape handling, body scroll lock, and active link state.
 - `BrandLink` — replaceable neutral association brand lockup reused by the header and footer.
 
-### Planned Component Organization
+### Implemented Page Components
 
-- `src/components/common/` — Reusable primitives (buttons, section headers, page banners, cards, badges, search inputs, modal/lightbox).
+- `src/pages/` contains dedicated components for all nine public inner routes.
+- `src/components/common/` contains `InnerPageHero`, `SectionHeading`, `InfoCard`, `EmptyState`, `PendingSearch`, and `CloudinaryImage`.
+- `src/data/innerPages.js` holds page copy; directory and archive search/filter controls stay disabled until verified records/media exist.
+- The About page uses the already verified emblem from `IMAGES.branding.emblem`; other missing inner-page media is represented by an empty state. The shared header and footer also use this centralized emblem.
+
+### Remaining Architecture Work
+
+- `src/components/common/` — Add new reusable primitives only when required by an approved feature; avoid duplicating the existing inner-page building blocks.
 - `src/components/layout/` — `MainLayout`, `AuthLayout`, `Footer`, page container wrappers.
 - `src/components/navigation/` — `Navbar`, desktop nav list, mobile drawer/menu toggle.
-- `src/pages/` — Dedicated page component per route replacing `PlaceholderPage.jsx` incrementally.
-- `src/hooks/` — Reusable hooks (e.g., scroll state for `.glass-nav`, keyboard Escape handling, client-side filtering).
+- `src/pages/` — Authentication UI is still a placeholder; public pages are implemented.
+- `src/hooks/` — Add reusable hooks only when required; `useDocumentTitle.js` already serves public pages.
 - `src/utils/` — Pure helpers (e.g., clipboard copy, formatting, class merging if needed).
 
 ### How to Introduce New Pages
@@ -172,7 +188,7 @@ export const APP_ROUTES = [
 2. Store replaceable copy/items in a module under `src/data/`.
 3. Create the page component in `src/pages/<PageName>Page.jsx` using semantic HTML and existing design tokens/components.
 4. Register the component in `src/App.jsx` inside the appropriate layout route (`MainLayout` or `AuthLayout`) instead of `PlaceholderPage`.
-5. Keep `PlaceholderPage.jsx` only until all routes have real implementations (or repurpose/replace it with a dedicated `NotFoundPage.jsx` at the end).
+5. Keep `PlaceholderPage.jsx` for `/login`, `/register`, and the unknown-route fallback until those scopes are approved.
 
 ### How to Create Reusable Components
 

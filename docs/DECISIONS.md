@@ -46,11 +46,11 @@ This document records verified architectural decisions made in the repository. I
 - **Alternatives Considered:** Customizing layout/colors early (rejected).
 - **Consequences:** Neutral placeholder branding is kept cleanly isolated in `src/data/` so only content/identity changes when replacing the original association's details.
 
-### ADR-008: Single Reusable `PlaceholderPage` + Centralized `APP_ROUTES`
+### ADR-008: Centralized `APP_ROUTES` With Incremental Page Implementations
 - **Decision:** Define the 12 routes once in `src/data/routes.js` and render them through one reusable `src/pages/PlaceholderPage.jsx` component during early milestones.
 - **Reason:** Milestone 01 explicitly instructed not to create empty files for every future page without a clear reason and to avoid hardcoded application-wide values.
 - **Alternatives Considered:** Creating 12 empty page files upfront (rejected as unnecessary boilerplate).
-- **Consequences:** Each route will gradually swap from `PlaceholderPage` to its dedicated page component in `src/pages/` as milestones proceed.
+- **Consequences:** Routes remain defined once in `src/data/routes.js`; implemented pages map to dedicated components, while `/login`, `/register`, and the unmatched-route fallback still use `PlaceholderPage`.
 
 ### ADR-009: Verified Local Git Commits After Each Milestone (No Push)
 - **Decision:** Initialize Git locally on `master`, commit only after build/verification succeed using Conventional Commits messages, and do not push to GitHub unless requested.
@@ -93,3 +93,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** Removing the local emblem exposed unresolved static imports in the homepage hero and foundation sections, preventing Vite from building the application.
 - **Alternatives Considered:** Restore the deleted local asset or duplicate the Cloudinary URL at individual call sites (rejected because the existing public image infrastructure already centralizes the verified asset).
 - **Consequences:** The verified Cloudinary Secure URL is the sole emblem source. `CloudinaryImage` accepts a caller-provided fallback that is rendered after a load failure or invalid source; header, footer, and homepage provide visible accessible fallbacks. Image display still depends on network access to Cloudinary.
+
+### ADR-016: Public Inner Pages Use Verified Content or Explicit Empty States
+- **Decision:** Implement the nine registered public inner pages with reusable page primitives and centralized copy, while leaving directories, archives, profiles, contact details, and contribution information empty or pending until the project owner supplies verified data.
+- **Reason:** Milestone 05 authorizes the public page shells and presentation, but no verified member roster, executive list, media archive, articles, project metrics, business directory, bank instructions, or contact channels were available.
+- **Alternatives Considered:** Reusing the reference association's content or fabricating realistic-looking GICOSA records (rejected because they would misrepresent the association); leaving all routes as generic placeholders (rejected because the milestone explicitly authorizes dedicated page designs).
+- **Consequences:** Search and gallery category controls remain disabled where there are no records to filter. Authentication routes and the fallback remain on `PlaceholderPage`. Approved data can later replace the centralized empty-state content without changing route registration.
