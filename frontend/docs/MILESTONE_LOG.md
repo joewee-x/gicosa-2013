@@ -1,0 +1,298 @@
+# Milestone Log
+
+Chronological history of the project. Every milestone record must be backed by actual repository state and Git history — never invent hashes or unrun test results.
+
+---
+
+## Milestone 01 — Project Foundation and Architecture
+
+- **Milestone Number:** 01
+- **Title:** Project Foundation and Architecture
+- **Approval Status:** **COMPLETE AND APPROVED**
+- **Git Commit:** `a6bea31` (full: `a6bea315d02c0616da15ea734fc265e123a100e0`)
+- **Commit Date:** `2026-12-28 20:13:43 +0100`
+- **Commit Message:** `chore: initialize React application and project architecture`
+- **Detailed Record:** [docs/milestones/01-project-foundation.md](./milestones/01-project-foundation.md)
+
+### Objective & Scope
+Initialize the React + Vite (JavaScript) application with Tailwind CSS v4, React Router DOM, and Lucide React, establish the complete `src/` directory structure, register 12 temporary placeholder routes, set up Git + `.gitignore`, and document setup/status. No design tokens, navigation shell, or page designs were included.
+
+### Summary of Completed Work
+- Initialized React + Vite project (`package.json`, `vite.config.js` with `@vitejs/plugin-react` and `@tailwindcss/vite`, `index.html`).
+- Created full `src/` directory structure with `.gitkeep` markers for empty folders.
+- Centralized route config (`src/data/routes.js`) and neutral site config (`src/data/siteConfig.js`).
+- Implemented reusable `PlaceholderPage.jsx` and wired 12 routes + `*` fallback in `src/App.jsx`.
+- Created `.gitignore`, `README.md`, and `PROJECT_STATUS.md`.
+
+### Files Created (21 files)
+`.gitignore`, `PROJECT_STATUS.md`, `README.md`, `index.html`, `package-lock.json`, `package.json`, `vite.config.js`, `src/App.jsx`, `src/main.jsx`, `src/index.css`, `src/data/routes.js`, `src/data/siteConfig.js`, `src/pages/PlaceholderPage.jsx`, and `.gitkeep` files in `src/assets/icons/`, `src/assets/images/`, `src/components/common/`, `src/components/layout/`, `src/components/navigation/`, `src/hooks/`, `src/styles/`, `src/utils/`.
+
+### Files Modified
+None (initial root commit).
+
+### Dependencies Installed
+- Runtime: `react ^19.3.1`, `react-dom ^19.3.1`, `react-router-dom ^7.18.8`, `lucide-react ^1.96.0`
+- Dev: `vite ^8.4.6`, `@vitejs/plugin-react ^6.4.0`, `tailwindcss ^4.3.5`, `@tailwindcss/vite ^4.3.5`
+
+### Testing & Build Results
+- `npm run build` succeeded (`dist/index.html 0.40 kB`, `dist/assets/index-UqBOviv4.css 9.95 kB`, `dist/assets/index-Bz2kDCZR.js 262.34 kB`, built in `1.69s`).
+- Tailwind CSS v4 utility compilation verified in CSS output (`min-h-screen`, `bg-slate-50`, `display:flex`).
+- Vite dev server verified HTTP `200` on all 12 routes with `<div id="root">`.
+- `lucide-react` `Route` export verified via Node.
+- Live browser console check was **not** run during Milestone 01 (later verified in Milestone 02).
+
+### Known Issues at Completion
+- No live browser DOM check performed in Milestone 01.
+- LF/CRLF Git warnings on Windows (harmless).
+
+---
+
+## Milestone 02 — Design System and Visual Reconnaissance
+
+- **Milestone Number:** 02
+- **Title:** Design System and Visual Reconnaissance
+- **Approval Status:** **COMPLETE AND APPROVED**
+- **Git Commit:** `c669a3d` (full: `c669a3dd8ebd7cec4c1f00e0ead76cf731b0a63f`)
+- **Commit Date:** `2026-12-28 20:35:37 +0100`
+- **Commit Message:** `feat: establish global design system and visual tokens`
+- **Detailed Record:** [docs/milestones/02-design-system.md](./milestones/02-design-system.md)
+
+### Objective & Scope
+Inspect `https://msgoba-2-k13.vercel.app/` in a browser across desktop (`1440px`), tablet (`768px`), and mobile (`390px`) viewports plus accessible inner routes, extract the visual design system, implement centralized Tailwind CSS v4 tokens, typography, global base styles, and minimal reusable utilities without building navigation, footer, or page layouts.
+
+### Summary of Completed Work
+- Inspected reference site CSS bundle (`/_next/static/chunks/16tm3pw5dsxjz.css`), DOM classes, and bounding boxes across desktop, tablet, mobile, and inner routes.
+- Created `src/styles/tokens.css` using `@theme static` so every token emits to `:root` immediately (brand palette, dark surfaces, fonts, type scale, weights, leading, tracking, spacing, containers, radii, shadows, blurs, transitions, breakpoints).
+- Added Fontshare `Satoshi` and Google Fonts `Inter` `<link>` tags in `index.html`.
+- Updated `src/index.css` with `@layer base` defaults (`::selection`, smooth scroll, body ivory/slate, Satoshi) and `@layer components` utilities (`.site-container`, `.section-space*`, `.type-*`, `.eyebrow-label`, `.btn*`, `.glass-nav`, `.glass-dark`, `.text-shadow-sm`).
+- Aligned `PlaceholderPage.jsx` and `src/data/siteConfig.js` to demonstrate the new tokens and updated `PROJECT_STATUS.md`.
+
+### Files Created
+- `src/styles/tokens.css`
+
+### Files Modified
+- `index.html`
+- `src/index.css`
+- `src/pages/PlaceholderPage.jsx`
+- `src/data/siteConfig.js`
+- `PROJECT_STATUS.md`
+
+### Dependencies Installed
+None (reused Milestone 01 packages).
+
+### Testing & Build Results
+- Static token check confirmed all brand colors, dark surfaces, fonts, shadows, radii, container tokens, spacing tokens, glass utilities, and `::selection` are emitted in compiled CSS.
+- Dev server route script confirmed HTTP `200` on all 12 routes with `<div id="root">`.
+- Browser verification (`127.0.0.1:4175`) passed at desktop (`1440×900`) and mobile (`390×844`) with `0` console errors, `17/17` same-origin `200 OK` requests, no horizontal overflow, and verified navigation across `/`, `/about`, `/members`, and `/login`.
+- Final `npm run build` succeeded (`dist/index.html 1.16 kB`, `dist/assets/index-_owP5A6L.css 17.50 kB`, `dist/assets/index-Bzm7mF2f.js 262.43 kB`, built in `1.40s`).
+
+### Known Issues / Limitations
+- Direct `getComputedStyle()` / `document.fonts` JS queries were unavailable in the browser worker sandbox; exact CSS tokens were read from the reference CSS bundle instead.
+- External CDN font requests (`api.fontshare.com`, `fonts.googleapis.com`) were not recorded in the local same-origin browser network log, though `<link>` tags are present and Satoshi rendered visually.
+- `src/styles/tokens.css` comment line 4 mentions `(@theme)` while line 10 uses `@theme static`.
+- `"Inter Fallback"` `@font-face` metrics are not declared in our CSS.
+- Tailwind CSS v4 scans Markdown files by default (utility names mentioned in docs slightly increase CSS size unless `@source not` is added later).
+- Partially inspected inner routes remain documented in `docs/REFERENCE_ANALYSIS.md`.
+
+---
+
+## Documentation & Knowledge Transfer — Complete
+
+- **Status:** **COMPLETE** (documentation-only; no application source code changes).
+- **Git Commit:** `85e52b8` (full: `85e52b8ed855baf1fd7401bb49351e7d4a8c738e`)
+- **Commit Date:** `2026-12-28 20:42:47 +0100`
+- **Commit Message:** `docs: establish comprehensive project knowledge base`
+- **Scope:** Established the comprehensive project knowledge base (`AGENTS.md`, `PROJECT_STATUS.md`, `README.md`, and `docs/` records) so future AI agents can continue without chat history.
+
+---
+
+## Milestone 03 — Navigation and Shared Layout Implementation
+
+- **Milestone Number:** 03
+- **Title:** Navigation and Shared Layout Implementation
+- **Approval Status:** **COMPLETE**
+- **Git Commit:** `99b1ef7` (full: `99b1ef7e963966fac2f4c7512bc6d7cff1670607`)
+- **Commit Message:** `feat: implement responsive navigation and shared layouts`
+- **Detailed Record:** [docs/milestones/03-navigation-and-shared-layout.md](./milestones/03-navigation-and-shared-layout.md)
+
+### Objective & Scope
+Implement the fixed responsive public header, mobile drawer, scroll-triggered glass state, shared 4-column footer, public/auth layout shells, and route integration without changing page content or adding future page functionality.
+
+### Summary of Completed Work
+- Added centralized primary and footer navigation data.
+- Added `Navbar`, `BrandLink`, `Footer`, `MainLayout`, and `AuthLayout`.
+- Integrated public and authentication routes with nested layout routes.
+- Preserved all 12 registered routes and wildcard fallback behavior.
+- Added Escape dismissal and body-scroll locking for the mobile drawer.
+
+### Testing & Build Results
+- `npm run build` succeeded with `dist/index.html 1.16 kB`, `dist/assets/index-CUNPUyr9.css 34.88 kB`, `dist/assets/index-Cgde8tnI.js 270.81 kB`.
+- All 12 routes loaded under the local Vite server.
+- Browser verification passed at `390×844`, `768×1024`, `1024×768`, `1280×900`, and `1440×900` with no horizontal overflow.
+- Mobile open, close, Escape, route-selection close, and scroll-lock behavior passed.
+- The official green/yellow brand update uses dark-green header surfaces, a green glass scroll state, yellow active accents, and the emblem asset in `src/assets/images/gicosa.jpg`.
+- Desktop 10-link navigation was confirmed at `1280px` and `1440px`.
+
+### Known Limitations
+- The reference magazine PDF target is unavailable, so the Milestone 03 header action is a neutral placeholder label.
+- No association-specific logo, contact data, social URLs, or real association footer copy is available.
+- The mobile interface is intentionally used below `1280px` to prevent crowding of the 10-link desktop navigation.
+
+---
+
+## Milestone 04 — Homepage Implementation
+
+- **Milestone Number:** 04
+- **Title:** Homepage Implementation
+- **Approval Status:** **COMPLETE**
+- **Git Commit:** `67a1c7a` (full: `67a1c7abe4e211c20814a21115bc7d4190de4154`)
+- **Commit Message:** `feat: implement responsive GICOSA homepage`
+- **Detailed Record:** [docs/milestones/04-homepage-implementation.md](./milestones/04-homepage-implementation.md)
+
+### Objective & Scope
+Recreate the reference homepage composition at `/` using the GICOSA green/yellow institutional identity, official emblem, shared layouts, and neutral replaceable content.
+
+### Summary of Completed Work
+- Added centralized homepage content in `src/data/home.js`.
+- Added the hero, highlights, foundation, legacy, mission/vision, network, archives, and gatherings sections.
+- Added `HomePage.jsx` and replaced the `/` placeholder route.
+- Preserved registered inner routes and shared navigation/footer behavior.
+- Avoided fabricated GICOSA history, statistics, testimonials, leadership names, event details, or official photography.
+
+### Testing & Build Results
+- `npm run build` succeeded after the homepage components were implemented.
+- Final bundle: `dist/assets/index-BvWYHtBB.js` (`285.33 kB`) and `dist/assets/index-6uE9OE2I.css` (`37.63 kB`).
+- All 12 registered routes loaded in the local Vite server.
+- Desktop, tablet, and mobile viewport checks confirmed no horizontal overflow.
+- Homepage h1 measured `72px` at desktop/tablet and `30px` at mobile.
+- The emblem loaded successfully, mobile drawer behavior remained usable, and no browser console errors were captured.
+
+### Known Limitations
+- The reference's association-specific photography and official GICOSA copy were unavailable.
+- The foundation, leadership, archive, and gathering areas intentionally use replaceable placeholders.
+- The reference's upcoming-event and testimonial data must not be copied because it belongs to another association.
+
+---
+
+## Cloudinary Image Infrastructure
+
+- **Infrastructure Task:** Public Cloudinary image delivery setup
+- **Status:** **COMPLETE**
+- **Git Commit:** `e81d2f8` (full: `e81d2f8c99739635fe5c3ff428cb44c6a6250bdb`)
+- **Commit Message:** `feat: integrate Cloudinary image delivery`
+- **Detailed Record:** [docs/milestones/cloudinary-image-infrastructure.md](./milestones/cloudinary-image-infrastructure.md)
+
+### Summary
+- Added cloud name and URL helper in `src/data/cloudinary.js`.
+- Added centralized image categories in `src/data/images.js`.
+- Added reusable `CloudinaryImage` and development-only test component.
+- Replaced the shared header/footer emblem with the verified Cloudinary secure URL.
+- Verified HTTP `200`, natural dimensions `1061 × 1024`, responsive rendering, and no console errors.
+
+### Security
+- No API secret or upload credentials are stored.
+- Member uploads and unsigned uploads remain unimplemented.
+
+---
+
+## Focused Bugfix — Deleted Local Emblem Imports
+
+- **Status:** **VERIFIED**
+- **Fix Commit:** `aeb7febfa5b1d4823fcc200196b8fc555a8c6217`
+- **Report:** [docs/bugfixes/emblem-deletion-react-crash.md](./bugfixes/emblem-deletion-react-crash.md)
+
+### Root Cause and Changes
+- `src/assets/images/gicosa.jpg` was deleted from the working tree, but `HeroSection.jsx` and `FoundationSection.jsx` still imported that path. Vite failed production build with two `UNRESOLVED_IMPORT` errors before React could mount.
+- Replaced both local imports with the existing `IMAGES.branding.emblem` configuration and `CloudinaryImage`.
+- Added a reusable `fallback` prop to `CloudinaryImage`; the shared header/footer and homepage emblem placements render clear accessible fallback content if delivery fails.
+- Updated image metadata with the verified source dimensions (`1061 × 1024`) and descriptive alt text.
+
+### Verification
+- `npm run build`: **PASSED**.
+- Vite development server started at `http://127.0.0.1:5174/`; all 12 registered routes and the not-found route rendered in-browser.
+- Cloudinary returned HTTP `200` (`image/jpeg`); all 4 emblem instances loaded at desktop (`1440 × 900`), tablet (`768 × 1024`), and mobile (`390 × 844`), preserving natural dimensions and aspect ratio.
+- No horizontal overflow or browser console errors/failed requests occurred in normal browser verification.
+- Simulated an image request failure by blocking the Cloudinary emblem URL; header, footer, hero, and foundation fallbacks displayed as expected. The resulting network errors were intentional in this failure-path test.
+
+### Working-Tree Note
+- The local emblem deletion was present before implementation and remains a user-owned unstaged change; it was not restored or included in the fix commit.
+
+---
+
+## Milestone 05 — Public Inner Pages
+
+- **Milestone Number:** 05
+- **Title:** Public Inner Pages
+- **Approval Status:** **COMPLETE**
+- **Git Commit:** `1f5b8cb` (full: `1f5b8cb73cba679d1b33b13bb6e2a0c90634fd0a`).
+- **Detailed Record:** [docs/milestones/05-public-inner-pages.md](./milestones/05-public-inner-pages.md)
+
+### Objective & Scope
+Implement dedicated responsive pages for `/about`, `/members`, `/executives`, `/gallery`, `/news`, `/impact`, `/businesses`, `/donate`, and `/contact`, preserving the homepage, authentication placeholders, shared layouts, and all registered routes.
+
+### Summary of Completed Work
+- Added nine page components, reusable inner-page primitives, centralized replaceable copy, and shared document-title handling.
+- Mapped the nine public inner routes to their pages while preserving `/`, `/login`, `/register`, and the unmatched-route fallback.
+- Reused the centralized Cloudinary emblem on About; did not invent additional media IDs or URLs.
+- Used explicit pending/empty states for unavailable member, executive, gallery, news, impact, business, donation, and contact information. Search and gallery category controls remain disabled where there is no approved data.
+- Updated the shared footer's stale temporary-placeholder description without redesigning the shared shell.
+- Updated the reference analysis to record all nine inspected routes and the measured reference `/members` overflow observation. Reference association identity/content was not copied.
+
+### Testing & Build Results
+- `npm run build`: **PASSED** (`dist/index.html` 1.15 kB, CSS 40.14 kB, JS 308.89 kB; Vite 8.4.6, built in 510 ms).
+- Browser verification: all 12 registered routes loaded at `1440×900`, `768×1024`, and `390×844`; every route rendered one `h1` and the expected GICOSA document title.
+- No horizontal overflow, broken `<img>` elements, invalid internal route links, browser console errors, or failed browser requests were observed in the route/viewport run.
+- Mobile navigation opened and closed at `390×844`; the unmatched-route fallback also rendered as expected.
+- About's emblem and shared header/footer emblems loaded from the verified Cloudinary URL. Natural size was `1061×1024`; images used `object-fit: contain` and retained their aspect ratio.
+
+### Limitations and Next Steps
+- Approved association records, profiles, photos, articles, project metrics, business listings, bank instructions, and contact channels are still needed to replace pending states.
+- Authentication implementation, backend services, upload workflows, and deployment configuration remain outside this milestone.
+- Subsequent authentication page implementation was separately scoped as Milestone 06.
+
+---
+
+## Milestone 06 — Authentication Pages
+
+- **Milestone Number:** 06
+- **Title:** Authentication Pages
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** `dc4d75e` (full: `dc4d75ee5bb4c6eb236c3e09c0f248144cc0fcdc`).
+- **Detailed Record:** [docs/milestones/06-authentication-pages.md](./milestones/06-authentication-pages.md)
+
+### Objective & Scope
+Implement polished, accessible Login (`/login`) and Registration (`/register`) pages using GICOSA's existing design system and `AuthLayout`. The scope is frontend-only validation; backend authentication and account creation are expressly excluded.
+
+### Summary of Completed Work
+- Replaced the two existing auth-route placeholders with dedicated `LoginPage` and `RegisterPage` components without adding routes or changing the public layouts.
+- Added shared `AuthPageCard` and `AuthField` components. `BrandLink` now supports the existing inverse-on-light-background use case for the auth cards.
+- Login validates required email/password and email format, offers a password visibility control, and identifies password recovery as unavailable.
+- Registration validates required first/last names, email format, a minimum eight-character password, and matching confirmation; password fields can be revealed independently.
+- Inline error/help associations, `aria-invalid`, accessible status/alert announcements, visible focus styling, and first-invalid-field focus support keyboard and assistive technology use.
+- Valid submissions display truthful inactive-service notices. Neither form sends or stores credentials or claims authentication/account creation.
+- Reused GICOSA tokens and the centralized Cloudinary emblem; added no dependencies.
+- Inspected the available reference `/login` and `/register` pages and used only general layout patterns, not another association's identity or private information.
+
+### Testing & Build Results
+- `npm run build`: **PASSED** — Vite 8.4.6; `dist/index.html` 1.15 kB, CSS 42.51 kB, JS 317.75 kB; built in 1.25 s.
+- Browser route checks passed for `/`, all nine public inner pages, `/login`, `/register`, and the unknown-route fallback.
+- Both auth routes were checked at `1440×900`, `768×1024`, and `390×844`. No horizontal overflow was measured; the Cloudinary emblem loaded in each viewport. Card widths were 448 px (login) and 672 px (registration) at desktop/tablet, and approximately 343 px at the mobile viewport.
+- Interaction checks passed for required/email validation, first-invalid focus, both route links, login password visibility, registration minimum-length and password-match errors, and truthful inactive-service statuses.
+- Verified submission did not change local/session storage and produced no fetch/XHR or non-GET form requests.
+- Browser recorded zero console errors, page errors, or failed requests during route, viewport, and form checks.
+- A second development-server launch was declined by Vite because an existing server already held the project lock at `127.0.0.1:5184`; that responsive server was reused for browser verification.
+
+### Backend Dependencies and Known Limitations
+- Authentication, account creation, credential transport/storage, sessions, email verification, password recovery, and any membership eligibility checks are not implemented.
+- An approved backend, secure credential/session design, and any applicable privacy/terms policy are prerequisites to enabling real authentication or requesting additional personal data.
+- No automated test runner, linter, or formatter is configured; the milestone was verified with the production build and browser-driven checks.
+
+### Next Milestone
+- **Next milestone:** None authorized.
+- **Approval status:** Await user review. Do not start backend authentication or another milestone without separate explicit approval.
+
+---
+
+## Future Work (Not Authorized)
+
+Backend authentication, approved association content/media, QA/accessibility follow-up, and deployment configuration require separate scoping and explicit approval.
