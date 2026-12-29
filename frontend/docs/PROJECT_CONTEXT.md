@@ -78,7 +78,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Authentication forms:** `/login` and `/register` provide local validation and password visibility controls only. No account is created, credentials are not sent or stored, and password recovery is unavailable until a backend and security design are approved.
 - **No copied private media:** Real association photography, logos, PDFs, and personal member details must be supplied by the user or replaced with neutral placeholders.
 - **No automated test suite yet:** No Jest, Vitest, Playwright, or ESLint configuration exists in the repository at present.
-- **No remote repository:** Git is initialized locally on branch `master` with no remote configured.
+- **Git repository:** The repository root is `Gicosa2013/`; the current `main` branch tracks `origin/main`. Do not push unless explicitly requested.
 
 ## 8. Current Project Stage
 

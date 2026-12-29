@@ -171,16 +171,17 @@ The image preserves its original aspect ratio with `object-contain`. It uses the
 
 ## 7. Homepage Implementation
 
-Milestone 04 introduces homepage-only components under `src/components/home/`:
+Milestone 04 introduces Homepage-only components under `src/components/home/`:
 
 - `HomePage.jsx` composes the complete route
 - `HeroSection.jsx`
 - `HighlightsStrip.jsx`
 - `FoundationSection.jsx`
-- `LegacySection.jsx`
 - `MissionVisionSection.jsx`
 - `NetworkSection.jsx`
+- `PrincipalSection.jsx`
+- `PresidentSection.jsx`
 - `ArchivesSection.jsx`
 - `GatheringsSection.jsx`
 
-Homepage copy is centralized in `src/data/home.js`. Official association-specific facts and media are deliberately not invented. The emblem at `src/assets/images/gicosa.jpg` is the only official homepage image asset.
+Homepage copy is centralized in `src/data/home.js`. Official association-specific facts and media are deliberately not invented. The hero image and emblem are configured through `IMAGES.home.hero` and `IMAGES.branding.emblem` in `src/data/images.js`; no local emblem file is required.

@@ -4,7 +4,7 @@ This document clearly separates what **currently exists** in the repository from
 
 ## 1. Current Architecture (Implemented)
 
-The application is a React + Vite SPA with centralized routing, shared public/auth layouts, responsive navigation, a shared footer, a completed homepage, nine public inner pages, replaceable page content, public Cloudinary image delivery, and a global Tailwind CSS v4 design system.
+The Git repository is the `Gicosa2013/` monorepo root; this React + Vite frontend application lives in `frontend/`. It has centralized routing, shared public/auth layouts, responsive navigation, a shared footer, a completed homepage, nine public inner pages, replaceable page content, public Cloudinary image delivery, and a global Tailwind CSS v4 design system.
 
 ### Application Flow (Current)
 
@@ -38,11 +38,10 @@ index.html
 
 Global CSS enters through `src/main.jsx` importing `src/index.css`, which imports `tailwindcss` and `src/styles/tokens.css`.
 
-### Directory Structure (Actual Tracked Files)
+### Frontend Directory Structure (Relative to `frontend/`)
 
 ```text
 .
-├── .gitignore
 ├── AGENTS.md
 ├── PROJECT_STATUS.md
 ├── README.md

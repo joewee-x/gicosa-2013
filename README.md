@@ -1,161 +1,25 @@
-# GICOSA — Set 2013 Frontend
+# GICOSA2013
 
-Frontend recreation of an alumni/class association website built with React, Vite, JavaScript (ES Modules), and Tailwind CSS v4. Visual structure and design tokens match the reference website while keeping association branding, copy, media, and data replaceable.
+Monorepo for the GICOSA Set 2013 association portal. The React frontend is implemented; the backend directory is reserved and contains no backend application yet.
 
-- **Reference Website:** https://msgoba-2-k13.vercel.app/
-- **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–06 are implemented. Milestone 06 (Authentication Pages) is awaiting user review. Authentication is frontend-only; no account or session service is connected.
+## Repository layout
 
-## Technology Stack
+- [`frontend/`](./frontend/) — React 19, Vite 8, JavaScript, Tailwind CSS v4, and React Router 7 application.
+- [`backend/`](./backend/README.md) — reserved for a separately approved backend implementation.
+- [`docs/GIT_AUDIT_REPORT.md`](./docs/GIT_AUDIT_REPORT.md) — repository and commit audit.
 
-- **React** (`^19.3.1`) & **React DOM** (`^19.3.1`)
-- **Vite** (`^8.4.6`) + `@vitejs/plugin-react` (`^6.4.0`)
-- **JavaScript** (ES Modules)
-- **Tailwind CSS v4** (`^4.3.5`) + `@tailwindcss/vite` (`^4.3.5`)
-- **React Router DOM** (`^7.18.8`)
-- **Lucide React** (`^1.96.0`)
-- **Typography:** Satoshi (Fontshare CDN) + Inter fallback (Google Fonts CDN)
+For frontend setup, route architecture, design system, milestone records, and current status, see the [frontend README](./frontend/README.md) and [frontend project status](./frontend/PROJECT_STATUS.md).
 
-## Getting Started
+## Frontend commands
 
-### Prerequisites
+Run these from the repository root:
 
-- Node.js (v18+ recommended; verified with `v26.15.1`)
-- npm (verified with `11.21.3`)
-
-### Installation
-
-```bash
-npm install
+```powershell
+npm --prefix frontend install
+npm --prefix frontend run dev
+npm --prefix frontend run build
 ```
 
-### Cloudinary Configuration
+## Current status
 
-Copy `.env.example` to `.env.local` if an environment override is needed:
-
-```text
-VITE_CLOUDINARY_CLOUD_NAME=ssmu1zpo
-```
-
-The frontend uses public image delivery only. No API secret or upload credential belongs in this repository or Vite environment variables.
-
-### Development Commands
-
-Start the local Vite development server with HMR:
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed in the terminal (typically `http://localhost:5173`).
-
-### Production Build Commands
-
-Build the application into `dist/`:
-
-```bash
-npm run build
-```
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Authentication Page Behavior
-
-The existing `/login` and `/register` routes render dedicated responsive forms. They validate required fields, email format, and registration password confirmation locally, but authentication and account creation are not active. Submitting valid fields only displays an explanatory status; credentials are neither sent to a service nor persisted in browser storage. Password recovery is unavailable until a backend is approved and implemented.
-
-## Folder Structure
-
-```text
-.
-├── AGENTS.md                   # Entry point & mandatory rules for AI agents
-├── PROJECT_STATUS.md           # Quick-reference project status
-├── README.md                   # Setup guide & documentation index
-├── index.html                  # HTML entry point & CDN font links
-├── package.json                # Dependencies and npm scripts
-├── vite.config.js              # Vite + React + Tailwind v4 configuration
-├── .gitignore                  # Excluded build/secret/dependency files
-├── docs/
-│   ├── PROJECT_CONTEXT.md      # Purpose, scope, pages, and constraints
-│   ├── ARCHITECTURE.md         # Current vs planned structure & routing
-│   ├── DESIGN_SYSTEM.md        # Exact tokens, colors, typography, utilities
-│   ├── REFERENCE_ANALYSIS.md   # Reference site page-by-page breakdown
-│   ├── DEVELOPMENT_GUIDELINES.md # Coding, a11y, testing & Git standards
-│   ├── MILESTONE_LOG.md        # Chronological history of milestones
-│   ├── DECISIONS.md            # Recorded architectural decisions (ADRs)
-│   └── milestones/
-│       ├── 01-project-foundation.md
-│       ├── 02-design-system.md
-│       ├── 03-navigation-and-shared-layout.md
-│       ├── 04-homepage-implementation.md
-│       ├── 05-public-inner-pages.md
-│       └── 06-authentication-pages.md
-└── src/
-    ├── assets/
-    │   ├── images/             # Static image assets (.gitkeep)
-    │   └── icons/              # Custom SVG/icon assets (.gitkeep)
-    ├── components/
-    │   ├── common/             # Shared UI primitives, page blocks, CloudinaryImage
-    │   ├── auth/               # Shared authentication page/form components
-    │   ├── layout/             # MainLayout, AuthLayout, Footer
-    │   ├── navigation/         # Navbar and BrandLink
-    │   └── home/               # Homepage sections
-    ├── data/
-    │   ├── routes.js           # Centralized route definitions (12 routes)
-    │   ├── navigation.js       # Primary and footer navigation data
-    │   ├── cloudinary.js       # Cloud name and Cloudinary URL helper
-    │   ├── images.js           # Centralized image references
-    │   ├── innerPages.js       # Replaceable public-page copy and empty states
-    │   └── siteConfig.js       # Neutral site metadata & placeholder copy
-    ├── hooks/
-    │   └── useDocumentTitle.js # Shared page-title hook
-    ├── pages/                  # Nine public pages, LoginPage, RegisterPage, fallback
-    ├── styles/
-    │   └── tokens.css          # Tailwind v4 @theme static design tokens
-    ├── utils/                  # Utility helpers (.gitkeep)
-    ├── App.jsx                 # Root router table
-    ├── main.jsx                # React root & BrowserRouter mount
-    └── index.css               # Tailwind import, base rules & utilities
-```
-
-## Documentation Index
-
-| Document | Purpose |
-| --- | --- |
-| [AGENTS.md](./AGENTS.md) | Mandatory first read for AI coding agents |
-| [PROJECT_STATUS.md](./PROJECT_STATUS.md) | Single quick-reference status sheet |
-| [docs/PROJECT_CONTEXT.md](./docs/PROJECT_CONTEXT.md) | Project purpose, pages, scope, and constraints |
-| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Current vs planned architecture & routing |
-| [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) | Complete Milestone 02 design token reference |
-| [docs/REFERENCE_ANALYSIS.md](./docs/REFERENCE_ANALYSIS.md) | Page-by-page reference website analysis |
-| [docs/DEVELOPMENT_GUIDELINES.md](./docs/DEVELOPMENT_GUIDELINES.md) | Engineering, a11y, testing, and Git rules |
-| [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md) | Full chronological milestone history |
-| [docs/DECISIONS.md](./docs/DECISIONS.md) | Architectural Decision Records (ADRs) |
-| [docs/milestones/01-project-foundation.md](./docs/milestones/01-project-foundation.md) | Milestone 01 record (`a6bea31`) |
-| [docs/milestones/02-design-system.md](./docs/milestones/02-design-system.md) | Milestone 02 record (`c669a3d`) |
-| [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) | Milestone 03 navigation and layout record |
-| [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) | Milestone 04 homepage record |
-| [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) | Milestone 05 public pages record |
-| [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md) | Milestone 06 authentication record |
-| [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
-| [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
-
-## Git Workflow
-
-- Work proceeds in discrete, approved milestones on branch `master` (local only).
-- Use Conventional Commits (`chore:`, `feat:`, `fix:`, `docs:`, `refactor:`).
-- Update all relevant documentation (`PROJECT_STATUS.md`, `docs/MILESTONE_LOG.md`, milestone record, and affected topic docs) **before** committing each milestone.
-- Run `npm run build` and verify affected routes/UI before committing.
-- **Do not push to GitHub** unless explicitly requested.
-
-## Instructions for New AI Coding Agents
-
-Before modifying any file:
-
-1. Read [AGENTS.md](./AGENTS.md), [PROJECT_STATUS.md](./PROJECT_STATUS.md), [docs/PROJECT_CONTEXT.md](./docs/PROJECT_CONTEXT.md), [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md), and [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).
-2. Inspect the actual source files rather than trusting prior chat history.
-3. Confirm the active approved milestone before writing code; do not jump ahead to unapproved milestones.
-4. Follow the mandatory documentation update protocol in `AGENTS.md` before finishing any milestone.
+Milestones 01–06 are implemented. Milestone 06 provides validation-only `/login` and `/register` forms; authentication and account creation are inactive. No backend service is implemented. Do not push changes unless explicitly requested.

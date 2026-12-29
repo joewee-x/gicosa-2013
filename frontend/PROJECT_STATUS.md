@@ -6,7 +6,8 @@
 
 - **Project Name:** GICOSA — Set 2013 (package: `gicosa2013-frontend`)
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
-- **Repository Branch:** `master` (local only; no remote push)
+- **Repository Root:** `Gicosa2013/` (frontend application in `frontend/`; backend is currently an empty reserved directory)
+- **Repository Branch:** `main` tracking `origin/main` (remote configured; no push performed for this audit)
 
 ## Current Phase
 
@@ -88,7 +89,7 @@ No subsequent milestone is authorized. Backend authentication, association conte
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
   - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-dark`, `.text-shadow-sm`.
 - **Not Yet Implemented:**
-  - Authentication UI beyond placeholders, verified association-specific history/statistics/leadership/event/news/business/donation/contact content, backend integration, automated tests, linter/formatter, and deployment config.
+  - Backend authentication, verified association-specific history/statistics/leadership/event/news/business/donation/contact content, automated tests, linter/formatter, and deployment config.
 
 ## Known Issues & Limitations
 

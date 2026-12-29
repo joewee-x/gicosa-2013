@@ -76,72 +76,24 @@ Supporting references:
 
 ```text
 .
-├── AGENTS.md
-├── PROJECT_STATUS.md
-├── README.md
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
+├── .git/
 ├── .gitignore
+├── README.md
+├── backend/
+│   └── README.md
 ├── docs/
-│   ├── PROJECT_CONTEXT.md
-│   ├── ARCHITECTURE.md
-│   ├── DESIGN_SYSTEM.md
-│   ├── REFERENCE_ANALYSIS.md
-│   ├── DEVELOPMENT_GUIDELINES.md
-│   ├── MILESTONE_LOG.md
-│   ├── DECISIONS.md
-│   └── milestones/
-│       ├── 01-project-foundation.md
-│       ├── 02-design-system.md
-│       ├── 03-navigation-and-shared-layout.md
-│       ├── 04-homepage-implementation.md
-│       ├── 05-public-inner-pages.md
-│       └── 06-authentication-pages.md
-└── src/
-    ├── assets/
-    │   ├── icons/.gitkeep
-    │   └── images/.gitkeep
-    ├── components/
-    │   ├── common/              # CloudinaryImage, shared inner-page primitives
-    │   ├── auth/                # Shared authentication page/form components
-    │   ├── layout/
-    │   │   ├── AuthLayout.jsx
-    │   │   ├── Footer.jsx
-    │   │   └── MainLayout.jsx
-    │   ├── navigation/
-    │       ├── BrandLink.jsx
-    │       └── Navbar.jsx
-    │   └── home/                # Homepage and section components
-    ├── data/
-    │   ├── routes.js
-    │   ├── navigation.js
-    │   ├── innerPages.js
-    │   ├── images.js
-    │   └── siteConfig.js
-    ├── hooks/
-    │   └── useDocumentTitle.js
-    ├── pages/
-    │   ├── LoginPage.jsx
-    │   ├── RegisterPage.jsx
-    │   ├── AboutPage.jsx
-    │   ├── MembersPage.jsx
-    │   ├── ExecutivesPage.jsx
-    │   ├── GalleryPage.jsx
-    │   ├── NewsPage.jsx
-    │   ├── ImpactPage.jsx
-    │   ├── BusinessesPage.jsx
-    │   ├── DonatePage.jsx
-    │   ├── ContactPage.jsx
-    │   └── PlaceholderPage.jsx (unknown-route fallback)
-    ├── styles/
-    │   ├── .gitkeep
-    │   └── tokens.css
-    ├── utils/.gitkeep
-    ├── App.jsx
-    ├── main.jsx
-    └── index.css
+│   └── GIT_AUDIT_REPORT.md
+└── frontend/
+    ├── .env.example
+    ├── AGENTS.md
+    ├── PROJECT_STATUS.md
+    ├── README.md
+    ├── index.html
+    ├── package.json
+    ├── package-lock.json
+    ├── vite.config.js
+    ├── docs/
+    └── src/
 ```
 
 ## 6. Coding Standards & Architecture Rules
@@ -188,7 +140,7 @@ Before committing any code milestone:
 - Use clear Conventional Commits messages matching project history (e.g., `chore:`, `feat:`, `fix:`, `docs:`).
 - Review `git status` and `git diff` before committing to ensure no secrets, `.env` files, `node_modules/`, or `dist/` artifacts are staged.
 - **Do not push to GitHub** unless the user explicitly instructs you to do so.
-- Branch currently in use: `master` (local only; no remote configured).
+- Current branch: `main`, tracking `origin/main`. The `origin` remote is configured; do not push unless the user explicitly requests it.
 
 ## 11. Mandatory Documentation Protocol (Every Future Milestone)
 

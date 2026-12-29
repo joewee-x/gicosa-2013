@@ -77,7 +77,6 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
 ├── index.html                  # HTML entry point & CDN font links
 ├── package.json                # Dependencies and npm scripts
 ├── vite.config.js              # Vite + React + Tailwind v4 configuration
-├── .gitignore                  # Excluded build/secret/dependency files
 ├── docs/
 │   ├── PROJECT_CONTEXT.md      # Purpose, scope, pages, and constraints
 │   ├── ARCHITECTURE.md         # Current vs planned structure & routing
@@ -145,7 +144,7 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
 
 ## Git Workflow
 
-- Work proceeds in discrete, approved milestones on branch `master` (local only).
+- Work proceeds in discrete, approved milestones. The current branch is `main`, tracking `origin/main`.
 - Use Conventional Commits (`chore:`, `feat:`, `fix:`, `docs:`, `refactor:`).
 - Update all relevant documentation (`PROJECT_STATUS.md`, `docs/MILESTONE_LOG.md`, milestone record, and affected topic docs) **before** committing each milestone.
 - Run `npm run build` and verify affected routes/UI before committing.
