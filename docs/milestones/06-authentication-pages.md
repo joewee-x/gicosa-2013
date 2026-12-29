@@ -3,7 +3,7 @@
 ## Status
 
 - **Implementation:** Complete and verified; awaiting user review.
-- **Implementation commit:** To be recorded after the implementation commit.
+- **Implementation commit:** `dc4d75ee5bb4c6eb236c3e09c0f248144cc0fcdc` (`feat: implement GICOSA authentication pages`).
 - **Scope:** `/login` and `/register` only. No new routes or backend authentication.
 
 ## Objective

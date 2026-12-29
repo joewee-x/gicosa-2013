@@ -257,7 +257,7 @@ Implement dedicated responsive pages for `/about`, `/members`, `/executives`, `/
 - **Milestone Number:** 06
 - **Title:** Authentication Pages
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** To be recorded after the implementation commit.
+- **Git Commit:** `dc4d75e` (full: `dc4d75ee5bb4c6eb236c3e09c0f248144cc0fcdc`).
 - **Detailed Record:** [docs/milestones/06-authentication-pages.md](./milestones/06-authentication-pages.md)
 
 ### Objective & Scope

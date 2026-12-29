@@ -34,7 +34,7 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 03** | Navigation and Shared Layout Implementation | **COMPLETE** | `99b1ef7` |
 | **MILESTONE 04** | Homepage Implementation | **COMPLETE** | `67a1c7a` |
 | **MILESTONE 05** | Public Inner Pages | **COMPLETE** | `1f5b8cb` |
-| **MILESTONE 06** | Authentication Pages | **IMPLEMENTED — awaiting review** | To be recorded after commit |
+| **MILESTONE 06** | Authentication Pages | **IMPLEMENTED — awaiting review** | `dc4d75e` |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
