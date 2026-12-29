@@ -33,8 +33,8 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/businesses` | Businesses | Member-owned business directory | Directory shell; listings pending approved information |
 | `/donate` | Donate | Official contribution instructions | Information page; no payment flow or bank details |
 | `/contact` | Contact | Association contact channels | Contact shell; official channels not yet supplied |
-| `/login` | Login | Member portal sign-in UI | Placeholder; authentication milestone not started |
-| `/register` | Register | Member registration UI | Placeholder; authentication milestone not started |
+| `/login` | Login | Member portal sign-in UI | Dedicated responsive form; frontend validation only, authentication inactive |
+| `/register` | Register | Member registration UI | Dedicated responsive form; frontend validation only, account creation inactive |
 | `*` | Fallback | Unmatched route handler (`Page Not Found`) | Temporary `PlaceholderPage` |
 
 ### Additional Routes Observed on Reference (Not Yet Registered)
@@ -51,7 +51,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - Responsive public navigation bar (fixed desktop header with scrolled glassmorphism state, mobile drawer/menu below `1024px`) and multi-column footer.
 - Home showcase sections (hero, stats strip, foundation overview, featured tribute/leadership desk, testimonials/mission & vision, archives teaser, upcoming events).
 - Public inner-page shells for directories, news, archives, projects, donation instructions, and contact details. Search and gallery controls remain disabled until verified records or media are supplied.
-- Interactive UI controls such as copy-to-clipboard donation details, mobile menu toggles, modal/lightbox previews where needed, and client-side form interfaces (contact, login, register).
+- Interactive UI controls such as copy-to-clipboard donation details, mobile menu toggles, modal/lightbox previews where needed, and client-side form interfaces (contact, login, register). Login and registration currently validate only; they do not send or persist data.
 - Standalone authentication card layouts matching the reference (`/login`, `/register`, and potentially `/join`).
 
 ## 5. Technology Stack
@@ -75,6 +75,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 ## 7. Scope Limitations
 
 - **Frontend-only:** No backend server, database, REST API, real payment processing, or real authentication service is implemented or scheduled yet.
+- **Authentication forms:** `/login` and `/register` provide local validation and password visibility controls only. No account is created, credentials are not sent or stored, and password recovery is unavailable until a backend and security design are approved.
 - **No copied private media:** Real association photography, logos, PDFs, and personal member details must be supplied by the user or replaced with neutral placeholders.
 - **No automated test suite yet:** No Jest, Vitest, Playwright, or ESLint configuration exists in the repository at present.
 - **No remote repository:** Git is initialized locally on branch `master` with no remote configured.
@@ -83,5 +84,6 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 
 - **Completed & Approved:** Milestones 01 (Project Foundation & Architecture) and 02 (Design System & Visual Reconnaissance).
 - **Documentation & AI Knowledge Transfer:** Complete (`85e52b8`).
-- **Milestones 03–05:** Navigation/shared layout, homepage, and nine public inner pages are implemented; Milestone 05 is awaiting review.
-- **Next Milestone:** Authentication pages (`/login`, `/register`) (**PENDING EXPLICIT APPROVAL**); backend authentication is not part of that UI scope unless separately approved.
+- **Milestones 03–05:** Navigation/shared layout, homepage, and nine public inner pages are complete.
+- **Milestone 06:** Login and registration pages are implemented with frontend-only validation; awaiting user review.
+- **Next Milestone:** None authorized. Backend authentication, account creation, and password recovery require separate scope and explicit approval.

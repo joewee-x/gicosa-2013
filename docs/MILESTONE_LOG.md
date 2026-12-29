@@ -223,7 +223,7 @@ Recreate the reference homepage composition at `/` using the GICOSA green/yellow
 
 - **Milestone Number:** 05
 - **Title:** Public Inner Pages
-- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Approval Status:** **COMPLETE**
 - **Git Commit:** `1f5b8cb` (full: `1f5b8cb73cba679d1b33b13bb6e2a0c90634fd0a`).
 - **Detailed Record:** [docs/milestones/05-public-inner-pages.md](./milestones/05-public-inner-pages.md)
 
@@ -248,12 +248,51 @@ Implement dedicated responsive pages for `/about`, `/members`, `/executives`, `/
 ### Limitations and Next Steps
 - Approved association records, profiles, photos, articles, project metrics, business listings, bank instructions, and contact channels are still needed to replace pending states.
 - Authentication implementation, backend services, upload workflows, and deployment configuration remain outside this milestone.
-- Do not begin another milestone until the user reviews and approves this work.
+- Subsequent authentication page implementation was separately scoped as Milestone 06.
 
 ---
 
-## Upcoming Milestones (Not Started)
+## Milestone 06 — Authentication Pages
 
-- **Milestone 04:** Homepage Implementation — **COMPLETE**
-- **Milestone 05:** Public Inner Pages — **IMPLEMENTED; AWAITING USER REVIEW**
-- Future milestones (auth UI, QA/accessibility, deployment) are pending scoping and approval.
+- **Milestone Number:** 06
+- **Title:** Authentication Pages
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** To be recorded after the implementation commit.
+- **Detailed Record:** [docs/milestones/06-authentication-pages.md](./milestones/06-authentication-pages.md)
+
+### Objective & Scope
+Implement polished, accessible Login (`/login`) and Registration (`/register`) pages using GICOSA's existing design system and `AuthLayout`. The scope is frontend-only validation; backend authentication and account creation are expressly excluded.
+
+### Summary of Completed Work
+- Replaced the two existing auth-route placeholders with dedicated `LoginPage` and `RegisterPage` components without adding routes or changing the public layouts.
+- Added shared `AuthPageCard` and `AuthField` components. `BrandLink` now supports the existing inverse-on-light-background use case for the auth cards.
+- Login validates required email/password and email format, offers a password visibility control, and identifies password recovery as unavailable.
+- Registration validates required first/last names, email format, a minimum eight-character password, and matching confirmation; password fields can be revealed independently.
+- Inline error/help associations, `aria-invalid`, accessible status/alert announcements, visible focus styling, and first-invalid-field focus support keyboard and assistive technology use.
+- Valid submissions display truthful inactive-service notices. Neither form sends or stores credentials or claims authentication/account creation.
+- Reused GICOSA tokens and the centralized Cloudinary emblem; added no dependencies.
+- Inspected the available reference `/login` and `/register` pages and used only general layout patterns, not another association's identity or private information.
+
+### Testing & Build Results
+- `npm run build`: **PASSED** — Vite 8.4.6; `dist/index.html` 1.15 kB, CSS 42.51 kB, JS 317.75 kB; built in 1.25 s.
+- Browser route checks passed for `/`, all nine public inner pages, `/login`, `/register`, and the unknown-route fallback.
+- Both auth routes were checked at `1440×900`, `768×1024`, and `390×844`. No horizontal overflow was measured; the Cloudinary emblem loaded in each viewport. Card widths were 448 px (login) and 672 px (registration) at desktop/tablet, and approximately 343 px at the mobile viewport.
+- Interaction checks passed for required/email validation, first-invalid focus, both route links, login password visibility, registration minimum-length and password-match errors, and truthful inactive-service statuses.
+- Verified submission did not change local/session storage and produced no fetch/XHR or non-GET form requests.
+- Browser recorded zero console errors, page errors, or failed requests during route, viewport, and form checks.
+- A second development-server launch was declined by Vite because an existing server already held the project lock at `127.0.0.1:5184`; that responsive server was reused for browser verification.
+
+### Backend Dependencies and Known Limitations
+- Authentication, account creation, credential transport/storage, sessions, email verification, password recovery, and any membership eligibility checks are not implemented.
+- An approved backend, secure credential/session design, and any applicable privacy/terms policy are prerequisites to enabling real authentication or requesting additional personal data.
+- No automated test runner, linter, or formatter is configured; the milestone was verified with the production build and browser-driven checks.
+
+### Next Milestone
+- **Next milestone:** None authorized.
+- **Approval status:** Await user review. Do not start backend authentication or another milestone without separate explicit approval.
+
+---
+
+## Future Work (Not Authorized)
+
+Backend authentication, approved association content/media, QA/accessibility follow-up, and deployment configuration require separate scoping and explicit approval.

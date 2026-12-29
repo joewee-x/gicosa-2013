@@ -5,11 +5,16 @@ import { IMAGES } from '../../data/images.js';
 
 function BrandLink({ inverse = false }) {
   const emblem = IMAGES.branding.emblem;
+  const focusRing = inverse
+    ? 'focus-visible:ring-brand-green/20'
+    : 'focus-visible:ring-white/30';
+  const nameColor = inverse ? 'text-brand-green' : 'text-white';
+  const subtitleColor = inverse ? 'text-brand-muted' : 'text-white/70';
 
   return (
     <Link
       to="/"
-      className="flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
+      className={`flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 ${focusRing}`}
       aria-label={`${SITE_CONFIG.name} home`}
     >
       <CloudinaryImage
@@ -30,10 +35,12 @@ function BrandLink({ inverse = false }) {
         }
       />
       <span className="leading-none">
-        <span className="block text-sm font-black uppercase tracking-wider text-white">
+        <span className={`block text-sm font-black uppercase tracking-wider ${nameColor}`}>
           {SITE_CONFIG.name}
         </span>
-        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70">
+        <span
+          className={`mt-1 block text-[10px] font-semibold uppercase tracking-[0.24em] ${subtitleColor}`}
+        >
           Set 2013
         </span>
       </span>

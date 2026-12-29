@@ -43,8 +43,9 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Documentation & Knowledge Transfer (`85e52b8`):** Complete — Comprehensive project knowledge base established.
 - **Milestone 03:** Navigation and Shared Layout Implementation — **COMPLETE**.
 - **Milestone 04:** Homepage Implementation — **COMPLETE**.
-- **Milestone 05:** Public inner pages — **COMPLETE; awaiting user review**.
-- **Next milestone:** Authentication page implementation — **PENDING EXPLICIT APPROVAL**.
+- **Milestone 05:** Public inner pages — **COMPLETE**.
+- **Milestone 06:** Authentication pages — **COMPLETE; awaiting user review**.
+- **Next milestone:** None authorized. Backend authentication and follow-on work require separate explicit approval.
 
 ## 4. Documentation Map
 
@@ -67,6 +68,7 @@ Supporting references:
 - [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) — Milestone 03 record.
 - [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) — Milestone 04 record.
 - [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) — Milestone 05 record.
+- [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md) — Milestone 06 record.
 - [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) — Cloudinary configuration and usage.
 - [README.md](./README.md) — Developer setup, commands, and overview.
 
@@ -94,13 +96,16 @@ Supporting references:
 │       ├── 01-project-foundation.md
 │       ├── 02-design-system.md
 │       ├── 03-navigation-and-shared-layout.md
-│       └── 04-homepage-implementation.md
+│       ├── 04-homepage-implementation.md
+│       ├── 05-public-inner-pages.md
+│       └── 06-authentication-pages.md
 └── src/
     ├── assets/
     │   ├── icons/.gitkeep
     │   └── images/.gitkeep
     ├── components/
     │   ├── common/              # CloudinaryImage, shared inner-page primitives
+    │   ├── auth/                # Shared authentication page/form components
     │   ├── layout/
     │   │   ├── AuthLayout.jsx
     │   │   ├── Footer.jsx
@@ -118,6 +123,8 @@ Supporting references:
     ├── hooks/
     │   └── useDocumentTitle.js
     ├── pages/
+    │   ├── LoginPage.jsx
+    │   ├── RegisterPage.jsx
     │   ├── AboutPage.jsx
     │   ├── MembersPage.jsx
     │   ├── ExecutivesPage.jsx
@@ -127,7 +134,7 @@ Supporting references:
     │   ├── BusinessesPage.jsx
     │   ├── DonatePage.jsx
     │   ├── ContactPage.jsx
-    │   └── PlaceholderPage.jsx (auth routes and unknown-route fallback)
+    │   └── PlaceholderPage.jsx (unknown-route fallback)
     ├── styles/
     │   ├── .gitkeep
     │   └── tokens.css
@@ -146,6 +153,7 @@ Supporting references:
 - Place reusable UI primitives in `src/components/common/`, layout wrappers (header, footer, page shells) in `src/components/layout/`, navigation controls in `src/components/navigation/`, and route-level screens in `src/pages/`.
 - Reuse existing utilities and components before adding new abstractions. Do not create empty placeholder files for future features without a clear reason.
 - Use **semantic HTML** (`header`, `nav`, `main`, `section`, `article`, `footer`, proper heading hierarchy) and preserve keyboard/ARIA accessibility.
+- Keep auth frontend-only until a backend/security scope is approved: never fake success, persist credentials in browser storage, or introduce authentication endpoints/tokens.
 - Do not add unnecessary dependencies. Ask or document clearly in `docs/DECISIONS.md` before adding any package.
 
 ## 7. Styling Conventions (Tailwind CSS v4)

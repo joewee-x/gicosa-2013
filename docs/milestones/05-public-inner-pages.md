@@ -110,6 +110,6 @@ Results:
 
 ## Limitations / Handover
 
-The visual page structures are ready, but GICOSA has not yet supplied the verified member or executive roster, gallery assets, news articles, impact records, business listings, payment instructions, or contact channels. Keep empty states truthful; do not infer or fabricate this content. `/login` and `/register` are still placeholders. Backend, authentication, uploads, and deployment remain separately scoped work.
+The visual page structures are ready, but GICOSA has not yet supplied the verified member or executive roster, gallery assets, news articles, impact records, business listings, payment instructions, or contact channels. Keep empty states truthful; do not infer or fabricate this content. At Milestone 05 completion, `/login` and `/register` were placeholders; Milestone 06 has since replaced them with validation-only frontend forms. Backend authentication, uploads, and deployment remain separately scoped work.
 
-The implementation is complete for Milestone 05 and awaits user review. Do not start another milestone until it is approved.
+Milestone 05 is complete. Subsequent implementation is tracked and gated separately; consult [PROJECT_STATUS.md](../../PROJECT_STATUS.md) for the current approval state.

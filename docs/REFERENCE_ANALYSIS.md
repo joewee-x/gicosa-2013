@@ -121,20 +121,22 @@ Reconnaissance findings from inspecting `https://msgoba-2-k13.vercel.app/` durin
 - **Responsive Observations:** **Not yet inspected** at tablet/mobile.
 - **Implementation Status:** Dedicated GICOSA page implemented in Milestone 05. Contact channels remain pending; the page does not invent an email address, telephone number, or inquiry backend.
 
-### 11. Login (`/login`) — *Fully Inspected (Desktop)*
+### 11. Login (`/login`) — *Inspected (Desktop, Tablet, Mobile)*
 - **Purpose:** Member portal sign-in screen.
 - **Visual Structure:** Minimal standalone layout (no global navbar/footer), `bg-gray-50`, floating `Back to Home` pill (`top-6 left-6`), ambient `blur-[150px]` blue glow, centered `rounded-3xl bg-white border-gray-200 shadow-2xl p-10 max-w-md` card.
 - **Reusable Components:** Standalone auth shell, uppercase `text-xs tracking-widest` labels, `bg-gray-50 rounded-xl` inputs (`focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10`), solid `bg-brand-blue rounded-xl` submit button.
-- **Interactive Elements:** Email/password form inputs, link to `/register`, back link to `/`. (Frontend UI only; no backend auth).
-- **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Still a placeholder by design; authentication is outside Milestone 05.
+- **Interactive Elements:** Email/password form inputs, submit button, link to `/register`, back link to `/`. Reference interface only; it does not supply GICOSA authentication or a backend.
+- **Responsive Observations:** Inspected at `1440×900`, `768×1024`, and `390×844`; the standalone card and fields remain within the viewport without horizontal overflow.
+- **Implementation Status:** GICOSA login page implemented in Milestone 06 using the existing `AuthLayout` and green/yellow tokens. Reference association copy and colors were not reused; authentication is explicitly inactive.
 
-### 12. Register (`/register`) — *Partially Inspected*
+### 12. Register (`/register`) — *Inspected (Desktop, Tablet, Mobile)*
 - **Purpose:** Member registration screen linked from `/login`.
-- **Visual Structure:** Mirrors `/login` standalone `bg-gray-50` shell with centered `rounded-3xl p-10 max-w-md` white card and `brand-blue` focus/submit accents.
-- **Interactive Elements:** Registration inputs (**exact field list not yet fully inspected**), link to `/login`, back link.
-- **Responsive Observations:** **Not yet inspected** at tablet/mobile.
-- **Implementation Status:** Still a placeholder by design; registration and authentication are outside Milestone 05.
+- **Visual Structure:** Mirrors `/login` with a standalone shell, centered white card, simple heading and description, registration form, submit action, and sign-in link. The reference form presents first name, surname, email, and password.
+- **Interactive Elements:** Four reference inputs, create-account action, link to `/login`, and back link. GICOSA's approved Milestone 06 form additionally confirms the password before submission.
+- **Responsive Observations:** Inspected at `1440×900`, `768×1024`, and `390×844`; the page remains within the viewport without horizontal overflow.
+- **Implementation Status:** GICOSA registration page implemented in Milestone 06 using the existing `AuthLayout`. No reference identity or association-specific information was copied; account creation is explicitly inactive.
+
+The reference auth routes were available during the Milestone 06 inspection. A third-party decorative `noise.svg` request was blocked by the browser (`ERR_BLOCKED_BY_ORB`); the login and registration page content itself rendered at all three viewport sizes.
 
 ### Additional Reference Routes (Not Registered in Our App)
 - **`/join` (Request Access, *Inspected Desktop*):** Standalone `bg-gray-50` shell linked from footer, wider `max-w-xl p-10 md:p-14` card using `brand-red` focus/submit accents and `appearance-none` `<select>`.
@@ -151,4 +153,4 @@ The responsive layout of the GICOSA implementation was checked at the three view
 
 ## Remaining Reference Inspection
 
-Before implementing future authentication or interactive archive features, inspect the reference's mobile navigation drawer, `/register`, and any article, album, or lightbox detail views. These features are not part of the Milestone 05 public-page implementation.
+Before implementing interactive archive features, inspect the reference's mobile navigation drawer and any article, album, or lightbox detail views. Authentication page structure has now been inspected; backend behavior remains unimplemented and cannot be inferred from the reference UI.

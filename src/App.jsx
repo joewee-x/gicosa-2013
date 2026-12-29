@@ -13,6 +13,8 @@ import ImpactPage from './pages/ImpactPage.jsx';
 import BusinessesPage from './pages/BusinessesPage.jsx';
 import DonatePage from './pages/DonatePage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
 
 const PUBLIC_PAGE_COMPONENTS = {
   '/about': AboutPage,
@@ -24,6 +26,11 @@ const PUBLIC_PAGE_COMPONENTS = {
   '/businesses': BusinessesPage,
   '/donate': DonatePage,
   '/contact': ContactPage,
+};
+
+const AUTH_PAGE_COMPONENTS = {
+  '/login': LoginPage,
+  '/register': RegisterPage,
 };
 
 function App() {
@@ -58,15 +65,10 @@ function App() {
       </Route>
 
       <Route element={<AuthLayout />}>
-        {APP_ROUTES.filter(
-          (route) => route.path === '/login' || route.path === '/register'
-        ).map((route) => (
-          <Route
-            key={route.path}
-            path={route.path}
-            element={<PlaceholderPage title={route.title} path={route.path} />}
-          />
-        ))}
+        {APP_ROUTES.filter((route) => AUTH_PAGE_COMPONENTS[route.path]).map((route) => {
+          const Page = AUTH_PAGE_COMPONENTS[route.path];
+          return <Route key={route.path} path={route.path} element={<Page />} />;
+        })}
       </Route>
 
       <Route

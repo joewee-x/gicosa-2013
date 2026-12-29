@@ -30,7 +30,8 @@ index.html
                                 │     ├── `/contact` → ContactPage
                                 │     └── Footer
                                 ├── AuthLayout
-                                │     └── Login/Register PlaceholderPage
+                                │     ├── `/login` → LoginPage
+                                │     └── `/register` → RegisterPage
                                 └── Fallback "*" route
                                       └── PlaceholderPage (isNotFound=true)
 ```
@@ -56,6 +57,7 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   └── images/.gitkeep        # Reserved for local images
     ├── components/
     │   ├── common/                # Cloudinary image and reusable inner-page blocks
+    │   ├── auth/                  # Shared auth form card and accessible field
     │   ├── layout/                # MainLayout, AuthLayout, Footer
     │   ├── home/                  # Homepage-only sections
     │   └── navigation/            # Navbar, BrandLink
@@ -68,7 +70,7 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   └── siteConfig.js          # Site identity, footer copy, fallback copy
     ├── hooks/
     │   └── useDocumentTitle.js    # Shared page-title hook
-    ├── pages/                     # Nine public screens and auth/fallback placeholder
+    ├── pages/                     # Nine public screens, LoginPage, RegisterPage, fallback
     ├── styles/
     │   ├── .gitkeep
     │   └── tokens.css             # Tailwind v4 @theme static tokens + :root vars
@@ -111,7 +113,8 @@ export const APP_ROUTES = [
 ```
 
 - `/` renders `HomePage`; the nine public inner routes map to their dedicated page components through `PUBLIC_PAGE_COMPONENTS` in `src/App.jsx`.
-- `/login` and `/register` remain on `PlaceholderPage` inside `AuthLayout`; authentication is not part of Milestone 05.
+- `/login` and `/register` render dedicated `LoginPage` and `RegisterPage` components inside `AuthLayout`.
+- Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users; successful validation displays an explicit inactive-service notice.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
 - Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
 - Active route state uses React Router `<NavLink>` (`end={route.path === '/'}`).
@@ -122,6 +125,7 @@ export const APP_ROUTES = [
   - `routes.js` — Route definitions (`path`, `label`, `title`).
   - `navigation.js` — Primary header and footer navigation links.
   - `innerPages.js` — Replaceable inner-page copy and explicit empty-state text; no member or association-specific sample records.
+  - Authentication field values exist only in component state while the page is mounted; there is no auth storage module or API.
   - `cloudinary.js` — Cloud name, URL validation, and transformation URL helper.
   - `images.js` — Centralized branding and future page image references, including the verified Cloudinary emblem.
   - `siteConfig.js` — Site-wide identity (`GICOSA`) and neutral footer/fallback copy.
@@ -169,16 +173,19 @@ export const APP_ROUTES = [
 ### Implemented Page Components
 
 - `src/pages/` contains dedicated components for all nine public inner routes.
+- `LoginPage.jsx` and `RegisterPage.jsx` are the two auth screens registered under `AuthLayout`.
+- `src/components/auth/AuthPageCard.jsx` shares the auth card shell; `AuthField.jsx` supplies labeled inputs, associated hints/errors, and the password visibility toggle.
 - `src/components/common/` contains `InnerPageHero`, `SectionHeading`, `InfoCard`, `EmptyState`, `PendingSearch`, and `CloudinaryImage`.
 - `src/data/innerPages.js` holds page copy; directory and archive search/filter controls stay disabled until verified records/media exist.
 - The About page uses the already verified emblem from `IMAGES.branding.emblem`; other missing inner-page media is represented by an empty state. The shared header and footer also use this centralized emblem.
+- Auth pages reuse `BrandLink`'s inverse color variant and `IMAGES.branding.emblem`; they do not add image or design-token configuration.
 
 ### Remaining Architecture Work
 
 - `src/components/common/` — Add new reusable primitives only when required by an approved feature; avoid duplicating the existing inner-page building blocks.
 - `src/components/layout/` — `MainLayout`, `AuthLayout`, `Footer`, page container wrappers.
 - `src/components/navigation/` — `Navbar`, desktop nav list, mobile drawer/menu toggle.
-- `src/pages/` — Authentication UI is still a placeholder; public pages are implemented.
+- Authentication backend, account lifecycle, password recovery, email verification, and any session management are not implemented.
 - `src/hooks/` — Add reusable hooks only when required; `useDocumentTitle.js` already serves public pages.
 - `src/utils/` — Pure helpers (e.g., clipboard copy, formatting, class merging if needed).
 
@@ -188,7 +195,7 @@ export const APP_ROUTES = [
 2. Store replaceable copy/items in a module under `src/data/`.
 3. Create the page component in `src/pages/<PageName>Page.jsx` using semantic HTML and existing design tokens/components.
 4. Register the component in `src/App.jsx` inside the appropriate layout route (`MainLayout` or `AuthLayout`) instead of `PlaceholderPage`.
-5. Keep `PlaceholderPage.jsx` for `/login`, `/register`, and the unknown-route fallback until those scopes are approved.
+5. Keep `PlaceholderPage.jsx` for the unknown-route fallback; auth pages now have dedicated route components.
 
 ### How to Create Reusable Components
 

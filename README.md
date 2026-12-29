@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–05 are implemented. Milestone 05 (Public Inner Pages) is awaiting user review; authentication-page work requires separate approval.
+- **Current Stage:** Milestones 01–06 are implemented. Milestone 06 (Authentication Pages) is awaiting user review. Authentication is frontend-only; no account or session service is connected.
 
 ## Technology Stack
 
@@ -63,6 +63,10 @@ Preview the production build locally:
 npm run preview
 ```
 
+## Authentication Page Behavior
+
+The existing `/login` and `/register` routes render dedicated responsive forms. They validate required fields, email format, and registration password confirmation locally, but authentication and account creation are not active. Submitting valid fields only displays an explanatory status; credentials are neither sent to a service nor persisted in browser storage. Password recovery is unavailable until a backend is approved and implemented.
+
 ## Folder Structure
 
 ```text
@@ -87,13 +91,15 @@ npm run preview
 │       ├── 02-design-system.md
 │       ├── 03-navigation-and-shared-layout.md
 │       ├── 04-homepage-implementation.md
-│       └── 05-public-inner-pages.md
+│       ├── 05-public-inner-pages.md
+│       └── 06-authentication-pages.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
     │   └── icons/              # Custom SVG/icon assets (.gitkeep)
     ├── components/
     │   ├── common/             # Shared UI primitives, page blocks, CloudinaryImage
+    │   ├── auth/               # Shared authentication page/form components
     │   ├── layout/             # MainLayout, AuthLayout, Footer
     │   ├── navigation/         # Navbar and BrandLink
     │   └── home/               # Homepage sections
@@ -106,7 +112,7 @@ npm run preview
     │   └── siteConfig.js       # Neutral site metadata & placeholder copy
     ├── hooks/
     │   └── useDocumentTitle.js # Shared page-title hook
-    ├── pages/                  # Nine public pages plus auth/fallback placeholder
+    ├── pages/                  # Nine public pages, LoginPage, RegisterPage, fallback
     ├── styles/
     │   └── tokens.css          # Tailwind v4 @theme static design tokens
     ├── utils/                  # Utility helpers (.gitkeep)
@@ -133,6 +139,7 @@ npm run preview
 | [docs/milestones/03-navigation-and-shared-layout.md](./docs/milestones/03-navigation-and-shared-layout.md) | Milestone 03 navigation and layout record |
 | [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) | Milestone 04 homepage record |
 | [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) | Milestone 05 public pages record |
+| [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md) | Milestone 06 authentication record |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

@@ -17,6 +17,8 @@ Engineering standards for all human developers and AI coding agents working on t
 - Keep `useEffect` minimal (e.g., `document.title`, scroll listeners with proper cleanup). Avoid derived state stored inside `useEffect`.
 - Provide stable, unique `key` props on mapped lists (avoid array indexes for dynamic/filterable lists).
 - Avoid silent swallowed errors or dead event handlers; clearly label mocked/client-only actions (e.g., auth forms) until a backend exists.
+- Keep authentication forms validation-only until an approved backend/security design exists: do not send or persist credentials, create fake accounts/tokens, or present a submission as successful authentication.
+- Associate field errors and hints with their inputs, expose invalid state accessibly, and move focus to the first invalid field after a rejected form submission.
 
 ## 3. JavaScript Conventions
 

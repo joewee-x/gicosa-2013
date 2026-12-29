@@ -10,7 +10,7 @@
 
 ## Current Phase
 
-**Milestone 05 Complete — Awaiting Review**
+**Milestone 06 Implemented — Awaiting Review**
 
 **Cloudinary infrastructure:** COMPLETE — public emblem delivery verified.
 
@@ -33,24 +33,23 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **Documentation** | Documentation & AI Knowledge Transfer | **COMPLETE** | `85e52b8` |
 | **MILESTONE 03** | Navigation and Shared Layout Implementation | **COMPLETE** | `99b1ef7` |
 | **MILESTONE 04** | Homepage Implementation | **COMPLETE** | `67a1c7a` |
-| **MILESTONE 05** | Public Inner Pages | **COMPLETE — awaiting review** | `1f5b8cb` |
+| **MILESTONE 05** | Public Inner Pages | **COMPLETE** | `1f5b8cb` |
+| **MILESTONE 06** | Authentication Pages | **IMPLEMENTED — awaiting review** | To be recorded after commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 05 — Public Inner Pages** — **COMPLETE; awaiting user review**.
+**Milestone 06 — Authentication Pages** — **IMPLEMENTED; awaiting user review**.
 
-The nine public inner routes now have dedicated responsive pages. Their content is centralized and intentionally shows empty states until approved GICOSA records, photos, contact details, and donation instructions are supplied. The homepage and authentication pages were not rebuilt.
+The existing `/login` and `/register` routes now render dedicated responsive forms. They validate locally only; no credentials are sent or stored, and no account or session is created. See [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md).
 
 ## Pending Milestones
 
-1. **Authentication Pages** (`/login`, `/register`) — pending explicit approval; backend/authentication remains out of scope.
-2. **Association Content & Media Replacement** — requires approved GICOSA information and assets.
-3. **QA, Accessibility & Responsive Polish** — further review after the inner-page milestone.
-4. **Deployment Configuration** — SPA rewrite rules for client-side routing.
+No subsequent milestone is authorized. Backend authentication, association content/media replacement, further QA, and deployment configuration require separately scoped work and approval.
 
 ## Last Verified Code State
 
+- Milestone 06 final build and browser verification are recorded in [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md).
 - Final Milestone 05 build: `npm run build` **passed** (`dist/index.html 1.15 kB`, CSS 40.14 kB, JS 308.89 kB; Vite 8.4.6, 510 ms).
 - Browser verification covered all 12 routes at `1440×900`, `768×1024`, and `390×844`: no horizontal overflow, broken `<img>` elements, invalid internal links, captured console errors, or failed browser requests. Mobile navigation open/close and the unknown-route fallback were verified.
 - About and shared header/footer emblems loaded from the verified Cloudinary URL with natural dimensions `1061×1024` and `object-fit: contain`.
@@ -68,7 +67,7 @@ The nine public inner routes now have dedicated responsive pages. Their content 
 - **Implemented & Verified:**
   - React 19 + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`) + React Router DOM 7 + Lucide React setup.
   - Full `src/` folder scaffold (`.gitkeep` in empty reserved directories).
-  - 12 registered routes; the nine public inner pages use dedicated components, `/` uses the Milestone 04 homepage, `/login` and `/register` remain placeholders, and `*` retains the existing fallback.
+  - 12 registered routes; the nine public inner pages, homepage, login, and registration use dedicated components, and `*` retains the existing fallback.
   - Global design tokens (`src/styles/tokens.css` via `@theme static`), Fontshare `Satoshi` & Google Fonts `Inter` links (`index.html`), base styles, and core typography/container utilities (`src/index.css`).
   - Centralized primary and footer navigation data in `src/data/navigation.js`.
   - Homepage data centralized in `src/data/home.js`.
@@ -81,6 +80,9 @@ The nine public inner routes now have dedicated responsive pages. Their content 
   - Accessible mobile drawer with Escape handling and route-selection/body-scroll cleanup.
   - Shared responsive 4-column footer.
   - `MainLayout` for public routes and `AuthLayout` for `/login` and `/register`.
+  - Dedicated `/login` and `/register` screens with required-field/email validation, accessible inline errors and first-invalid focus, and password visibility controls.
+  - Registration password minimum and matching-confirmation validation; valid forms clearly explain that authentication/account creation is not active.
+  - No authentication API, account creation, credential persistence, or password recovery.
   - Central Cloudinary URL helper, image library, reusable image component, and header emblem integration.
   - Verified Cloudinary emblem: `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`.
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
@@ -101,6 +103,6 @@ The nine public inner routes now have dedicated responsive pages. Their content 
 
 ## Immediate Next Action
 
-**STOP. Milestone 05 is complete and awaiting user review. Do not begin authentication UI, backend work, or another milestone without explicit approval.**
+**STOP after Milestone 06. Await user review. Do not implement backend authentication or begin another milestone without separate explicit approval.**
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).
