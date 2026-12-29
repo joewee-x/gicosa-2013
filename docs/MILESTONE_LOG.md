@@ -224,7 +224,7 @@ Recreate the reference homepage composition at `/` using the GICOSA green/yellow
 - **Milestone Number:** 05
 - **Title:** Public Inner Pages
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending feature commit; record the actual hash after commit.
+- **Git Commit:** `1f5b8cb` (full: `1f5b8cb73cba679d1b33b13bb6e2a0c90634fd0a`).
 - **Detailed Record:** [docs/milestones/05-public-inner-pages.md](./milestones/05-public-inner-pages.md)
 
 ### Objective & Scope

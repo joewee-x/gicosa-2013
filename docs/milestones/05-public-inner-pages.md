@@ -5,7 +5,7 @@
 - **Implementation:** Complete
 - **Verification:** Passed
 - **User review:** Awaiting approval
-- **Commit:** Pending feature commit; update with the actual hash after committing.
+- **Commit:** `1f5b8cb73cba679d1b33b13bb6e2a0c90634fd0a` (`feat: implement GICOSA public inner pages`)
 
 ## Scope
 
