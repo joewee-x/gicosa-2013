@@ -7,6 +7,7 @@ Monorepo for the GICOSA Set 2013 association portal. The React frontend is imple
 - [`frontend/`](./frontend/) — React 19, Vite 8, JavaScript, Tailwind CSS v4, and React Router 7 application.
 - [`backend/`](./backend/README.md) — reserved for a separately approved backend implementation.
 - [`docs/GIT_AUDIT_REPORT.md`](./docs/GIT_AUDIT_REPORT.md) — repository and commit audit.
+- [`docs/deployment/live-vs-local-homepage-audit.md`](./docs/deployment/live-vs-local-homepage-audit.md) — production comparison, Vercel findings, and release steps.
 
 For frontend setup, route architecture, design system, milestone records, and current status, see the [frontend README](./frontend/README.md) and [frontend project status](./frontend/PROJECT_STATUS.md).
 
@@ -23,3 +24,7 @@ npm --prefix frontend run build
 ## Current status
 
 Milestones 01–06 are implemented. Milestone 06 provides validation-only `/login` and `/register` forms; authentication and account creation are inactive. No backend service is implemented. Do not push changes unless explicitly requested.
+
+## Vercel deployment
+
+The Vite SPA lives in `frontend/`. Configure the Vercel project's Root Directory as `frontend`, with `npm install`, `npm run build`, and `dist` as the install command, build command, and output directory. [`frontend/vercel.json`](./frontend/vercel.json) provides the SPA route fallback. The live homepage and deployment status have not yet been brought in sync; review the [deployment audit](./docs/deployment/live-vs-local-homepage-audit.md). No production deployment or push was performed for that audit.
