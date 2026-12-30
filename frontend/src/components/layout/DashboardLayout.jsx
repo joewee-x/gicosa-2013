@@ -8,6 +8,7 @@ import {
   Sparkles,
   UserRound,
   UsersRound,
+  ContactRound,
 } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import BrandLink from '../navigation/BrandLink.jsx';
@@ -22,6 +23,7 @@ const DASHBOARD_LINKS = [
   { to: '/dashboard/opportunities', label: 'Opportunities needed', icon: Handshake, end: true },
   { to: '/dashboard/mentorship', label: 'Mentorship', icon: UsersRound, end: true },
   { to: '/dashboard/community', label: 'Community support', icon: HeartHandshake, end: true },
+  { to: '/dashboard/directory', label: 'Member Directory', icon: ContactRound, end: true },
 ];
 
 function DashboardLayout() {

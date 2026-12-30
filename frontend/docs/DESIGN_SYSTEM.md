@@ -195,3 +195,7 @@ Milestone 04 introduces Homepage-only components under `src/components/home/`:
 - `GatheringsSection.jsx`
 
 Homepage copy is centralized in `src/data/home.js`. Official association-specific facts and media are deliberately not invented. The hero image and emblem are configured through `IMAGES.home.hero` and `IMAGES.branding.emblem` in `src/data/images.js`; no local emblem file is required.
+
+## 11. Member Directory
+
+The dashboard directory uses white bordered cards, light-green initials avatars, small pale-yellow demo labels, and compact filter controls consistent with the existing dashboard. Search and six native selects are keyboard-accessible with visible green focus rings; the view switch announces its pressed state. The member preview uses a responsive, scrollable overlay with a labelled dialog, Escape dismissal, focus return and a mobile bottom-sheet treatment. Private records are not represented by hidden cards. Empty states use concise guidance and a clear-all action. No new palette, font, image dependency or global token was introduced.

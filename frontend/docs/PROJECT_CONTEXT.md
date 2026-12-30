@@ -45,6 +45,7 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/dashboard/opportunities` | Opportunities Needed | Support request CRUD demo | React state only |
 | `/dashboard/mentorship` | Mentorship | Offered/needed preferences | React state only |
 | `/dashboard/community` | Community Support | Community contribution CRUD demo | React state only |
+| `/dashboard/directory` | Member Directory | Fictional member search, filters, privacy-aware previews | React state and static demo data only |
 | `*` | Fallback | Unmatched route handler (`Page Not Found`) | Temporary `PlaceholderPage` |
 
 ### Additional Routes Observed on Reference (Not Yet Registered)
@@ -61,6 +62,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - Responsive public navigation bar (fixed desktop header with scrolled glassmorphism state, mobile drawer/menu below `1024px`) and multi-column footer.
 - Home showcase sections (hero, stats strip, foundation overview, featured tribute/leadership desk, testimonials/mission & vision, archives teaser, upcoming events).
 - Public inner-page shells for directories, news, archives, projects, donation instructions, and contact details. Search and gallery controls remain disabled until verified records or media are supplied.
+- Member portal directory at `/dashboard/directory`: fictional profiles, case-insensitive search, combined filters, grid/list views, pagination, and profile previews through a reusable privacy projection.
 - Interactive UI controls such as copy-to-clipboard donation details, mobile menu toggles, modal/lightbox previews where needed, and client-side form interfaces (contact, login, register). Login and registration currently validate only; they do not send or persist data.
 - Standalone authentication card layouts matching the reference (`/login`, `/register`, and potentially `/join`).
 
@@ -99,4 +101,14 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Milestone 07:** Registration enhancement and onboarding preview are implemented.
 - **Milestone 08:** Member dashboard, profile editing, photo preview, privacy preferences and account settings are implemented with React state only.
 - **Milestone 09:** Skills, services, businesses, support requests, mentorship and community contributions are implemented with React state only.
-- **Next Milestone:** None authorized until Milestone 09 is reviewed. Backend authentication, account creation, real profile persistence, directory visibility enforcement and password recovery require separate scope and explicit approval.
+- **Milestone 10:** Member directory and discovery is implemented with static fictional records and client-side privacy filtering; awaiting user review, with real access control deferred.
+- **Next Milestone:** Do not begin Milestone 11 until Milestone 10 is reviewed and explicitly approved. Backend authentication, account creation, real profile persistence and password recovery remain outside the frontend milestone scope.
+
+## 9. Member Directory Knowledge Transfer
+
+- Dashboard route: `/dashboard/directory`; it is nested inside `DashboardLayout` and shares `MemberProfileProvider`.
+- `src/data/memberDirectory.js` contains fictional records with profile visibility, explicit per-field directory choices, occupation/location, skill/service/business, optional education and demo discovery flags.
+- `src/utils/memberDirectoryPrivacy.js` drops private or invalid-visibility records, then creates a new allowlisted object. Contact fields, birth data, hometown and account settings are not in the projected shape.
+- `src/pages/MemberDirectoryPage.jsx` searches only projected data; city, state, occupation, sector, skill-category and business-category filters are composed together. Results support grid/list view, six-at-a-time load more, featured/recent demo panels and an accessible in-page preview. `/dashboard/directory/:memberId` shows a generic unavailable/private state and never resolves raw member data.
+- The signed-in demo profile is composed from shared profile/skills/services/business React state. Its existing Private/Basic/Extended selection immediately controls directory inclusion and professional-field projection.
+- All names, businesses and statistics are fictional. Client-side filtering is not security; a future backend must enforce visibility and safe fields before returning data.

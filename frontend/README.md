@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–09 are implemented. Authentication, profile editing, community modules and account settings remain frontend-only demonstrations awaiting review.
+- **Current Stage:** Milestones 01–09 are implemented; Milestone 10 adds the member directory as a frontend-only demonstration awaiting review.
 
 ## Technology Stack
 
@@ -73,6 +73,10 @@ No Vercel environment variable is required for Cloudinary delivery: the public c
 
 The existing `/login` and `/register` routes render dedicated responsive forms. Login remains frontend-only. Registration collects full name, optional nickname, WhatsApp number, email, city/town, state/country, password, confirmation, and required consent. It validates locally, then shows a personalized welcome and a profile-completion preview. No account is created; credentials are neither sent nor persisted in browser storage. Password recovery and detailed profile management remain unavailable until future approved milestones.
 
+## Member Directory Demo
+
+The member portal includes `/dashboard/directory`, a discovery interface populated exclusively with fictional sample profiles. Search, privacy-aware filters, grid/list layouts, load-more pagination and in-page profile previews are client-side only. Private records are excluded before display, and profile fields are allowlisted according to each demo member's visibility choice. This UI is not real access control; a future backend must enforce visibility server-side.
+
 ## Folder Structure
 
 ```text
@@ -98,7 +102,11 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
 │       ├── 03-navigation-and-shared-layout.md
 │       ├── 04-homepage-implementation.md
 │       ├── 05-public-inner-pages.md
-│       └── 06-authentication-pages.md
+│       ├── 06-authentication-pages.md
+│       ├── 07-registration-enhancement-member-onboarding.md
+│       ├── 08-member-dashboard-profile-management.md
+│       ├── 09-skills-services-community-support.md
+│       └── 10-member-directory-and-discovery.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
@@ -110,7 +118,8 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
     │   ├── navigation/         # Navbar and BrandLink
     │   └── home/               # Homepage sections
     ├── data/
-    │   ├── routes.js           # Centralized route definitions (12 routes)
+    │   ├── routes.js           # Route metadata
+    │   ├── memberDirectory.js  # Fictional member directory data
     │   ├── navigation.js       # Primary and footer navigation data
     │   ├── cloudinary.js       # Cloud name and Cloudinary URL helper
     │   ├── images.js           # Centralized image references
@@ -118,10 +127,11 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
     │   └── siteConfig.js       # Neutral site metadata & placeholder copy
     ├── hooks/
     │   └── useDocumentTitle.js # Shared page-title hook
-    ├── pages/                  # Nine public pages, LoginPage, RegisterPage, fallback
+    ├── pages/                  # Public/auth/member pages, including MemberDirectoryPage
     ├── styles/
     │   └── tokens.css          # Tailwind v4 @theme static design tokens
-    ├── utils/                  # Utility helpers (.gitkeep)
+    ├── utils/
+    │   └── memberDirectoryPrivacy.js # Safe directory projection
     ├── App.jsx                 # Root router table
     ├── main.jsx                # React root & BrowserRouter mount
     └── index.css               # Tailwind import, base rules & utilities
@@ -149,6 +159,7 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
 | [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md) | Milestone 07 registration and onboarding record |
 | [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md) | Milestone 08 dashboard and profile record |
 | [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md) | Milestone 09 skills, services and community support record |
+| [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md) | Milestone 10 member directory and discovery record |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

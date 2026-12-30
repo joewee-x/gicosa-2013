@@ -42,7 +42,9 @@ index.html
                                 │           ├── `/dashboard/businesses` → ProfessionalModulesPage
                                 │           ├── `/dashboard/opportunities` → OpportunitiesPage
                                 │           ├── `/dashboard/mentorship` → MentorshipPage
-                                │           └── `/dashboard/community` → CommunitySupportPage
+                                │           ├── `/dashboard/community` → CommunitySupportPage
+                                │           └── `/dashboard/directory` → MemberDirectoryPage
+                                │                 └── `/dashboard/directory/:memberId` → generic unavailable state
                                 └── Fallback "*" route
                                       └── PlaceholderPage (isNotFound=true)
 ```
@@ -72,19 +74,21 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   ├── home/                  # Homepage-only sections
     │   └── navigation/            # Navbar, BrandLink
     ├── data/
-    │   ├── routes.js              # Single source of truth for the 12 routes
+    │   ├── routes.js              # Route metadata
     │   ├── navigation.js          # Primary and footer navigation data
+    │   ├── memberDirectory.js     # Fictional member directory dataset
     │   ├── innerPages.js          # Replaceable copy and pending states for inner pages
     │   ├── cloudinary.js          # Cloud name and URL transformation helper
     │   ├── images.js              # Centralized image references
     │   └── siteConfig.js          # Site identity, footer copy, fallback copy
     ├── hooks/
     │   └── useDocumentTitle.js    # Shared page-title hook
-    ├── pages/                     # Nine public screens, LoginPage, RegisterPage, fallback
+    ├── pages/                     # Public/auth/member screens, including MemberDirectoryPage
     ├── styles/
     │   ├── .gitkeep
     │   └── tokens.css             # Tailwind v4 @theme static tokens + :root vars
-    ├── utils/.gitkeep             # Reserved for helper functions
+    ├── utils/
+    │   └── memberDirectoryPrivacy.js # Safe allowlisted directory projection
     ├── App.jsx                    # Route table
     ├── main.jsx                   # React root + BrowserRouter + global CSS import
     └── index.css                  # Tailwind import, @layer base, @layer components
@@ -125,6 +129,7 @@ export const APP_ROUTES = [
 - `/` renders `HomePage`; the nine public inner routes map to their dedicated page components through `PUBLIC_PAGE_COMPONENTS` in `src/App.jsx`.
 - `/login` and `/register` render dedicated `LoginPage` and `RegisterPage` components inside `AuthLayout`.
 - `/dashboard`, `/dashboard/profile`, and `/dashboard/settings` render dedicated member-dashboard components inside `DashboardLayout` and `MemberProfileProvider`.
+- `/dashboard/directory` renders a privacy-projected fictional member directory inside the same dashboard provider/layout. Previews resolve only against currently visible projected members. `/dashboard/directory/:memberId` renders a generic “unavailable or private” state without looking up or revealing any record.
 - Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users. Registration has a frontend-only welcome and onboarding-preview state; successful validation clears password fields and explicitly reports that no account was created.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
 - Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
@@ -135,12 +140,14 @@ export const APP_ROUTES = [
 - **Current (`src/data/`):**
   - `routes.js` — Route definitions (`path`, `label`, `title`).
   - `navigation.js` — Primary header and footer navigation links.
+  - `memberDirectory.js` — Fictional directory records and safe-field current-demo-profile input.
   - `innerPages.js` — Replaceable inner-page copy and explicit empty-state text; no member or association-specific sample records.
   - Authentication field values exist only in component state while the page is mounted; there is no auth storage module or API.
   - `cloudinary.js` — Cloud name, URL validation, and transformation URL helper.
   - `images.js` — Centralized branding and future page image references, including the verified Cloudinary emblem.
   - `siteConfig.js` — Site-wide identity (`GICOSA`) and neutral footer/fallback copy.
 - `home.js` — Homepage copy and replaceable content.
+- `src/utils/memberDirectoryPrivacy.js` — Reusable visibility guard and allowlisted directory projection.
 
 ### Image Delivery
 
@@ -184,10 +191,11 @@ export const APP_ROUTES = [
 ### Implemented Page Components
 
 - `src/pages/` contains dedicated components for all nine public inner routes.
+- `MemberDirectoryPage.jsx` implements the dashboard directory, search, combined filters, responsive layouts, load-more and profile preview.
 - `LoginPage.jsx` and `RegisterPage.jsx` are the two auth screens registered under `AuthLayout`.
 - `src/components/auth/AuthPageCard.jsx` shares the auth card shell; `AuthField.jsx` supplies labeled inputs, associated hints/errors, and the password visibility toggle.
 - `src/components/common/` contains `InnerPageHero`, `SectionHeading`, `InfoCard`, `EmptyState`, `PendingSearch`, and `CloudinaryImage`.
-- `src/data/innerPages.js` holds page copy; directory and archive search/filter controls stay disabled until verified records/media exist.
+- `src/data/innerPages.js` holds public-page copy; public `/members` remains a placeholder until verified membership content is supplied. The separate member-platform directory uses clearly labelled fictional data.
 - The About page uses the already verified emblem from `IMAGES.branding.emblem`; other missing inner-page media is represented by an empty state. The shared header and footer also use this centralized emblem.
 - Auth pages reuse `BrandLink`'s inverse color variant and `IMAGES.branding.emblem`; they do not add image or design-token configuration.
 
@@ -197,6 +205,7 @@ export const APP_ROUTES = [
 - `src/components/layout/` — `MainLayout`, `AuthLayout`, `Footer`, page container wrappers.
 - `src/components/navigation/` — `Navbar`, desktop nav list, mobile drawer/menu toggle.
 - Authentication backend, account lifecycle, password recovery, email verification, and any session management are not implemented.
+- Directory filtering is frontend-only demonstration behavior, not an access-control boundary. Private data must be filtered and authorized by a future backend before transmission.
 - `src/hooks/` — Add reusable hooks only when required; `useDocumentTitle.js` already serves public pages.
 - `src/utils/` — Pure helpers (e.g., clipboard copy, formatting, class merging if needed).
 

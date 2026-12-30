@@ -7,11 +7,11 @@
 - **Project Name:** GICOSA — Set 2013 (package: `gicosa2013-frontend`)
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Repository Root:** `Gicosa2013/` (frontend application in `frontend/`; backend is currently an empty reserved directory)
-- **Repository Branch:** `main` tracking `origin/main`; the audit baseline was synchronized. Current audit changes are local and uncommitted; no push or deployment was performed.
+- **Repository Branch:** `main`; local milestone commits may be ahead of `origin/main`. No push or deployment is performed without explicit instruction.
 
 ## Current Phase
 
-**Milestone 09 Implemented — Awaiting Review**
+**Milestone 10 Implemented — Awaiting Review**
 
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
@@ -41,21 +41,25 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 07** | Registration Enhancement and Member Onboarding | **IMPLEMENTED — awaiting review** | `3b3ea22` |
 | **MILESTONE 08** | Member Dashboard and Profile Management | **IMPLEMENTED — awaiting review** | `3a50812` |
 | **MILESTONE 09** | Skills, Services and Community Support | **IMPLEMENTED — awaiting review** | `763b788` |
+| **MILESTONE 10** | Member Directory and Discovery | **IN PROGRESS** | Pending commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 09 — Skills, Services and Community Support** — **IMPLEMENTED; awaiting user review**.
+**Milestone 10 — Member Directory and Discovery** — implemented and browser-verified; awaiting user review.
 
-Dedicated dashboard routes now manage demonstration skills, services, businesses, support requests, mentorship preferences and community contributions. Dashboard summary cards update from shared React context; no backend, directory, credential or external upload functionality was added. See [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md).
+Milestone 10 adds a privacy-filtered fictional member directory at `/dashboard/directory`, combining search, six filters, grid/list display, pagination, and profile previews with the existing shared profile visibility choice. See [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md).
 
 ## Pending Milestones
 
-No subsequent implementation milestone is authorized until Milestone 09 is reviewed and approved. Backend authentication, real profile persistence, the member directory, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
+Milestone 10 is implemented and awaiting review. Do not start Milestone 11 until Milestone 10 is reviewed and explicitly approved. Backend authentication, real profile persistence, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
 
 ## Last Verified Code State
 
 - Milestone 09 skills/services/community build and browser verification are recorded in [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md).
+- Milestone 10 directory build and browser verification are recorded in [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md).
+- Milestone 10 production build: `npm run build` **passed** — Vite 8.4.6, `dist/index.html 1.15 kB`, CSS `52.41 kB`, JavaScript `430.79 kB`; built in `1.55 s`.
+- Milestone 10 browser checks: directory search and all six filters, combined filtering, clear/no-results states, grid/list and load-more, privacy previews and settings integration passed; desktop/tablet/mobile layouts had no horizontal overflow. Existing dashboard, login, home and public member route passed direct-load checks; no broken images, console errors, page errors or failed requests were observed.
 - Milestone 08 dashboard/profile build and browser verification are recorded in [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md).
 - Milestone 07 registration/onboarding build and browser verification are recorded in [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md).
 - Milestone 06 final build and browser verification are recorded in [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md).
@@ -76,7 +80,7 @@ No subsequent implementation milestone is authorized until Milestone 09 is revie
 - **Implemented & Verified:**
   - React 19 + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`) + React Router DOM 7 + Lucide React setup.
   - Full `src/` folder scaffold (`.gitkeep` in empty reserved directories).
-  - 12 registered routes; the nine public inner pages, homepage, login, and registration use dedicated components, and `*` retains the existing fallback.
+  - Existing public/auth routes and dashboard routes remain registered; `/dashboard/directory` is integrated into dashboard navigation, and `*` retains the existing fallback.
   - Global design tokens (`src/styles/tokens.css` via `@theme static`), Fontshare `Satoshi` & Google Fonts `Inter` links (`index.html`), base styles, and core typography/container utilities (`src/index.css`).
   - Centralized primary and footer navigation data in `src/data/navigation.js`.
   - Homepage data centralized in `src/data/home.js`.
@@ -94,6 +98,9 @@ No subsequent implementation milestone is authorized until Milestone 09 is revie
   - Personalized frontend-only welcome and a seven-section profile-completion preview with Continue and Skip actions.
   - Password fields are cleared after valid submission; no credentials or registration details are persisted.
   - No authentication API, account creation, credential persistence, or password recovery.
+  - Fictional member directory with case-insensitive search, six composable privacy-derived filters, responsive grid/list display, load-more pagination, featured/recent demo panels and in-page profile preview.
+  - Reusable privacy projection removes private/invalid records before search and only exposes allowlisted Basic/Extended fields; contact/account data is excluded.
+  - Existing demo profile Private/Basic/Extended selection updates its directory visibility and professional projection immediately.
   - Central Cloudinary URL helper, image library, reusable image component, and header emblem integration.
   - Verified Cloudinary emblem: `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`.
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
@@ -115,6 +122,6 @@ No subsequent implementation milestone is authorized until Milestone 09 is revie
 
 ## Immediate Next Action
 
-Review and approve Milestone 09 before starting Milestone 10. Do not push, redeploy, implement backend authentication, real profile persistence, or create the member directory without separate explicit approval.
+Review and approve Milestone 10 before starting Milestone 11. Do not push, deploy, or introduce backend authentication or real profile persistence.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

@@ -400,6 +400,43 @@ Add frontend-only skill/service/business management, support requests, mentorshi
 
 ---
 
+## Milestone 10 — Member Directory and Discovery
+
+- **Milestone Number:** 10
+- **Title:** Member Directory and Discovery
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending final commit
+- **Detailed Record:** [docs/milestones/10-member-directory-and-discovery.md](./milestones/10-member-directory-and-discovery.md)
+
+### Objective & Scope
+Create a frontend-only member directory in the member dashboard using clearly identified fictional records, privacy-aware search and filtering, grid/list display, pagination, and profile previews.
+
+### Summary of Completed Work
+- Added 18 fictional sample profiles with varied locations, occupations, skills, services, businesses, and Private/Basic/Extended visibility.
+- Added a reusable allowlisted privacy projection that removes private/invalid records before all UI operations and omits contact and account details.
+- Integrated the existing shared profile visibility setting so the current demo profile can be hidden or its professional details shown immediately.
+- Added case-insensitive search; six composable filters; filter-derived option lists; grid/list modes; six-at-a-time load more; and fictional featured/recent samples.
+- Added an accessible responsive profile-preview dialog with Escape dismissal, focus cycling/return and body scroll handling; guessed IDs show a generic unavailable/private state without looking up record data. Profiles with no approved professional information receive a neutral empty-state message.
+- Added dashboard navigation and quick access while preserving public routes and dashboard sections.
+
+### Testing & Build Results
+- `npm run build`: **PASSED** — Vite 8.4.6; HTML `1.15 kB`, CSS `52.41 kB`, JS `430.79 kB`; built in `1.55 s`.
+- Standalone Node assertions passed for private exclusion, Basic and Extended allowlisting, education opt-in and contact/birth-field exclusion.
+- Browser checks passed for search by name/nickname/occupation/skill/business, all six filters and combinations, empty results, clear actions, grid/list, pagination, Basic/Extended previews, missing-professional-information message, private-member exclusion and generic guessed-ID fallback.
+- Existing privacy settings correctly removed/restored the current demo profile and controlled Extended profile details.
+- Directory checked at `1440×900`, `768×1024` and `390×844` with no horizontal overflow; route checks covered dashboard, settings, skills, login, home and public `/members`.
+- No broken images, console errors, page errors or failed browser requests were observed.
+
+### Known Limitations
+- All sample records are fictional and not actual GICOSA members or statistics.
+- Directory state uses static data and existing in-memory React context; state resets on reload.
+- Client-side privacy projection is not real security; the backend must enforce visibility before transmitting data.
+- No backend, database, API, authentication, persistent directory, contact sharing or member messaging was introduced.
+- Public `/members` remains a placeholder pending approved real membership records; the demo directory is dashboard-only.
+
+### Next Milestone
+Do not begin Milestone 11 until the user reviews and explicitly approves Milestone 10.
+
 ## Future Work (Not Authorized)
 
-Backend authentication, detailed profile management, approved association content/media, QA/accessibility follow-up, and deployment configuration require separate scoping and explicit approval.
+Milestone 11 and later work require explicit Milestone 10 approval and separate scoping. Backend authentication, detailed profile persistence, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.

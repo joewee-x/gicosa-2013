@@ -48,7 +48,8 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 07:** Registration enhancement and member onboarding — **COMPLETE**.
 - **Milestone 08:** Member dashboard and profile management — **COMPLETE**.
 - **Milestone 09:** Skills, services and community support — **IMPLEMENTED; awaiting user review**.
-- **Next milestone:** No subsequent implementation milestone is authorized until Milestone 09 is reviewed and approved.
+- **Milestone 10:** Member directory and discovery — **IMPLEMENTED; awaiting user review**.
+- **Next milestone:** Do not begin Milestone 11 until Milestone 10 is reviewed and explicitly approved.
 
 ## 4. Documentation Map
 
@@ -75,6 +76,7 @@ Supporting references:
 - [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md) — Milestone 07 record.
 - [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md) — Milestone 08 record.
 - [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md) — Milestone 09 record.
+- [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md) — Milestone 10 record.
 - [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) — Cloudinary configuration and usage.
 - [README.md](./README.md) — Developer setup, commands, and overview.
 
@@ -110,6 +112,7 @@ Supporting references:
 - Render configured images through `IMAGES` and `CloudinaryImage`; do not import the removed `src/assets/images/gicosa.jpg` or duplicate the emblem URL in components.
 - Place reusable UI primitives in `src/components/common/`, layout wrappers (header, footer, page shells) in `src/components/layout/`, navigation controls in `src/components/navigation/`, and route-level screens in `src/pages/`.
 - Reuse existing utilities and components before adding new abstractions. Do not create empty placeholder files for future features without a clear reason.
+- `/dashboard/directory` uses fictional data from `src/data/memberDirectory.js`; project records through `src/utils/memberDirectoryPrivacy.js` before searching, filtering, or rendering. Client-side filtering is not real security.
 - Use **semantic HTML** (`header`, `nav`, `main`, `section`, `article`, `footer`, proper heading hierarchy) and preserve keyboard/ARIA accessibility.
 - Keep auth frontend-only until a backend/security scope is approved: never fake success, persist credentials in browser storage, or introduce authentication endpoints/tokens.
 - Do not add unnecessary dependencies. Ask or document clearly in `docs/DECISIONS.md` before adding any package.
@@ -127,7 +130,9 @@ Supporting references:
 - **Inspect before editing:** Read every file you plan to touch and check its imports/usages across `src/`.
 - **Stay strictly inside the active milestone scope.** Never pre-implement future milestones (e.g., do not build homepage sections during a navigation milestone).
 - **Do not rewrite completed milestones** (`a6bea31`, `c669a3d`) unnecessarily. Make minimal, targeted edits when integrating new work (such as wrapping routes in a shared layout shell in Milestone 03).
-- Preserve all 12 registered routes in `src/data/routes.js` unless the user explicitly approves route changes.
+- Preserve all existing routes unless the user explicitly approves route changes; dashboard route metadata lives in `src/data/routes.js`.
+- Directory search, filters, cards, and previews must consume `src/utils/memberDirectoryPrivacy.js` projections, never raw profile/contact objects.
+- Client-side directory privacy is a demonstration only, not server-side access control.
 
 ## 9. Testing Requirements
 
