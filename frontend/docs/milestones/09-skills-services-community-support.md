@@ -4,7 +4,7 @@
 
 - **Implementation:** Implemented and browser-verified; awaiting user review.
 - **Scope:** Frontend-only skills, services, businesses, support, mentorship and community-contribution management.
-- **Git commit:** To be recorded after the implementation commit.
+- **Git commit:** `763b788` (full: `763b788d8c2f214d0333d207bd5089fcc4705cb0`)
 
 ## Objectives
 
@@ -147,8 +147,7 @@ No backend, database, API endpoint, real authentication, credential persistence 
 
 ## Git Commit
 
-- Implementation commit: pending final commit creation.
-- Documentation hash: to be recorded after the implementation commit.
+- Implementation commit: `763b788d8c2f214d0333d207bd5089fcc4705cb0`
 
 ## Current Project Status
 

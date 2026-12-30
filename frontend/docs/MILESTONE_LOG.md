@@ -372,7 +372,7 @@ Create a responsive frontend-only member dashboard and profile-management experi
 - **Milestone Number:** 09
 - **Title:** Skills, Services and Community Support
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit; record the actual commit hash after local commit creation.
+- **Git Commit:** `763b788` (full: `763b788d8c2f214d0333d207bd5089fcc4705cb0`)
 - **Detailed Record:** [docs/milestones/09-skills-services-community-support.md](./milestones/09-skills-services-community-support.md)
 
 ### Objective & Scope
