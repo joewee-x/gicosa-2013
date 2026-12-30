@@ -298,7 +298,7 @@ Implement polished, accessible Login (`/login`) and Registration (`/register`) p
 - **Milestone Number:** 07
 - **Title:** Registration Enhancement and Member Onboarding
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit; record the actual commit hash after local commit creation.
+- **Git Commit:** `3b3ea22` (full: `3b3ea22600dc216adba33c4eb5cfead012166c9b`)
 - **Detailed Record:** [docs/milestones/07-registration-enhancement-member-onboarding.md](./milestones/07-registration-enhancement-member-onboarding.md)
 
 ### Objective & Scope

@@ -4,7 +4,7 @@
 
 - **Implementation:** Implemented and browser-verified; awaiting user review.
 - **Scope:** Frontend-only `/register` enhancement and in-page onboarding preview.
-- **Git commit:** To be recorded after the implementation commit.
+- **Git commit:** `3b3ea22` (full: `3b3ea22600dc216adba33c4eb5cfead012166c9b`)
 
 ## Objectives
 
