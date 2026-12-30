@@ -293,6 +293,43 @@ Implement polished, accessible Login (`/login`) and Registration (`/register`) p
 
 ---
 
+## Milestone 07 — Registration Enhancement and Member Onboarding
+
+- **Milestone Number:** 07
+- **Title:** Registration Enhancement and Member Onboarding
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending implementation commit; record the actual commit hash after local commit creation.
+- **Detailed Record:** [docs/milestones/07-registration-enhancement-member-onboarding.md](./milestones/07-registration-enhancement-member-onboarding.md)
+
+### Objective & Scope
+Enhance `/register` for full name, optional nickname, WhatsApp, email, city/town, state/country, password, confirmation, and required consent while adding a frontend-only personalized welcome and profile-completion preview.
+
+### Summary of Completed Work
+- Replaced the earlier first-name/last-name registration fields with the required full-name, location, WhatsApp, email, password, confirmation, and consent structure.
+- Added international phone, email, required-field, password-length, password-match, and consent validation with inline errors and first-invalid-field focus.
+- Added independent password visibility controls and a cleared-password post-success state.
+- Added the personalized welcome message, simulated-registration notice, platform benefits, onboarding progress preview, seven profile sections, Continue, and Skip behavior.
+- Kept directory visibility separate from registration consent and did not add Milestone 08 profile management or routes.
+
+### Testing & Build Results
+- `npm run build`: **PASSED** — Vite 8.4.6, `dist/index.html 1.15 kB`, CSS `43.20 kB`, JS `326.47 kB`, built in `524 ms`.
+- Browser interaction checks passed for empty submission, invalid phone/email/password/mismatch/consent, valid registration without nickname, valid registration with nickname, welcome personalization, onboarding preview, Continue, Skip, and return behavior.
+- Desktop `1440×900`, tablet `768×1024`, and mobile `390×844` checks showed no horizontal overflow.
+- All 12 registered routes rendered with no broken images or horizontal overflow during the route regression pass.
+- Browser storage checks showed no localStorage entries, no sessionStorage entries, and no cookies. Password fields were cleared after successful submission.
+
+### Known Limitations
+- No real account, authentication, backend, database, API, credential transport, or persistent member data was introduced.
+- Detailed profile collection and directory management remain Milestone 08 scope.
+- No Terms or Privacy route was invented.
+- No automated test runner, linter, or formatter is configured.
+
+### Next Milestone
+- Milestone 08 — detailed member profile completion and member dashboard shell.
+- Do not begin Milestone 08 until Milestone 07 is reviewed and explicitly approved.
+
+---
+
 ## Future Work (Not Authorized)
 
-Backend authentication, approved association content/media, QA/accessibility follow-up, and deployment configuration require separate scoping and explicit approval.
+Backend authentication, detailed profile management, approved association content/media, QA/accessibility follow-up, and deployment configuration require separate scoping and explicit approval.

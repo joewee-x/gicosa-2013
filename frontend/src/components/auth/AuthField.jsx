@@ -13,6 +13,10 @@ function AuthField({
   autoComplete,
   required = true,
   minLength,
+  labelSuffix,
+  placeholder,
+  inputMode,
+  pattern,
 }) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const isPassword = type === 'password';
@@ -28,6 +32,9 @@ function AuthField({
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-semibold text-brand-text">
         {label}
+        {labelSuffix ? (
+          <span className="ml-1 font-normal text-brand-muted">{labelSuffix}</span>
+        ) : null}
       </label>
       <div className="relative">
         <input
@@ -39,6 +46,9 @@ function AuthField({
           autoComplete={autoComplete}
           required={required}
           minLength={minLength}
+          placeholder={placeholder}
+          inputMode={inputMode}
+          pattern={pattern}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
           className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-brand-text outline-none transition placeholder:text-brand-muted/70 focus-visible:ring-4 focus-visible:ring-brand-green/20 ${

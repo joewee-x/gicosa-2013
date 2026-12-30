@@ -113,7 +113,7 @@ export const APP_ROUTES = [
 
 - `/` renders `HomePage`; the nine public inner routes map to their dedicated page components through `PUBLIC_PAGE_COMPONENTS` in `src/App.jsx`.
 - `/login` and `/register` render dedicated `LoginPage` and `RegisterPage` components inside `AuthLayout`.
-- Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users; successful validation displays an explicit inactive-service notice.
+- Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users. Registration has a frontend-only welcome and onboarding-preview state; successful validation clears password fields and explicitly reports that no account was created.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
 - Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
 - Active route state uses React Router `<NavLink>` (`end={route.path === '/'}`).
@@ -203,6 +203,6 @@ export const APP_ROUTES = [
 3. Accept content and state via props rather than importing hardcoded association strings inside generic primitives.
 4. Keep styling in Tailwind v4 utilities and registered tokens.
 
-### Deployment Note (Planned)
+### Vercel Deployment
 
-Because `BrowserRouter` uses real URL paths (`/about`, `/members`, etc.), production hosting (e.g., Vercel, Netlify) will eventually require SPA fallback rewrites routing unknown paths to `/index.html`. No hosting configuration file exists yet.
+`frontend/vercel.json` rewrites requests to `/index.html` so React Router routes can load directly. This config is picked up only when the Vercel project's Root Directory is set to `frontend/`. The expected Vite settings are install `npm install`, build `npm run build`, output `dist`. The project dashboard settings have not been verified; the live audit found direct-route 404s and an unsuccessful latest Vercel check. See [the live-vs-local deployment audit](../../docs/deployment/live-vs-local-homepage-audit.md) before publishing.

@@ -7,17 +7,19 @@
 - **Project Name:** GICOSA — Set 2013 (package: `gicosa2013-frontend`)
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Repository Root:** `Gicosa2013/` (frontend application in `frontend/`; backend is currently an empty reserved directory)
-- **Repository Branch:** `main` tracking `origin/main` (remote configured; no push performed for this audit)
+- **Repository Branch:** `main` tracking `origin/main`; the audit baseline was synchronized. Current audit changes are local and uncommitted; no push or deployment was performed.
 
 ## Current Phase
 
-**Milestone 06 Implemented — Awaiting Review**
+**Milestone 07 Implemented — Awaiting Review**
+
+**Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
 **Cloudinary infrastructure:** COMPLETE — public emblem delivery verified.
 
 **Brand update:** The official GICOSA emblem green-and-yellow identity has been applied to the global tokens and shared navigation/footer components.
 
-**Cloudinary infrastructure:** Public image delivery is configured for cloud `ssmu1zpo`. The verified emblem is `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`. Header, footer, homepage hero, and foundation sections read this image through the centralized library; no local emblem file is required.
+**Cloudinary infrastructure:** Public image delivery is configured for cloud `ssmu1zpo`. The verified emblem is `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`; the header, footer, and foundation section use it through the centralized library. The homepage hero uses the separate Cloudinary `hero.jpg` image. No local emblem file is required.
 
 **Focused bugfix:** Removed the homepage's broken imports of the deleted local emblem, added explicit Cloudinary-load fallbacks, and verified the app build and browser behavior. See [docs/bugfixes/emblem-deletion-react-crash.md](./docs/bugfixes/emblem-deletion-react-crash.md).
 
@@ -36,20 +38,22 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 04** | Homepage Implementation | **COMPLETE** | `67a1c7a` |
 | **MILESTONE 05** | Public Inner Pages | **COMPLETE** | `1f5b8cb` |
 | **MILESTONE 06** | Authentication Pages | **IMPLEMENTED — awaiting review** | `dc4d75e` |
+| **MILESTONE 07** | Registration Enhancement and Member Onboarding | **IMPLEMENTED — awaiting review** | Pending Milestone 07 implementation commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 06 — Authentication Pages** — **IMPLEMENTED; awaiting user review**.
+**Milestone 07 — Registration Enhancement and Member Onboarding** — **IMPLEMENTED; awaiting user review**.
 
-The existing `/login` and `/register` routes now render dedicated responsive forms. They validate locally only; no credentials are sent or stored, and no account or session is created. See [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md).
+The existing `/register` route now collects full name, optional nickname, WhatsApp number, email, city/town, state/country, password, confirmation, and required consent. Valid submissions show a personalized frontend-only welcome and a seven-section profile-completion preview. No account, credential, API, or persistent member data is created. See [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md).
 
 ## Pending Milestones
 
-No subsequent milestone is authorized. Backend authentication, association content/media replacement, further QA, and deployment configuration require separately scoped work and approval.
+Milestone 08 — detailed member profile completion and directory visibility — requires explicit approval after review of Milestone 07. Backend authentication, association content/media replacement, deployment publishing, and Vercel dashboard configuration remain outside the current scope.
 
 ## Last Verified Code State
 
+- Milestone 07 registration/onboarding build and browser verification are recorded in [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md).
 - Milestone 06 final build and browser verification are recorded in [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md).
 - Final Milestone 05 build: `npm run build` **passed** (`dist/index.html 1.15 kB`, CSS 40.14 kB, JS 308.89 kB; Vite 8.4.6, 510 ms).
 - Browser verification covered all 12 routes at `1440×900`, `768×1024`, and `390×844`: no horizontal overflow, broken `<img>` elements, invalid internal links, captured console errors, or failed browser requests. Mobile navigation open/close and the unknown-route fallback were verified.
@@ -82,14 +86,16 @@ No subsequent milestone is authorized. Backend authentication, association conte
   - Shared responsive 4-column footer.
   - `MainLayout` for public routes and `AuthLayout` for `/login` and `/register`.
   - Dedicated `/login` and `/register` screens with required-field/email validation, accessible inline errors and first-invalid focus, and password visibility controls.
-  - Registration password minimum and matching-confirmation validation; valid forms clearly explain that authentication/account creation is not active.
+  - Registration enhancement with full name, optional nickname, WhatsApp, email, city/town, state/country, password confirmation, and required consent.
+  - Personalized frontend-only welcome and a seven-section profile-completion preview with Continue and Skip actions.
+  - Password fields are cleared after valid submission; no credentials or registration details are persisted.
   - No authentication API, account creation, credential persistence, or password recovery.
   - Central Cloudinary URL helper, image library, reusable image component, and header emblem integration.
   - Verified Cloudinary emblem: `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`.
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
   - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-dark`, `.text-shadow-sm`.
 - **Not Yet Implemented:**
-  - Backend authentication, verified association-specific history/statistics/leadership/event/news/business/donation/contact content, automated tests, linter/formatter, and deployment config.
+  - Backend authentication, verified association-specific history/statistics/leadership/event/news/business/donation/contact content, automated tests, and linter/formatter.
 
 ## Known Issues & Limitations
 
@@ -101,9 +107,10 @@ No subsequent milestone is authorized. Backend authentication, association conte
 - Minor code audit notes: `src/styles/tokens.css` line 4 comment says `(@theme)` while line 10 uses `@theme static`; `"Inter Fallback"` `@font-face` override metrics are not declared; Tailwind v4 scans `.md` files unless `@source not` is added.
 - Reference inspection could not run JS `getComputedStyle()` / `document.fonts` inside the browser worker sandbox (values were read directly from the reference CSS bundle and DOM bounding boxes).
 - No ESLint, Prettier, or automated test runner is installed.
+- Live Vercel serves an older homepage state; direct requests to the 11 registered non-root routes currently return HTTP 404. The current Vercel project settings and failed build logs require account access and have not been verified. The app is not ready for production release until Vercel targets `frontend/`, applies the SPA rewrite, and a successful production deployment is verified.
 
 ## Immediate Next Action
 
-**STOP after Milestone 06. Await user review. Do not implement backend authentication or begin another milestone without separate explicit approval.**
+Review and approve Milestone 07 before starting Milestone 08. Do not push, redeploy, implement backend authentication, or begin profile/dashboard work without separate explicit approval.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

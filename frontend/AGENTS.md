@@ -45,7 +45,8 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 04:** Homepage Implementation — **COMPLETE**.
 - **Milestone 05:** Public inner pages — **COMPLETE**.
 - **Milestone 06:** Authentication pages — **COMPLETE; awaiting user review**.
-- **Next milestone:** None authorized. Backend authentication and follow-on work require separate explicit approval.
+- **Milestone 07:** Registration enhancement and member onboarding — **IMPLEMENTED; awaiting user review**.
+- **Next milestone:** Milestone 08 — detailed member profile completion and member dashboard shell require separate explicit approval.
 
 ## 4. Documentation Map
 
@@ -69,6 +70,7 @@ Supporting references:
 - [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) — Milestone 04 record.
 - [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) — Milestone 05 record.
 - [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md) — Milestone 06 record.
+- [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md) — Milestone 07 record.
 - [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) — Cloudinary configuration and usage.
 - [README.md](./README.md) — Developer setup, commands, and overview.
 

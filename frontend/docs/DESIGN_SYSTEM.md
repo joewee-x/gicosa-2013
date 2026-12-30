@@ -160,7 +160,11 @@ Observed reference behavior:
 | `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-outline-green`, `.btn-brand-green`, `.btn-pill` | Institutional button presets | Implemented; use green for primary and yellow for secondary emphasis |
 | `.glass-nav`, `.glass-dark`, `.text-shadow-sm` | Exact glassmorphism & text-shadow helpers | Implemented, **not yet used on live pages** |
 
-## 8. Cloudinary Emblem Delivery
+## 8. Registration and Onboarding States
+
+Milestone 07 uses the existing auth-card, border, text, button, light-green, pale-yellow, and red validation tokens. Registration fields use `rounded-xl` inputs, `12px` mobile gutters, two-column desktop/tablet groups, and independent password visibility controls. Consent uses a native checkbox with a clearly associated inline notice. Success states use a light-green success panel and a pale-yellow privacy distinction panel. The onboarding preview uses a compact numbered list and a single animated-free progress track, keeping it visible and usable at all required viewports.
+
+## 9. Cloudinary Emblem Delivery
 
 The shared header and footer brand lockup uses `CloudinaryImage` with the verified emblem:
 

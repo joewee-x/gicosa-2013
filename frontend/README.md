@@ -63,9 +63,15 @@ Preview the production build locally:
 npm run preview
 ```
 
+### Vercel Deployment
+
+The app is a Vite single-page application. Set the Vercel project Root Directory to `frontend`, use `npm install` as the install command, `npm run build` as the build command, and `dist` as the output directory. `vercel.json` contains the SPA rewrite required for direct navigation to React Router routes. These are the expected settings; the account-level Vercel project settings have not been verified.
+
+No Vercel environment variable is required for Cloudinary delivery: the public cloud name has a source-code fallback. See the [live-vs-local deployment audit](../docs/deployment/live-vs-local-homepage-audit.md) for current production status and release steps.
+
 ## Authentication Page Behavior
 
-The existing `/login` and `/register` routes render dedicated responsive forms. They validate required fields, email format, and registration password confirmation locally, but authentication and account creation are not active. Submitting valid fields only displays an explanatory status; credentials are neither sent to a service nor persisted in browser storage. Password recovery is unavailable until a backend is approved and implemented.
+The existing `/login` and `/register` routes render dedicated responsive forms. Login remains frontend-only. Registration collects full name, optional nickname, WhatsApp number, email, city/town, state/country, password, confirmation, and required consent. It validates locally, then shows a personalized welcome and a profile-completion preview. No account is created; credentials are neither sent nor persisted in browser storage. Password recovery and detailed profile management remain unavailable until future approved milestones.
 
 ## Folder Structure
 
@@ -77,6 +83,7 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
 ├── index.html                  # HTML entry point & CDN font links
 ├── package.json                # Dependencies and npm scripts
 ├── vite.config.js              # Vite + React + Tailwind v4 configuration
+├── vercel.json                 # Vercel SPA route fallback
 ├── docs/
 │   ├── PROJECT_CONTEXT.md      # Purpose, scope, pages, and constraints
 │   ├── ARCHITECTURE.md         # Current vs planned structure & routing
@@ -139,6 +146,7 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
 | [docs/milestones/04-homepage-implementation.md](./docs/milestones/04-homepage-implementation.md) | Milestone 04 homepage record |
 | [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) | Milestone 05 public pages record |
 | [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md) | Milestone 06 authentication record |
+| [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md) | Milestone 07 registration and onboarding record |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 
