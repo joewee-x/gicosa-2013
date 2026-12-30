@@ -4,7 +4,7 @@
 
 - **Implementation:** Implemented and browser-verified; awaiting user review.
 - **Scope:** Frontend-only member discovery with fictional records and a privacy-safe UI projection.
-- **Git commit:** Pending final commit.
+- **Git commit:** `230b1d3` (full: `230b1d3083a46baef3fdf1cb5d4a418afe031f9f`).
 
 ## Objectives
 
@@ -117,6 +117,6 @@ No backend, database, API endpoint, real authentication, credential persistence,
 
 ## Git Commit and Current Status
 
-- **Required milestone commit:** `feat: implement member directory and discovery` — pending.
+- **Required milestone commit:** `feat: implement member directory and discovery` — `230b1d3083a46baef3fdf1cb5d4a418afe031f9f`.
 - **Current project status:** Milestone 10 implemented and awaiting user review. Do not start Milestone 11 until the user explicitly approves this milestone.
 - **Recommended next milestone:** After approval, scope Milestone 11 with the user; do not infer or begin its requirements.

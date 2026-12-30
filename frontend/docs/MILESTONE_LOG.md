@@ -405,7 +405,7 @@ Add frontend-only skill/service/business management, support requests, mentorshi
 - **Milestone Number:** 10
 - **Title:** Member Directory and Discovery
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending final commit
+- **Git Commit:** `230b1d3` (full: `230b1d3083a46baef3fdf1cb5d4a418afe031f9f`)
 - **Detailed Record:** [docs/milestones/10-member-directory-and-discovery.md](./milestones/10-member-directory-and-discovery.md)
 
 ### Objective & Scope
