@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–06 are implemented. Milestone 06 (Authentication Pages) is awaiting user review. Authentication is frontend-only; no account or session service is connected.
+- **Current Stage:** Milestones 01–08 are implemented. Milestones 07–08 are awaiting user review. Authentication, profile editing, and account settings remain frontend-only demonstrations.
 
 ## Technology Stack
 
@@ -147,6 +147,7 @@ The existing `/login` and `/register` routes render dedicated responsive forms. 
 | [docs/milestones/05-public-inner-pages.md](./docs/milestones/05-public-inner-pages.md) | Milestone 05 public pages record |
 | [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md) | Milestone 06 authentication record |
 | [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md) | Milestone 07 registration and onboarding record |
+| [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md) | Milestone 08 dashboard and profile record |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

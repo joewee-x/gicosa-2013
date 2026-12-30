@@ -32,6 +32,11 @@ index.html
                                 ├── AuthLayout
                                 │     ├── `/login` → LoginPage
                                 │     └── `/register` → RegisterPage
+                                ├── MemberProfileProvider
+                                │     └── DashboardLayout
+                                │           ├── `/dashboard` → DashboardPage
+                                │           ├── `/dashboard/profile/:section` → MemberProfilePage
+                                │           └── `/dashboard/settings` → AccountSettingsPage
                                 └── Fallback "*" route
                                       └── PlaceholderPage (isNotFound=true)
 ```
@@ -113,6 +118,7 @@ export const APP_ROUTES = [
 
 - `/` renders `HomePage`; the nine public inner routes map to their dedicated page components through `PUBLIC_PAGE_COMPONENTS` in `src/App.jsx`.
 - `/login` and `/register` render dedicated `LoginPage` and `RegisterPage` components inside `AuthLayout`.
+- `/dashboard`, `/dashboard/profile`, and `/dashboard/settings` render dedicated member-dashboard components inside `DashboardLayout` and `MemberProfileProvider`.
 - Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users. Registration has a frontend-only welcome and onboarding-preview state; successful validation clears password fields and explicitly reports that no account was created.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
 - Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.

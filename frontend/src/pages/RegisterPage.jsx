@@ -262,6 +262,12 @@ function RegisterPage() {
           >
             Return to welcome
           </button>
+          <Link
+            to="/dashboard"
+            className="btn btn-outline-green w-full justify-center rounded-xl py-3 text-sm"
+          >
+            Open demo dashboard
+          </Link>
         </div>
       </AuthPageCard>
     );

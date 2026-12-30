@@ -164,7 +164,11 @@ Observed reference behavior:
 
 Milestone 07 uses the existing auth-card, border, text, button, light-green, pale-yellow, and red validation tokens. Registration fields use `rounded-xl` inputs, `12px` mobile gutters, two-column desktop/tablet groups, and independent password visibility controls. Consent uses a native checkbox with a clearly associated inline notice. Success states use a light-green success panel and a pale-yellow privacy distinction panel. The onboarding preview uses a compact numbered list and a single animated-free progress track, keeping it visible and usable at all required viewports.
 
-## 9. Cloudinary Emblem Delivery
+## 9. Member Dashboard and Profile UI
+
+The dashboard reuses the institutional green, yellow, neutral, border, text and light-green tokens. Desktop uses a `256px` sidebar and a max-width content area; tablet and mobile use compact horizontal dashboard navigation. Cards use `rounded-2xl`, `rounded-3xl` for welcome panels, `rounded-xl` inputs, existing card/button shadows, and visible green focus rings. Progress uses green tracks on light-green backgrounds. Privacy options and account settings use single-select-style cards and native checkboxes without introducing additional palette or dependencies.
+
+## 10. Cloudinary Emblem Delivery
 
 The shared header and footer brand lockup uses `CloudinaryImage` with the verified emblem:
 

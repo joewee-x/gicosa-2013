@@ -111,3 +111,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** Milestone 07 explicitly requires registration data and consent for the frontend simulation while reserving detailed member profile collection for a later milestone.
 - **Alternatives Considered:** Creating localStorage or sessionStorage account records (rejected because credentials and personal data must not be persisted); implementing a profile dashboard now (rejected because Milestone 08 owns detailed profile management).
 - **Consequences:** Password fields are cleared after valid simulated submission. The welcome and onboarding preview remain in component state; continue and skip actions are explicit in-page confirmations rather than unavailable-route navigation. Directory visibility remains separate from the registration consent notice.
+
+### ADR-019: Member Dashboard Uses React State and Dedicated Demo Routes
+- **Decision:** Implement `/dashboard`, `/dashboard/profile/:section`, and `/dashboard/settings` with a dedicated dashboard layout and React context for non-sensitive demo profile/preferences state.
+- **Reason:** Milestone 08 requires an editable frontend dashboard while preserving the existing public and authentication routes and avoiding an auth/state-management dependency that would imply backend behavior.
+- **Alternatives Considered:** LocalStorage persistence (rejected for credentials and not required for demo state); a global state-management library (rejected as unnecessary); public-layout integration (rejected because the dashboard needs a persistent compact navigation shell).
+- **Consequences:** Profile edits and visibility/notification preferences remain in component/context state and reset on a full page reload. Password values are never persisted. Photo previews use browser `FileReader` data URLs and are not uploaded. The dashboard is not a security boundary.

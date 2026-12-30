@@ -330,6 +330,43 @@ Enhance `/register` for full name, optional nickname, WhatsApp, email, city/town
 
 ---
 
+## Milestone 08 — Member Dashboard and Profile Management
+
+- **Milestone Number:** 08
+- **Title:** Member Dashboard and Profile Management
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending implementation commit; record the actual commit hash after local commit creation.
+- **Detailed Record:** [docs/milestones/08-member-dashboard-profile-management.md](./milestones/08-member-dashboard-profile-management.md)
+
+### Objective & Scope
+Create a responsive frontend-only member dashboard and profile-management experience while preserving public and authentication routes.
+
+### Summary of Completed Work
+- Added dedicated dashboard, profile and account-settings routes with a responsive dashboard layout.
+- Added a personalized welcome, completion overview, quick-access cards and demo membership summary.
+- Added personal, location, career/occupation and education profile editors.
+- Added reusable profile-section and overall completion calculations.
+- Added local profile-photo preview, replacement, removal and validation.
+- Added private/basic/extended directory visibility choices and demo account settings.
+- Linked successful login and registration onboarding to the demo dashboard without implementing authentication.
+
+### Testing & Build Results
+- `npm run build`: **PASSED** — Vite 8.4.6, `dist/index.html 1.15 kB`, CSS `49.05 kB`, JS `364.00 kB`, built in `587 ms`.
+- Browser interaction checks passed for location save/cancel, completion update, career business-description reveal, photo preview/removal/type rejection, password validation, privacy selection and login demo navigation.
+- Desktop `1440×900`, tablet `768×1024` and mobile `390×844` checks showed no horizontal overflow.
+- Dashboard/profile/settings and public/auth routes showed no broken images or horizontal overflow in the route pass.
+
+### Known Limitations
+- Profile and preference state reset on full reload.
+- Passwords are never changed or persisted.
+- Profile photos are local previews only.
+- Real authentication, account security, profile persistence and directory enforcement remain deferred.
+
+### Next Milestone
+- Member directory and skills/services discovery require explicit approval after Milestone 08 review.
+
+---
+
 ## Future Work (Not Authorized)
 
 Backend authentication, detailed profile management, approved association content/media, QA/accessibility follow-up, and deployment configuration require separate scoping and explicit approval.

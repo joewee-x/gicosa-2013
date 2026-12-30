@@ -35,6 +35,10 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/contact` | Contact | Association contact channels | Contact shell; official channels not yet supplied |
 | `/login` | Login | Member portal sign-in UI | Dedicated responsive form; frontend validation only, authentication inactive |
 | `/register` | Register | Member registration UI | Dedicated responsive form; frontend validation only, account creation inactive |
+| `/dashboard` | Dashboard | Simulated member dashboard | Implemented in Milestone 08; React state only |
+| `/dashboard/profile` | My Profile | Member profile editing | Personal, location, career and education sections |
+| `/dashboard/profile/:section` | Profile Section | Direct profile-section route | Personal, location, career or education |
+| `/dashboard/settings` | Account Settings | Password, notification and privacy demo | No credential changes or persistence |
 | `*` | Fallback | Unmatched route handler (`Page Not Found`) | Temporary `PlaceholderPage` |
 
 ### Additional Routes Observed on Reference (Not Yet Registered)
@@ -85,5 +89,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Completed & Approved:** Milestones 01 (Project Foundation & Architecture) and 02 (Design System & Visual Reconnaissance).
 - **Documentation & AI Knowledge Transfer:** Complete (`85e52b8`).
 - **Milestones 03–05:** Navigation/shared layout, homepage, and nine public inner pages are complete.
-- **Milestone 06:** Login and registration pages are implemented with frontend-only validation; awaiting user review.
-- **Next Milestone:** None authorized. Backend authentication, account creation, and password recovery require separate scope and explicit approval.
+- **Milestone 06:** Login and registration pages are implemented with frontend-only validation.
+- **Milestone 07:** Registration enhancement and onboarding preview are implemented.
+- **Milestone 08:** Member dashboard, profile editing, photo preview, privacy preferences and account settings are implemented with React state only.
+- **Next Milestone:** None authorized until Milestone 08 is reviewed. Backend authentication, account creation, real profile persistence and password recovery require separate scope and explicit approval.

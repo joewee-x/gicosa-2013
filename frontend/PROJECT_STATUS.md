@@ -11,7 +11,7 @@
 
 ## Current Phase
 
-**Milestone 07 Implemented — Awaiting Review**
+**Milestone 08 Implemented — Awaiting Review**
 
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
@@ -39,20 +39,22 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 05** | Public Inner Pages | **COMPLETE** | `1f5b8cb` |
 | **MILESTONE 06** | Authentication Pages | **IMPLEMENTED — awaiting review** | `dc4d75e` |
 | **MILESTONE 07** | Registration Enhancement and Member Onboarding | **IMPLEMENTED — awaiting review** | `3b3ea22` |
+| **MILESTONE 08** | Member Dashboard and Profile Management | **IMPLEMENTED — awaiting review** | Pending Milestone 08 implementation commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 07 — Registration Enhancement and Member Onboarding** — **IMPLEMENTED; awaiting user review**.
+**Milestone 08 — Member Dashboard and Profile Management** — **IMPLEMENTED; awaiting user review**.
 
-The existing `/register` route now collects full name, optional nickname, WhatsApp number, email, city/town, state/country, password, confirmation, and required consent. Valid submissions show a personalized frontend-only welcome and a seven-section profile-completion preview. No account, credential, API, or persistent member data is created. See [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md).
+Dedicated `/dashboard`, `/dashboard/profile`, `/dashboard/profile/:section`, and `/dashboard/settings` routes provide a responsive member dashboard, editable profile sections, reusable completion calculation, local photo preview/removal, privacy preferences and demo account settings. No credentials or profile photo uploads are persisted. See [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md).
 
 ## Pending Milestones
 
-Milestone 08 — detailed member profile completion and directory visibility — requires explicit approval after review of Milestone 07. Backend authentication, association content/media replacement, deployment publishing, and Vercel dashboard configuration remain outside the current scope.
+No subsequent implementation milestone is authorized until Milestone 08 is reviewed and approved. Backend authentication, real profile persistence, the member directory, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
 
 ## Last Verified Code State
 
+- Milestone 08 dashboard/profile build and browser verification are recorded in [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md).
 - Milestone 07 registration/onboarding build and browser verification are recorded in [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md).
 - Milestone 06 final build and browser verification are recorded in [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md).
 - Final Milestone 05 build: `npm run build` **passed** (`dist/index.html 1.15 kB`, CSS 40.14 kB, JS 308.89 kB; Vite 8.4.6, 510 ms).
@@ -111,6 +113,6 @@ Milestone 08 — detailed member profile completion and directory visibility —
 
 ## Immediate Next Action
 
-Review and approve Milestone 07 before starting Milestone 08. Do not push, redeploy, implement backend authentication, or begin profile/dashboard work without separate explicit approval.
+Review and approve Milestone 08 before starting Milestone 09. Do not push, redeploy, implement backend authentication, real profile persistence, or create the member directory without separate explicit approval.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

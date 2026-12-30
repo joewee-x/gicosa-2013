@@ -113,13 +113,17 @@ function LoginPage() {
         </button>
 
         {status && (
-          <p
-            role="status"
-            aria-live="polite"
-            className="rounded-lg border border-brand-light-green bg-brand-light-green px-4 py-3 text-sm font-medium text-brand-dark-green"
-          >
-            {status}
-          </p>
+          <div role="status" aria-live="polite" className="space-y-3">
+            <p className="rounded-lg border border-brand-light-green bg-brand-light-green px-4 py-3 text-sm font-medium text-brand-dark-green">
+              {status}
+            </p>
+            <Link
+              to="/dashboard"
+              className="btn btn-primary w-full justify-center rounded-xl py-3 text-sm"
+            >
+              Open demo dashboard
+            </Link>
+          </div>
         )}
       </form>
     </AuthPageCard>

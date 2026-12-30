@@ -15,6 +15,11 @@ import DonatePage from './pages/DonatePage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
+import DashboardLayout from './components/layout/DashboardLayout.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
+import MemberProfilePage from './pages/MemberProfilePage.jsx';
+import AccountSettingsPage from './pages/AccountSettingsPage.jsx';
+import { MemberProfileProvider } from './components/member/MemberProfileContext.jsx';
 
 const PUBLIC_PAGE_COMPONENTS = {
   '/about': AboutPage,
@@ -35,7 +40,8 @@ const AUTH_PAGE_COMPONENTS = {
 
 function App() {
   return (
-    <Routes>
+    <MemberProfileProvider>
+      <Routes>
       <Route element={<MainLayout />}>
         <Route
           path="/"
@@ -45,7 +51,8 @@ function App() {
           (route) =>
             route.path !== '/' &&
             route.path !== '/login' &&
-            route.path !== '/register'
+            route.path !== '/register' &&
+            !route.path.startsWith('/dashboard')
         ).map((route) => {
           const Page = PUBLIC_PAGE_COMPONENTS[route.path];
           return (
@@ -71,6 +78,13 @@ function App() {
         })}
       </Route>
 
+      <Route element={<DashboardLayout />}>
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/dashboard/profile" element={<MemberProfilePage />} />
+        <Route path="/dashboard/profile/:section" element={<MemberProfilePage />} />
+        <Route path="/dashboard/settings" element={<AccountSettingsPage />} />
+      </Route>
+
       <Route
         path="*"
         element={
@@ -82,7 +96,8 @@ function App() {
           />
         }
       />
-    </Routes>
+      </Routes>
+    </MemberProfileProvider>
   );
 }
 

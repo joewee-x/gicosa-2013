@@ -11,4 +11,7 @@ export const APP_ROUTES = [
   { path: '/contact', label: 'Contact', title: 'Contact' },
   { path: '/login', label: 'Login', title: 'Login' },
   { path: '/register', label: 'Register', title: 'Register' },
+  { path: '/dashboard', label: 'Dashboard', title: 'Member Dashboard' },
+  { path: '/dashboard/profile', label: 'My Profile', title: 'Member Profile' },
+  { path: '/dashboard/settings', label: 'Account Settings', title: 'Account Settings' },
 ];
