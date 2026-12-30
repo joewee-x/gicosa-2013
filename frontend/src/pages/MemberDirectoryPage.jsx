@@ -11,8 +11,10 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import InnerPageHero from '../components/common/InnerPageHero.jsx';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../components/member/MemberProfileContext.jsx';
+import { INNER_PAGE_COPY } from '../data/innerPages.js';
 import { createCurrentDemoMember, DEMO_DIRECTORY_MEMBERS } from '../data/memberDirectory.js';
 import { getDirectoryVisibleMembers } from '../utils/memberDirectoryPrivacy.js';
 
@@ -217,8 +219,9 @@ function MemberPreview({ member, onClose }) {
   );
 }
 
-function MemberDirectoryPage() {
-  useDocumentTitle('Member Directory | GICOSA');
+function MemberDirectoryPage({ publicPage = false }) {
+  const publicMembersCopy = INNER_PAGE_COPY.members;
+  useDocumentTitle(publicPage ? publicMembersCopy.documentTitle : 'Member Directory | GICOSA');
   const { profile, skills, services, businesses } = useMemberProfile();
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -285,15 +288,17 @@ function MemberDirectoryPage() {
 
   const closePreview = useCallback(() => setSelectedId(null), []);
 
-  return (
-    <div className="space-y-7">
-      <header>
-        <p className="eyebrow-label">Find your community</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Member Directory</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-brand-muted sm:text-base">
-          Discover your fellow set members, explore their professional journeys and grow together.
-        </p>
-      </header>
+  const directoryContent = (
+    <>
+      {!publicPage && (
+        <header>
+          <p className="eyebrow-label">Find your community</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Member Directory</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-brand-muted sm:text-base">
+            Discover your fellow set members, explore their professional journeys and grow together.
+          </p>
+        </header>
+      )}
 
       <div className="rounded-2xl border border-brand-yellow/60 bg-brand-pale-yellow px-4 py-4 text-sm leading-relaxed text-brand-text sm:px-5">
         <p className="font-bold">Demonstration directory — fictional records only</p>
@@ -449,8 +454,27 @@ function MemberDirectoryPage() {
         Contact details, date of birth and account settings are never included in directory cards or previews. Private records are removed before search and filtering; this is a frontend demonstration, not server-side access control.
       </p>
       {selectedMember && <MemberPreview member={selectedMember} onClose={closePreview} />}
-    </div>
+    </>
   );
+
+  if (publicPage) {
+    return (
+      <main className="bg-brand-neutral">
+        <InnerPageHero
+          eyebrow={publicMembersCopy.eyebrow}
+          title={publicMembersCopy.title}
+          description={publicMembersCopy.description}
+        />
+        <section className="section-space bg-brand-neutral">
+          <div className="site-container">
+            <div className="space-y-7">{directoryContent}</div>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  return <div className="space-y-7">{directoryContent}</div>;
 }
 
 export function DirectoryProfileUnavailablePage() {

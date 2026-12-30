@@ -28,18 +28,10 @@ export const INNER_PAGE_COPY = {
   },
   members: {
     documentTitle: 'Members',
-    eyebrow: 'Member Directory',
-    title: 'Connect with GICOSA members',
+    eyebrow: 'Fictional Member Directory',
+    title: 'Explore the member directory',
     description:
-      'The directory will be available when approved member names and profile details are supplied. No member records are currently displayed.',
-    sectionTitle: 'Member directory',
-    sectionDescription:
-      'Search will be enabled when verified member profiles are added.',
-    searchLabel: 'Search members',
-    searchPlaceholder: 'Member directory is not yet available',
-    emptyTitle: 'Member profiles are not yet available',
-    emptyDescription:
-      'Approved member names, biographies, and contact preferences are required before directory listings can be shown.',
+      'Browse fictional sample profiles to explore directory search and discovery. These examples do not represent actual GICOSA members or membership information.',
   },
   executives: {
     documentTitle: 'Executives',
