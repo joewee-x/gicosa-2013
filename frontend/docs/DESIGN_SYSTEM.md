@@ -168,6 +168,8 @@ Milestone 07 uses the existing auth-card, border, text, button, light-green, pal
 
 The dashboard reuses the institutional green, yellow, neutral, border, text and light-green tokens. Desktop uses a `256px` sidebar and a max-width content area; tablet and mobile use compact horizontal dashboard navigation. Cards use `rounded-2xl`, `rounded-3xl` for welcome panels, `rounded-xl` inputs, existing card/button shadows, and visible green focus rings. Progress uses green tracks on light-green backgrounds. Privacy options and account settings use single-select-style cards and native checkboxes without introducing additional palette or dependencies.
 
+Milestone 09 uses the same cards and focus patterns for skills, services, businesses, support requests, mentorship and community contributions. Empty states, status badges, destructive-action confirmation dialogs and pale-yellow dummy-data labels communicate demo behavior without adding warning-heavy decoration.
+
 ## 10. Cloudinary Emblem Delivery
 
 The shared header and footer brand lockup uses `CloudinaryImage` with the verified emblem:

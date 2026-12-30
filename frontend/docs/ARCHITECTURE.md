@@ -36,7 +36,13 @@ index.html
                                 │     └── DashboardLayout
                                 │           ├── `/dashboard` → DashboardPage
                                 │           ├── `/dashboard/profile/:section` → MemberProfilePage
-                                │           └── `/dashboard/settings` → AccountSettingsPage
+                                │           ├── `/dashboard/settings` → AccountSettingsPage
+                                │           ├── `/dashboard/skills` → ProfessionalModulesPage
+                                │           ├── `/dashboard/services` → ProfessionalModulesPage
+                                │           ├── `/dashboard/businesses` → ProfessionalModulesPage
+                                │           ├── `/dashboard/opportunities` → OpportunitiesPage
+                                │           ├── `/dashboard/mentorship` → MentorshipPage
+                                │           └── `/dashboard/community` → CommunitySupportPage
                                 └── Fallback "*" route
                                       └── PlaceholderPage (isNotFound=true)
 ```

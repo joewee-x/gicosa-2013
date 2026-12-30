@@ -117,3 +117,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** Milestone 08 requires an editable frontend dashboard while preserving the existing public and authentication routes and avoiding an auth/state-management dependency that would imply backend behavior.
 - **Alternatives Considered:** LocalStorage persistence (rejected for credentials and not required for demo state); a global state-management library (rejected as unnecessary); public-layout integration (rejected because the dashboard needs a persistent compact navigation shell).
 - **Consequences:** Profile edits and visibility/notification preferences remain in component/context state and reset on a full page reload. Password values are never persisted. Photo previews use browser `FileReader` data URLs and are not uploaded. The dashboard is not a security boundary.
+
+### ADR-020: Milestone 09 Community Modules Use Shared React Context
+- **Decision:** Keep skills, services, businesses, support requests, mentorship preferences and community contributions in `MemberProfileProvider` with reusable add/edit/delete UI patterns.
+- **Reason:** Milestone 09 requires connected dashboard summaries and in-page CRUD without a backend or new state-management dependency.
+- **Alternatives Considered:** BrowserStorage persistence (rejected because the milestone allows only non-sensitive mock persistence and React state is sufficient); separate global stores (rejected as unnecessary duplication).
+- **Consequences:** Module data resets on full reload and is clearly identified as dummy/demo data. Business and professional information remain governed by the privacy preference preview and are not published to a directory.

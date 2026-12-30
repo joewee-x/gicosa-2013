@@ -14,4 +14,10 @@ export const APP_ROUTES = [
   { path: '/dashboard', label: 'Dashboard', title: 'Member Dashboard' },
   { path: '/dashboard/profile', label: 'My Profile', title: 'Member Profile' },
   { path: '/dashboard/settings', label: 'Account Settings', title: 'Account Settings' },
+  { path: '/dashboard/skills', label: 'My Skills', title: 'My Skills' },
+  { path: '/dashboard/services', label: 'Services Offered', title: 'Services Offered' },
+  { path: '/dashboard/businesses', label: 'My Business', title: 'My Business' },
+  { path: '/dashboard/opportunities', label: 'Opportunities Needed', title: 'Opportunities Needed' },
+  { path: '/dashboard/mentorship', label: 'Mentorship', title: 'Mentorship' },
+  { path: '/dashboard/community', label: 'Community Support', title: 'Community Support' },
 ];

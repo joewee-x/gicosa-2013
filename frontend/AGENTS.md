@@ -46,8 +46,9 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 05:** Public inner pages — **COMPLETE**.
 - **Milestone 06:** Authentication pages — **COMPLETE; awaiting user review**.
 - **Milestone 07:** Registration enhancement and member onboarding — **COMPLETE**.
-- **Milestone 08:** Member dashboard and profile management — **IMPLEMENTED; awaiting user review**.
-- **Next milestone:** No subsequent implementation milestone is authorized until Milestone 08 is reviewed and approved.
+- **Milestone 08:** Member dashboard and profile management — **COMPLETE**.
+- **Milestone 09:** Skills, services and community support — **IMPLEMENTED; awaiting user review**.
+- **Next milestone:** No subsequent implementation milestone is authorized until Milestone 09 is reviewed and approved.
 
 ## 4. Documentation Map
 
@@ -73,6 +74,7 @@ Supporting references:
 - [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md) — Milestone 06 record.
 - [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md) — Milestone 07 record.
 - [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md) — Milestone 08 record.
+- [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md) — Milestone 09 record.
 - [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) — Cloudinary configuration and usage.
 - [README.md](./README.md) — Developer setup, commands, and overview.
 

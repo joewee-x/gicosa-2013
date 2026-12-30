@@ -20,6 +20,8 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import MemberProfilePage from './pages/MemberProfilePage.jsx';
 import AccountSettingsPage from './pages/AccountSettingsPage.jsx';
 import { MemberProfileProvider } from './components/member/MemberProfileContext.jsx';
+import ProfessionalModulesPage from './pages/ProfessionalModulesPage.jsx';
+import { OpportunitiesPage, MentorshipPage, CommunitySupportPage } from './pages/CommunitySupportPage.jsx';
 
 const PUBLIC_PAGE_COMPONENTS = {
   '/about': AboutPage,
@@ -83,6 +85,12 @@ function App() {
         <Route path="/dashboard/profile" element={<MemberProfilePage />} />
         <Route path="/dashboard/profile/:section" element={<MemberProfilePage />} />
         <Route path="/dashboard/settings" element={<AccountSettingsPage />} />
+        <Route path="/dashboard/skills" element={<ProfessionalModulesPage kind="skills" />} />
+        <Route path="/dashboard/services" element={<ProfessionalModulesPage kind="services" />} />
+        <Route path="/dashboard/businesses" element={<ProfessionalModulesPage kind="businesses" />} />
+        <Route path="/dashboard/opportunities" element={<OpportunitiesPage />} />
+        <Route path="/dashboard/mentorship" element={<MentorshipPage />} />
+        <Route path="/dashboard/community" element={<CommunitySupportPage />} />
       </Route>
 
       <Route

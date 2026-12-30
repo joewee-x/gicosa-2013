@@ -1,7 +1,11 @@
 import {
+  BriefcaseBusiness,
+  HeartHandshake,
   LayoutDashboard,
   LogOut,
+  Handshake,
   Settings,
+  Sparkles,
   UserRound,
   UsersRound,
 } from 'lucide-react';
@@ -12,6 +16,12 @@ const DASHBOARD_LINKS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/dashboard/profile', label: 'My profile', icon: UserRound, end: false },
   { to: '/dashboard/settings', label: 'Account settings', icon: Settings, end: true },
+  { to: '/dashboard/skills', label: 'My skills', icon: Sparkles, end: false },
+  { to: '/dashboard/services', label: 'Services offered', icon: BriefcaseBusiness, end: true },
+  { to: '/dashboard/businesses', label: 'My business', icon: BriefcaseBusiness, end: true },
+  { to: '/dashboard/opportunities', label: 'Opportunities needed', icon: Handshake, end: true },
+  { to: '/dashboard/mentorship', label: 'Mentorship', icon: UsersRound, end: true },
+  { to: '/dashboard/community', label: 'Community support', icon: HeartHandshake, end: true },
 ];
 
 function DashboardLayout() {

@@ -19,8 +19,12 @@ const QUICK_ACCESS = [
   { title: 'Location', description: 'City, hometown and LGA', to: '/dashboard/profile/location', icon: MapPin },
   { title: 'Career and occupation', description: 'Employment and workplace', to: '/dashboard/profile/career', icon: BriefcaseBusiness },
   { title: 'Education', description: 'Institution and qualification', to: '/dashboard/profile/education', icon: GraduationCap },
-  { title: 'Skills and services', description: 'Preview for a later milestone', to: '/dashboard/profile', icon: Sparkles, preview: true },
-  { title: 'Opportunities and support', description: 'Preview opportunities and needs', to: '/dashboard/profile', icon: UsersRound, preview: true },
+  { title: 'My skills', description: 'Skills and professional experience', to: '/dashboard/skills', icon: Sparkles },
+  { title: 'Services offered', description: 'Manage professional services', to: '/dashboard/services', icon: BriefcaseBusiness },
+  { title: 'My business', description: 'Maintain demonstration business profiles', to: '/dashboard/businesses', icon: BriefcaseBusiness },
+  { title: 'Opportunities needed', description: 'Support requests and opportunities', to: '/dashboard/opportunities', icon: UsersRound },
+  { title: 'Mentorship', description: 'Offer or request mentorship', to: '/dashboard/mentorship', icon: UsersRound },
+  { title: 'Community support', description: 'Contribute and support fellow members', to: '/dashboard/community', icon: UsersRound },
   { title: 'Account settings', description: 'Security, notifications and privacy', to: '/dashboard/settings', icon: Settings },
 ];
 
@@ -36,7 +40,9 @@ function initialsFor(name) {
 
 function DashboardPage() {
   useDocumentTitle('Member Dashboard');
-  const { profile } = useMemberProfile();
+  const {
+    profile, skills, services, businesses, supportRequests, mentorship,
+  } = useMemberProfile();
   const completion = calculateProfileCompletion(profile);
 
   return (
@@ -131,6 +137,24 @@ function DashboardPage() {
               </div>
               <h3 className="mt-4 font-bold group-hover:text-brand-green">{title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-brand-muted">{description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Community profile summary">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {[
+            { label: 'Skills', value: skills.length, detail: 'professional skills', to: '/dashboard/skills' },
+            { label: 'Services', value: services.length, detail: 'services offered', to: '/dashboard/services' },
+            { label: 'Businesses', value: businesses.length, detail: 'demonstration profiles', to: '/dashboard/businesses' },
+            { label: 'Active requests', value: supportRequests.filter((request) => request.active).length, detail: 'opportunities needed', to: '/dashboard/opportunities' },
+            { label: 'Mentorship', value: mentorship.offered ? 'Offering' : 'Not offering', detail: mentorship.needed ? 'Mentor also needed' : 'Demo availability', to: '/dashboard/mentorship' },
+          ].map((item) => (
+            <Link key={item.label} to={item.to} className="rounded-2xl border border-brand-border bg-white p-4 hover:border-brand-green/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-muted">{item.label}</p>
+              <p className="mt-3 text-2xl font-bold text-brand-green">{item.value}</p>
+              <p className="mt-1 text-xs text-brand-muted">{item.detail}</p>
             </Link>
           ))}
         </div>

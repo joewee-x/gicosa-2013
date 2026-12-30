@@ -11,7 +11,7 @@
 
 ## Current Phase
 
-**Milestone 08 Implemented — Awaiting Review**
+**Milestone 09 Implemented — Awaiting Review**
 
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
@@ -40,20 +40,22 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 06** | Authentication Pages | **IMPLEMENTED — awaiting review** | `dc4d75e` |
 | **MILESTONE 07** | Registration Enhancement and Member Onboarding | **IMPLEMENTED — awaiting review** | `3b3ea22` |
 | **MILESTONE 08** | Member Dashboard and Profile Management | **IMPLEMENTED — awaiting review** | `3a50812` |
+| **MILESTONE 09** | Skills, Services and Community Support | **IMPLEMENTED — awaiting review** | Pending Milestone 09 implementation commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 08 — Member Dashboard and Profile Management** — **IMPLEMENTED; awaiting user review**.
+**Milestone 09 — Skills, Services and Community Support** — **IMPLEMENTED; awaiting user review**.
 
-Dedicated `/dashboard`, `/dashboard/profile`, `/dashboard/profile/:section`, and `/dashboard/settings` routes provide a responsive member dashboard, editable profile sections, reusable completion calculation, local photo preview/removal, privacy preferences and demo account settings. No credentials or profile photo uploads are persisted. See [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md).
+Dedicated dashboard routes now manage demonstration skills, services, businesses, support requests, mentorship preferences and community contributions. Dashboard summary cards update from shared React context; no backend, directory, credential or external upload functionality was added. See [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md).
 
 ## Pending Milestones
 
-No subsequent implementation milestone is authorized until Milestone 08 is reviewed and approved. Backend authentication, real profile persistence, the member directory, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
+No subsequent implementation milestone is authorized until Milestone 09 is reviewed and approved. Backend authentication, real profile persistence, the member directory, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
 
 ## Last Verified Code State
 
+- Milestone 09 skills/services/community build and browser verification are recorded in [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md).
 - Milestone 08 dashboard/profile build and browser verification are recorded in [docs/milestones/08-member-dashboard-profile-management.md](./docs/milestones/08-member-dashboard-profile-management.md).
 - Milestone 07 registration/onboarding build and browser verification are recorded in [docs/milestones/07-registration-enhancement-member-onboarding.md](./docs/milestones/07-registration-enhancement-member-onboarding.md).
 - Milestone 06 final build and browser verification are recorded in [docs/milestones/06-authentication-pages.md](./docs/milestones/06-authentication-pages.md).
@@ -113,6 +115,6 @@ No subsequent implementation milestone is authorized until Milestone 08 is revie
 
 ## Immediate Next Action
 
-Review and approve Milestone 08 before starting Milestone 09. Do not push, redeploy, implement backend authentication, real profile persistence, or create the member directory without separate explicit approval.
+Review and approve Milestone 09 before starting Milestone 10. Do not push, redeploy, implement backend authentication, real profile persistence, or create the member directory without separate explicit approval.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

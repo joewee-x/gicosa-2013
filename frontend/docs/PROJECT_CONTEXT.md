@@ -39,6 +39,12 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/dashboard/profile` | My Profile | Member profile editing | Personal, location, career and education sections |
 | `/dashboard/profile/:section` | Profile Section | Direct profile-section route | Personal, location, career or education |
 | `/dashboard/settings` | Account Settings | Password, notification and privacy demo | No credential changes or persistence |
+| `/dashboard/skills` | My Skills | Professional skill CRUD demo | React state only |
+| `/dashboard/services` | Services Offered | Professional service CRUD demo | React state only |
+| `/dashboard/businesses` | My Business | Multiple dummy business profiles | React state only |
+| `/dashboard/opportunities` | Opportunities Needed | Support request CRUD demo | React state only |
+| `/dashboard/mentorship` | Mentorship | Offered/needed preferences | React state only |
+| `/dashboard/community` | Community Support | Community contribution CRUD demo | React state only |
 | `*` | Fallback | Unmatched route handler (`Page Not Found`) | Temporary `PlaceholderPage` |
 
 ### Additional Routes Observed on Reference (Not Yet Registered)
@@ -92,4 +98,5 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Milestone 06:** Login and registration pages are implemented with frontend-only validation.
 - **Milestone 07:** Registration enhancement and onboarding preview are implemented.
 - **Milestone 08:** Member dashboard, profile editing, photo preview, privacy preferences and account settings are implemented with React state only.
-- **Next Milestone:** None authorized until Milestone 08 is reviewed. Backend authentication, account creation, real profile persistence and password recovery require separate scope and explicit approval.
+- **Milestone 09:** Skills, services, businesses, support requests, mentorship and community contributions are implemented with React state only.
+- **Next Milestone:** None authorized until Milestone 09 is reviewed. Backend authentication, account creation, real profile persistence, directory visibility enforcement and password recovery require separate scope and explicit approval.
