@@ -44,4 +44,3 @@ export const PROFILE_SECTIONS = [
     fields: ['institution', 'course', 'qualification'],
   },
 ];
-

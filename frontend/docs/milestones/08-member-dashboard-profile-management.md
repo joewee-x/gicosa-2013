@@ -4,7 +4,7 @@
 
 - **Implementation:** Implemented and browser-verified; awaiting user review.
 - **Scope:** Frontend-only member dashboard, profile editing, privacy preferences and account-settings demonstrations.
-- **Git commit:** To be recorded after the implementation commit.
+- **Git commit:** `3a50812` (full: `3a50812d4902d96525f6ca02fb67c15103257e89`)
 
 ## Objectives
 
@@ -195,8 +195,7 @@ This milestone introduced no backend, database, API endpoint, real authenticatio
 
 ## Git Commit
 
-- Implementation commit hash: pending until the Milestone 08 implementation commit is confirmed.
-- Final documentation follow-up hash: to be recorded after commit.
+- Implementation commit hash: `3a50812d4902d96525f6ca02fb67c15103257e89`
 
 ## Current Project Status
 

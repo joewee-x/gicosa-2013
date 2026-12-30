@@ -335,7 +335,7 @@ Enhance `/register` for full name, optional nickname, WhatsApp, email, city/town
 - **Milestone Number:** 08
 - **Title:** Member Dashboard and Profile Management
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit; record the actual commit hash after local commit creation.
+- **Git Commit:** `3a50812` (full: `3a50812d4902d96525f6ca02fb67c15103257e89`)
 - **Detailed Record:** [docs/milestones/08-member-dashboard-profile-management.md](./milestones/08-member-dashboard-profile-management.md)
 
 ### Objective & Scope
