@@ -250,4 +250,4 @@ Do not begin Milestone 14 without explicit user approval.
 
 ## 18. Actual Git Commit Hash
 
-- **Milestone 13 commit:** Pending commit (recorded immediately after local commit via follow-up hash-record commit).
+- **Milestone 13 commit:** `feat(frontend): implement events and announcements management` — `8efd4a5` (full: `8efd4a516368797ce1db2991ee3973f4837c375a`).

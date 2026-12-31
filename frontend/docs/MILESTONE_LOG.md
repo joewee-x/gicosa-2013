@@ -517,7 +517,7 @@ Do not begin Milestone 13 until the user reviews and explicitly approves Milesto
 - **Milestone Number:** 13
 - **Title:** Events and Announcements Management
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending commit
+- **Git Commit:** `8efd4a5` (full: `8efd4a516368797ce1db2991ee3973f4837c375a`)
 - **Detailed Record:** [docs/milestones/13-events-and-announcements-management.md](./milestones/13-events-and-announcements-management.md)
 
 ### Objective & Scope

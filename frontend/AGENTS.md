@@ -51,7 +51,7 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 10:** Member directory and discovery — **IMPLEMENTED; awaiting user review** (`230b1d3`).
 - **Milestone 11:** Admin dashboard and role architecture — **IMPLEMENTED; awaiting user review**.
 - **Milestone 12 (`400d45b`):** Admin Members Management & Profile Review — **IMPLEMENTED; awaiting user review**.
-- **Milestone 13:** Events and Announcements Management — **IMPLEMENTED; awaiting user review**.
+- **Milestone 13 (`8efd4a5`):** Events and Announcements Management — **IMPLEMENTED; awaiting user review**.
 - **Next milestone:** Do not begin Milestone 14 until Milestone 13 is reviewed and explicitly approved.
 
 ## 4. Documentation Map
