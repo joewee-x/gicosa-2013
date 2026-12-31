@@ -437,6 +437,44 @@ Create a frontend-only member directory in the member dashboard using clearly id
 ### Next Milestone
 Do not begin Milestone 11 until the user reviews and explicitly approves Milestone 10.
 
+---
+
+## Milestone 11 — Admin Dashboard and Role Architecture
+
+- **Milestone Number:** 11
+- **Title:** Admin Dashboard and Role Architecture
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending commit
+- **Detailed Record:** [docs/milestones/11-admin-dashboard-and-role-architecture.md](./milestones/11-admin-dashboard-and-role-architecture.md)
+
+### Objective & Scope
+Implement the permanent three-role frontend architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), reusable role-aware route guards, shared member-dashboard integration for every role, a separate responsive administrator portal (`/admin`), Administrator Overview, future module placeholders, and `SUPER_ADMIN`-only Super Admin Management.
+
+### Summary of Completed Work
+- Added `src/data/roles.js` and `src/utils/roleAccess.js` with fail-closed role checking and promotion/revocation policy helpers.
+- Extended `MemberProfileContext` with `currentRole` (default `MEMBER`), `setDemoRole`, `adminUsers`, `adminActivity`, `promoteMemberToAdmin`, and `revokeAdminRole`.
+- Added reusable `RoleGuard.jsx`, `DemoRoleSwitcher.jsx` (clearly labelled testing-only control), and `AccessDeniedPage.jsx`.
+- Updated `DashboardLayout.jsx` so every role keeps access to `/dashboard` using the same profile identity; `ADMIN` and `SUPER_ADMIN` receive an additional **Administration → Admin Dashboard** entry in desktop and mobile navigation, while `MEMBER` does not.
+- Built `AdminLayout.jsx` with a dark-green responsive sidebar, mobile drawer, header notification preview popover, shared administrator profile area, and prominent **Back to Member Dashboard** links.
+- Built `AdminOverviewPage.jsx` with clearly labelled fictional sample data, 5 stat cards, dependency-free membership overview bars, recent registrations, live activity feed, quick actions, and notifications preview.
+- Built `SuperAdminManagementPage.jsx` (`SUPER_ADMIN` only) with search/filter, protected `SUPER_ADMIN` account, accessible promotion/revocation confirmation modal, temporary-demo notice, and live feedback.
+- Built `AdminSectionPlaceholderPage.jsx` for future `/admin/members`, `/admin/events`, `/admin/announcements`, `/admin/communications`, `/admin/reports`, and `/admin/settings` modules.
+- Recorded permanent role and initial `SUPER_ADMIN` seeding architectural decisions in `docs/DECISIONS.md` (`ADR-022`, `ADR-023`).
+
+### Testing & Build Results
+- Role-access Node assertions: **PASSED (`ALL_ROLE_ACCESS_ASSERTIONS_PASSED`)**.
+- `npm run build` (final after mobile header fix): **PASSED** — Vite `8.4.6`, `dist/index.html 1.15 kB`, CSS `63.76 kB`, JS `496.50 kB`, built in `793ms`.
+- Browser verification (`http://localhost:5173/`): **PASSED** for `MEMBER`, `ADMIN`, and `SUPER_ADMIN` access flows, notification popover Escape dismissal, temporary promote/revoke modal workflows + live activity updates, desktop/tablet/mobile (`1440×900`, `768×1024`, `390×844`) layout and overflow checks (including re-check after compact mobile `DemoRoleSwitcher` polish), and direct-load regression checks on `/`, `/members`, `/login`, `/register`, and `/dashboard/directory`. Zero console errors, page errors, broken images, or failed requests.
+
+### Known Limitations
+- All roles, user records, statistics, notifications, and activity entries are frontend-only mock state and reset on reload.
+- Client-side role checks are demonstrations only; real RBAC must be enforced server-side.
+- `DemoRoleSwitcher` is a testing control only and must be removed/replaced before production.
+- No automated test runner, ESLint, or Prettier is configured.
+
+### Next Milestone
+Do not begin Milestone 12 until the user reviews and explicitly approves Milestone 11.
+
 ## Future Work (Not Authorized)
 
-Milestone 11 and later work require explicit Milestone 10 approval and separate scoping. Backend authentication, detailed profile persistence, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.
+Milestone 12 and later work require explicit Milestone 11 approval and separate scoping. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/role storage, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.

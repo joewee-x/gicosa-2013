@@ -45,6 +45,17 @@ index.html
                                 │           ├── `/dashboard/community` → CommunitySupportPage
                                 │           └── `/dashboard/directory` → MemberDirectoryPage
                                 │                 └── `/dashboard/directory/:memberId` → generic unavailable state
+                                ├── RoleGuard (ADMIN, SUPER_ADMIN)
+                                │     └── AdminLayout
+                                │           ├── `/admin` → AdminOverviewPage
+                                │           ├── `/admin/members` → AdminSectionPlaceholderPage
+                                │           ├── `/admin/events` → AdminSectionPlaceholderPage
+                                │           ├── `/admin/announcements` → AdminSectionPlaceholderPage
+                                │           ├── `/admin/communications` → AdminSectionPlaceholderPage
+                                │           ├── `/admin/reports` → AdminSectionPlaceholderPage
+                                │           ├── `/admin/settings` → AdminSectionPlaceholderPage
+                                │           └── RoleGuard (SUPER_ADMIN, embedded)
+                                │                 └── `/admin/super-admin` → SuperAdminManagementPage
                                 └── Fallback "*" route
                                       └── PlaceholderPage (isNotFound=true)
 ```
@@ -69,12 +80,15 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   └── images/.gitkeep        # Reserved for local images
     ├── components/
     │   ├── common/                # Cloudinary image and reusable inner-page blocks
-    │   ├── auth/                  # Shared auth form card and accessible field
-    │   ├── layout/                # MainLayout, AuthLayout, Footer
+    │   ├── auth/                  # AuthPageCard, AuthField, RoleGuard, DemoRoleSwitcher
+    │   ├── layout/                # MainLayout, AuthLayout, DashboardLayout, AdminLayout, Footer
+    │   ├── member/                # MemberProfileContext (shared profile, modules, demo role state)
     │   ├── home/                  # Homepage-only sections
     │   └── navigation/            # Navbar, BrandLink
     ├── data/
-    │   ├── routes.js              # Route metadata
+    │   ├── routes.js              # Route metadata (public, auth, dashboard, admin)
+    │   ├── roles.js               # Role constants, metadata, demo switcher flag
+    │   ├── adminDashboard.js      # Fictional admin stats, activity, notifications, demo users
     │   ├── navigation.js          # Primary and footer navigation data
     │   ├── memberDirectory.js     # Fictional member directory dataset
     │   ├── innerPages.js          # Replaceable copy and pending states for inner pages
@@ -83,12 +97,13 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   └── siteConfig.js          # Site identity, footer copy, fallback copy
     ├── hooks/
     │   └── useDocumentTitle.js    # Shared page-title hook
-    ├── pages/                     # Public/auth/member screens, including MemberDirectoryPage
+    ├── pages/                     # Public/auth/member screens + AccessDeniedPage + pages/admin/
     ├── styles/
     │   ├── .gitkeep
     │   └── tokens.css             # Tailwind v4 @theme static tokens + :root vars
     ├── utils/
-    │   └── memberDirectoryPrivacy.js # Safe allowlisted directory projection
+    │   ├── memberDirectoryPrivacy.js # Safe allowlisted directory projection
+    │   └── roleAccess.js             # Fail-closed RBAC & mutation policy helpers
     ├── App.jsx                    # Route table
     ├── main.jsx                   # React root + BrowserRouter + global CSS import
     └── index.css                  # Tailwind import, @layer base, @layer components

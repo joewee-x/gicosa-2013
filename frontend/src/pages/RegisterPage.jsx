@@ -124,7 +124,8 @@ function RegisterPage() {
               <p className="font-bold text-brand-dark-green">Simulated registration complete</p>
               <p className="mt-1 text-sm leading-relaxed text-brand-muted">
                 No real account has been created. Your details were not sent or saved, and the
-                password fields have been cleared.
+                password fields have been cleared. All new registrations receive the standard{' '}
+                <strong className="text-brand-text">MEMBER</strong> role by default.
               </p>
             </div>
           </div>

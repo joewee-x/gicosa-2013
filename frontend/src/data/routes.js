@@ -21,4 +21,12 @@ export const APP_ROUTES = [
   { path: '/dashboard/mentorship', label: 'Mentorship', title: 'Mentorship' },
   { path: '/dashboard/community', label: 'Community Support', title: 'Community Support' },
   { path: '/dashboard/directory', label: 'Member Directory', title: 'Member Directory' },
+  { path: '/admin', label: 'Admin Dashboard', title: 'Admin Dashboard Overview' },
+  { path: '/admin/members', label: 'Members', title: 'Members Management' },
+  { path: '/admin/events', label: 'Events', title: 'Events Management' },
+  { path: '/admin/announcements', label: 'Announcements', title: 'Announcements' },
+  { path: '/admin/communications', label: 'Communications', title: 'Communications' },
+  { path: '/admin/reports', label: 'Reports', title: 'Reports & Insights' },
+  { path: '/admin/settings', label: 'Settings', title: 'Admin Settings' },
+  { path: '/admin/super-admin', label: 'Super Admin Management', title: 'Super Admin Management' },
 ];

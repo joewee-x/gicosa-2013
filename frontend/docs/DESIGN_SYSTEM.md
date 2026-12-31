@@ -199,3 +199,7 @@ Homepage copy is centralized in `src/data/home.js`. Official association-specifi
 ## 11. Member Directory
 
 The dashboard directory uses white bordered cards, light-green initials avatars, small pale-yellow demo labels, and compact filter controls consistent with the existing dashboard. Search and six native selects are keyboard-accessible with visible green focus rings; the view switch announces its pressed state. The member preview uses a responsive, scrollable overlay with a labelled dialog, Escape dismissal, focus return and a mobile bottom-sheet treatment. Private records are not represented by hidden cards. Empty states use concise guidance and a clear-all action. No new palette, font, image dependency or global token was introduced.
+
+## 12. Administrator Portal and Role Badges
+
+The `/admin` portal reuses the existing GICOSA institutional tokens with a distinct deep forest-green sidebar (`bg-brand-dark-green`) and golden-yellow active navigation state (`bg-brand-yellow text-brand-black`) to visually distinguish administration from the white-sidebar member dashboard while keeping both portals unmistakably GICOSA. Role badges map consistently across portals: `MEMBER` (neutral bordered pill), `ADMIN` (light-green pill with dark-green text), and `SUPER_ADMIN` (pale-yellow/yellow pill with black text). Sample/demo data warnings use `bg-brand-pale-yellow` with black text. Data tables automatically swap to stacked cards below `md`. No new colors, fonts, shadows, or chart/UI dependencies were introduced.

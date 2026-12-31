@@ -46,6 +46,14 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/dashboard/mentorship` | Mentorship | Offered/needed preferences | React state only |
 | `/dashboard/community` | Community Support | Community contribution CRUD demo | React state only |
 | `/dashboard/directory` | Member Directory | Fictional member search, filters, privacy-aware previews | React state and static demo data only |
+| `/admin` | Admin Dashboard | Role-aware administrator portal overview | Implemented in Milestone 11; sample data only (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/members` | Members | Future member roster administration | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/events` | Events | Future event management | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/announcements` | Announcements | Future announcements management | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/communications` | Communications | Future broadcast & outreach tools | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/reports` | Reports | Future reporting & insights | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/settings` | Settings | Future admin settings | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/super-admin` | Super Admin Management | Temporary demo `ADMIN` promotion/revocation | Implemented in Milestone 11 (`SUPER_ADMIN` only) |
 | `*` | Fallback | Unmatched route handler (`Page Not Found`) | Temporary `PlaceholderPage` |
 
 ### Additional Routes Observed on Reference (Not Yet Registered)
@@ -102,7 +110,8 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Milestone 08:** Member dashboard, profile editing, photo preview, privacy preferences and account settings are implemented with React state only.
 - **Milestone 09:** Skills, services, businesses, support requests, mentorship and community contributions are implemented with React state only.
 - **Milestone 10:** Member directory and discovery is implemented with static fictional records and client-side privacy filtering; awaiting user review, with real access control deferred.
-- **Next Milestone:** Do not begin Milestone 11 until Milestone 10 is reviewed and explicitly approved. Backend authentication, account creation, real profile persistence and password recovery remain outside the frontend milestone scope.
+- **Milestone 11:** Admin dashboard, three-role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), reusable `RoleGuard`, shared member-dashboard integration, and `SUPER_ADMIN`-only Super Admin Management are implemented with mock data and React state; awaiting user review.
+- **Next Milestone:** Do not begin Milestone 12 until Milestone 11 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seeding, account creation, real profile persistence and password recovery remain outside the frontend milestone scope.
 
 ## 9. Member Directory Knowledge Transfer
 

@@ -23,6 +23,12 @@ import { MemberProfileProvider } from './components/member/MemberProfileContext.
 import ProfessionalModulesPage from './pages/ProfessionalModulesPage.jsx';
 import { OpportunitiesPage, MentorshipPage, CommunitySupportPage } from './pages/CommunitySupportPage.jsx';
 import MemberDirectoryPage, { DirectoryProfileUnavailablePage } from './pages/MemberDirectoryPage.jsx';
+import RoleGuard from './components/auth/RoleGuard.jsx';
+import AdminLayout from './components/layout/AdminLayout.jsx';
+import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx';
+import SuperAdminManagementPage from './pages/admin/SuperAdminManagementPage.jsx';
+import AdminSectionPlaceholderPage from './pages/admin/AdminSectionPlaceholderPage.jsx';
+import { ADMIN_PORTAL_ALLOWED_ROLES, SUPER_ADMIN_ALLOWED_ROLES } from './data/roles.js';
 
 const PUBLIC_PAGE_COMPONENTS = {
   '/about': AboutPage,
@@ -55,7 +61,8 @@ function App() {
             route.path !== '/' &&
             route.path !== '/login' &&
             route.path !== '/register' &&
-            !route.path.startsWith('/dashboard')
+            !route.path.startsWith('/dashboard') &&
+            !route.path.startsWith('/admin')
         ).map((route) => {
           const Page = PUBLIC_PAGE_COMPONENTS[route.path];
           return (
@@ -94,6 +101,44 @@ function App() {
         <Route path="/dashboard/community" element={<CommunitySupportPage />} />
         <Route path="/dashboard/directory" element={<MemberDirectoryPage />} />
         <Route path="/dashboard/directory/:memberId" element={<DirectoryProfileUnavailablePage />} />
+      </Route>
+
+      <Route
+        path="/admin"
+        element={
+          <RoleGuard
+            allowedRoles={ADMIN_PORTAL_ALLOWED_ROLES}
+            title="Administrator Portal Restricted"
+            description="Only authorized GICOSA administrators (ADMIN or SUPER_ADMIN) can access the administrator portal."
+            backTo="/dashboard"
+            backLabel="Back to Member Dashboard"
+          >
+            <AdminLayout />
+          </RoleGuard>
+        }
+      >
+        <Route index element={<AdminOverviewPage />} />
+        <Route path="members" element={<AdminSectionPlaceholderPage sectionKey="members" />} />
+        <Route path="events" element={<AdminSectionPlaceholderPage sectionKey="events" />} />
+        <Route path="announcements" element={<AdminSectionPlaceholderPage sectionKey="announcements" />} />
+        <Route path="communications" element={<AdminSectionPlaceholderPage sectionKey="communications" />} />
+        <Route path="reports" element={<AdminSectionPlaceholderPage sectionKey="reports" />} />
+        <Route path="settings" element={<AdminSectionPlaceholderPage sectionKey="settings" />} />
+        <Route
+          path="super-admin"
+          element={
+            <RoleGuard
+              allowedRoles={SUPER_ADMIN_ALLOWED_ROLES}
+              embedded
+              title="Super Admin Access Required"
+              description="Only the SUPER_ADMIN may access Super Admin Management or appoint and revoke ADMIN roles."
+              backTo="/admin"
+              backLabel="Back to Admin Overview"
+            >
+              <SuperAdminManagementPage />
+            </RoleGuard>
+          }
+        />
       </Route>
 
       <Route

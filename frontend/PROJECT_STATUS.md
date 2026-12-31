@@ -11,7 +11,7 @@
 
 ## Current Phase
 
-**Milestone 10 Implemented — Awaiting Review**
+**Milestone 11 Implemented — Awaiting Review**
 
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
@@ -42,21 +42,26 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 08** | Member Dashboard and Profile Management | **IMPLEMENTED — awaiting review** | `3a50812` |
 | **MILESTONE 09** | Skills, Services and Community Support | **IMPLEMENTED — awaiting review** | `763b788` |
 | **MILESTONE 10** | Member Directory and Discovery | **IMPLEMENTED — awaiting user review** | `230b1d3` |
+| **MILESTONE 11** | Admin Dashboard and Role Architecture | **IMPLEMENTED — awaiting user review** | Pending commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 10 — Member Directory and Discovery** — implemented and browser-verified; awaiting user review.
+**Milestone 11 — Admin Dashboard and Role Architecture** — implemented and browser-verified; awaiting user review.
 
-Milestone 10 adds a privacy-filtered fictional member directory at `/dashboard/directory`, combining search, six filters, grid/list display, pagination, and profile previews with the existing shared profile visibility choice. See [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md).
+Milestone 11 introduces the permanent three-role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), reusable `RoleGuard`, shared member-dashboard integration with a separate dark-green administrator portal (`/admin`), Administrator Overview with clearly labelled sample figures, placeholder modules for future admin sections, and `SUPER_ADMIN`-only Super Admin Management with temporary role promotion/revocation. See [docs/milestones/11-admin-dashboard-and-role-architecture.md](./docs/milestones/11-admin-dashboard-and-role-architecture.md).
 
 ## Pending Milestones
 
-Milestone 10 is implemented and awaiting review. Do not start Milestone 11 until Milestone 10 is reviewed and explicitly approved. Backend authentication, real profile persistence, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
+Milestone 11 is implemented and awaiting review. Do not start Milestone 12 until Milestone 11 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seed script, real profile persistence, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
 
 ## Last Verified Code State
 
 - Milestone 09 skills/services/community build and browser verification are recorded in [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md).
+- Milestone 11 admin dashboard, role architecture, and Super Admin Management verification are recorded in [docs/milestones/11-admin-dashboard-and-role-architecture.md](./docs/milestones/11-admin-dashboard-and-role-architecture.md).
+- Milestone 11 role-access Node assertions: **passed** (`ALL_ROLE_ACCESS_ASSERTIONS_PASSED`).
+- Milestone 11 production build (after mobile header fix): `npm run build` **passed** — Vite 8.4.6, `dist/index.html 1.15 kB`, CSS `63.76 kB`, JavaScript `496.50 kB`; built in `793 ms`.
+- Milestone 11 browser verification: `MEMBER` denial on `/admin`, `ADMIN` overview/popover/placeholder/`/admin/super-admin` denial, `SUPER_ADMIN` promote/revoke confirmation modals + activity feed updates, desktop/tablet/mobile (`1440×900`, `768×1024`, `390×844`) responsive checks, mobile header spacing re-check, and direct-load regression checks passed with zero console errors, page errors, broken images, or failed requests.
 - Milestone 10 directory build and browser verification are recorded in [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md).
 - Milestone 10 production build: `npm run build` **passed** — Vite 8.4.6, `dist/index.html 1.15 kB`, CSS `52.41 kB`, JavaScript `430.79 kB`; built in `1.55 s`.
 - Milestone 10 browser checks: directory search and all six filters, combined filtering, clear/no-results states, grid/list and load-more, privacy previews and settings integration passed; desktop/tablet/mobile layouts had no horizontal overflow. Existing dashboard, login, home and public member route passed direct-load checks; no broken images, console errors, page errors or failed requests were observed.
@@ -122,6 +127,6 @@ Milestone 10 is implemented and awaiting review. Do not start Milestone 11 until
 
 ## Immediate Next Action
 
-Review and approve Milestone 10 before starting Milestone 11. Do not push, deploy, or introduce backend authentication or real profile persistence.
+Review and approve Milestone 11 before starting Milestone 12. Do not push, deploy, or introduce backend authentication or real role/profile persistence.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

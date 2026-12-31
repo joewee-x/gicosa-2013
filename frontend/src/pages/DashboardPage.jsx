@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../components/member/MemberProfileContext.jsx';
 import { calculateProfileCompletion } from '../utils/profileCompletion.js';
+import { getRoleShortLabel } from '../utils/roleAccess.js';
 
 const QUICK_ACCESS = [
   { title: 'My profile', description: 'View and edit member information', to: '/dashboard/profile', icon: UserRound },
@@ -43,7 +44,7 @@ function initialsFor(name) {
 function DashboardPage() {
   useDocumentTitle('Member Dashboard');
   const {
-    profile, skills, services, businesses, supportRequests, mentorship,
+    profile, currentRole, skills, services, businesses, supportRequests, mentorship,
   } = useMemberProfile();
   const completion = calculateProfileCompletion(profile);
 
@@ -164,7 +165,7 @@ function DashboardPage() {
 
       <section className="grid gap-4 md:grid-cols-3" aria-label="Membership overview">
         {[
-          { label: 'Membership status', value: 'Demo member', detail: 'Not a verified approval', icon: ShieldCheck },
+          { label: 'Membership status', value: `Demo (${getRoleShortLabel(currentRole)})`, detail: 'Not a verified approval', icon: ShieldCheck },
           { label: 'Profile status', value: `${completion.percentage}% complete`, detail: 'Updated in this demo', icon: UserRound },
           { label: 'Directory option', value: profile.visibility === 'private' ? 'Private' : profile.visibility === 'extended' ? 'Extended' : 'Basic', detail: 'Simulated preference', icon: UsersRound },
         ].map(({ label, value, detail, icon: Icon }) => (

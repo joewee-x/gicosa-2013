@@ -1,10 +1,16 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { INITIAL_MEMBER_PROFILE } from '../../data/memberProfile.js';
+import { DEFAULT_REGISTRATION_ROLE, ROLES } from '../../data/roles.js';
+import { INITIAL_ADMIN_ACTIVITY, INITIAL_ADMIN_DEMO_USERS } from '../../data/adminDashboard.js';
+import { canPromoteToAdmin, canRevokeAdmin, normalizeRole } from '../../utils/roleAccess.js';
 
 const MemberProfileContext = createContext(null);
 
 export function MemberProfileProvider({ children }) {
   const [profile, setProfile] = useState(INITIAL_MEMBER_PROFILE);
+  const [currentRole, setCurrentRole] = useState(DEFAULT_REGISTRATION_ROLE);
+  const [adminUsers, setAdminUsers] = useState(INITIAL_ADMIN_DEMO_USERS);
+  const [adminActivity, setAdminActivity] = useState(INITIAL_ADMIN_ACTIVITY);
   const [notifications, setNotifications] = useState({
     opportunities: true,
     communityUpdates: true,
@@ -35,14 +41,131 @@ export function MemberProfileProvider({ children }) {
     { id: 'community-demo-1', area: 'Mentorship', description: 'Available to review CVs and discuss career direction.', availability: 'Available', demo: true },
   ]);
 
+  const setDemoRole = useCallback((nextRole) => {
+    const valid = normalizeRole(nextRole);
+    if (!valid) return;
+    setCurrentRole(valid);
+  }, []);
+
+  const promoteMemberToAdmin = useCallback(
+    (userId) => {
+      const target = adminUsers.find((user) => user.id === userId);
+      if (!target) {
+        return { ok: false, message: 'Demo user account was not found.' };
+      }
+      if (!canPromoteToAdmin(currentRole, target)) {
+        return {
+          ok: false,
+          message: 'Only SUPER_ADMIN may promote an eligible MEMBER to ADMIN.',
+        };
+      }
+      setAdminUsers((current) =>
+        current.map((user) =>
+          user.id === userId ? { ...user, role: ROLES.ADMIN } : user,
+        ),
+      );
+      setAdminActivity((current) => [
+        {
+          id: `act-role-${Date.now()}`,
+          category: 'role',
+          title: 'Admin role granted (temporary demo)',
+          description: `${target.fullName} was promoted from MEMBER to ADMIN in frontend state.`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+      return {
+        ok: true,
+        message: `${target.fullName} was temporarily promoted to ADMIN for this demonstration.`,
+      };
+    },
+    [adminUsers, currentRole],
+  );
+
+  const revokeAdminRole = useCallback(
+    (userId) => {
+      const target = adminUsers.find((user) => user.id === userId);
+      if (!target) {
+        return { ok: false, message: 'Demo user account was not found.' };
+      }
+      if (target.isProtectedSuperAdmin || target.role === ROLES.SUPER_ADMIN) {
+        return {
+          ok: false,
+          message: 'The SUPER_ADMIN account is protected and cannot be revoked or demoted.',
+        };
+      }
+      if (!canRevokeAdmin(currentRole, target)) {
+        return {
+          ok: false,
+          message: 'Only SUPER_ADMIN may revoke an ADMIN role.',
+        };
+      }
+      setAdminUsers((current) =>
+        current.map((user) =>
+          user.id === userId ? { ...user, role: ROLES.MEMBER } : user,
+        ),
+      );
+      setAdminActivity((current) => [
+        {
+          id: `act-role-${Date.now()}`,
+          category: 'role',
+          title: 'Admin role revoked (temporary demo)',
+          description: `${target.fullName} was returned from ADMIN to MEMBER in frontend state.`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+      return {
+        ok: true,
+        message: `${target.fullName} had their ADMIN role temporarily revoked for this demonstration.`,
+      };
+    },
+    [adminUsers, currentRole],
+  );
+
   const value = useMemo(
     () => ({
-      profile, setProfile, notifications, setNotifications,
-      skills, setSkills, services, setServices, businesses, setBusinesses,
-      supportRequests, setSupportRequests, mentorship, setMentorship,
-      communitySupport, setCommunitySupport,
+      profile,
+      setProfile,
+      currentRole,
+      setDemoRole,
+      adminUsers,
+      adminActivity,
+      promoteMemberToAdmin,
+      revokeAdminRole,
+      notifications,
+      setNotifications,
+      skills,
+      setSkills,
+      services,
+      setServices,
+      businesses,
+      setBusinesses,
+      supportRequests,
+      setSupportRequests,
+      mentorship,
+      setMentorship,
+      communitySupport,
+      setCommunitySupport,
     }),
-    [profile, notifications, skills, services, businesses, supportRequests, mentorship, communitySupport],
+    [
+      profile,
+      currentRole,
+      setDemoRole,
+      adminUsers,
+      adminActivity,
+      promoteMemberToAdmin,
+      revokeAdminRole,
+      notifications,
+      skills,
+      services,
+      businesses,
+      supportRequests,
+      mentorship,
+      communitySupport,
+    ],
   );
 
   return (
