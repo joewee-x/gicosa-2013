@@ -173,4 +173,4 @@ Do not begin Milestone 12 without explicit user approval.
 
 ## 16. Actual Git Commit Hash
 
-Pending commit — will be recorded immediately after creating the local Milestone 11 commit.
+- **Milestone 11 commit:** `feat(frontend): implement admin dashboard and role architecture` — `7faf7af` (full: `7faf7afd423ed1a5df59d0870896d5518cb4caa1`).

@@ -444,7 +444,7 @@ Do not begin Milestone 11 until the user reviews and explicitly approves Milesto
 - **Milestone Number:** 11
 - **Title:** Admin Dashboard and Role Architecture
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending commit
+- **Git Commit:** `7faf7af` (full: `7faf7afd423ed1a5df59d0870896d5518cb4caa1`)
 - **Detailed Record:** [docs/milestones/11-admin-dashboard-and-role-architecture.md](./milestones/11-admin-dashboard-and-role-architecture.md)
 
 ### Objective & Scope
