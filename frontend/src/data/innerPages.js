@@ -60,20 +60,32 @@ export const INNER_PAGE_COPY = {
     emptyDescription:
       'No albums or photographs are available yet. Images will be added through the project’s centralized image library.',
   },
-  news: {
-    documentTitle: 'News & Articles',
-    eyebrow: 'News & Updates',
-    title: 'GICOSA news',
+  events: {
+    documentTitle: 'Events',
+    eyebrow: 'Events & Gatherings',
+    title: 'GICOSA Events',
     description:
-      'Official announcements and articles will appear here after their content and publication details are confirmed.',
-    sectionTitle: 'Latest updates',
-    sectionDescription:
-      'Search will be enabled when approved articles are available.',
-    searchLabel: 'Search news and articles',
-    searchPlaceholder: 'News articles are not yet available',
-    emptyTitle: 'No articles have been published',
-    emptyDescription:
-      'GICOSA news, headlines, and publication dates will be added after they are supplied and approved.',
+      'Explore upcoming gatherings, past activities, and featured association events from the shared GICOSA schedule.',
+    dataNoticeTitle: 'Shared event schedule — fictional demo records never shown publicly',
+    dataNoticeDescription:
+      'This page reads the same live event records as the homepage, member portal, and Admin Events Management. Only events authored and published by authorized administrators appear here; unpublished drafts and the fictional demonstration records used for internal portal testing are strictly excluded, and no GICOSA dates, venues, or photographs have been invented.',
+    upcomingEyebrow: 'Schedule',
+    upcomingTitle: 'Upcoming Events',
+    upcomingDescription:
+      'Published upcoming gatherings ordered by date, soonest first. Select any card to view full event information.',
+    pastEyebrow: 'Archive',
+    pastTitle: 'Past Events',
+    pastDescription:
+      'Completed gatherings and events whose scheduled end time has passed, kept separate from upcoming activities.',
+    featuredEyebrow: 'Featured Event',
+    featuredDescription:
+      'GICOSA Hangout receives top public prominence here whenever an upcoming published Hangout with complete verified details exists.',
+    emptyUpcomingTitle: 'No upcoming events published yet',
+    emptyUpcomingDescription:
+      'Official upcoming event details will appear here once verified dates, times, and venues are supplied and published by an administrator. Draft events are never shown in their place.',
+    emptyPastTitle: 'No past or completed events to show',
+    emptyPastDescription:
+      'Completed gatherings will be listed here once events are marked completed or their scheduled end time has passed.',
   },
   impact: {
     documentTitle: 'Impact',

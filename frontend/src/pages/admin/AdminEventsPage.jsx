@@ -143,7 +143,7 @@ function AdminEventsPage() {
           event.status === EVENT_STATUSES.COMPLETED
             ? 'Re-publish Completed Event?'
             : 'Publish Event?',
-        description: `Publish "${event.title}" so it becomes immediately visible in the member portal Events section?`,
+        description: `Publish "${event.title}" so it becomes immediately visible on the public Events page, homepage, and member portal Events section?`,
         confirmLabel: 'Confirm Publish',
         tone: 'primary',
       };
@@ -151,14 +151,14 @@ function AdminEventsPage() {
     if (nextStatus === EVENT_STATUSES.DRAFT) {
       return {
         title: 'Unpublish Event?',
-        description: `Move "${event.title}" back to Draft status? It will be hidden immediately from all member-facing pages.`,
+        description: `Move "${event.title}" back to Draft status? It will be hidden immediately from public and member-facing pages.`,
         confirmLabel: 'Confirm Unpublish',
         tone: 'warning',
       };
     }
     return {
       title: 'Mark Event Completed?',
-      description: `Mark "${event.title}" as Completed? It will remain visible to members under Past / Completed Events.`,
+      description: `Mark "${event.title}" as Completed? It will move out of upcoming lists into Past Events for public visitors and members.`,
       confirmLabel: 'Mark Completed',
       tone: 'neutral',
     };
@@ -184,7 +184,7 @@ function AdminEventsPage() {
               Events Management
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-brand-muted">
-              Create, edit, publish, unpublish, complete, and remove draft demonstration events. Published changes appear immediately inside the member portal.
+              Create, edit, publish, unpublish, complete, and remove draft demonstration events. Published changes appear immediately on the public Events page (/events), the homepage Upcoming section, and the member portal.
             </p>
           </div>
           <button
@@ -212,7 +212,7 @@ function AdminEventsPage() {
             id: 'published',
             label: 'Published Events',
             value: stats.published,
-            detail: `${stats.upcoming} upcoming for members`,
+            detail: `${stats.upcoming} upcoming (public & member)`,
             icon: Globe,
             iconClass: 'bg-brand-light-green text-brand-green',
           },
@@ -228,7 +228,7 @@ function AdminEventsPage() {
             id: 'completed',
             label: 'Completed Events',
             value: stats.completed,
-            detail: 'Shown in member past list',
+            detail: 'Shown in past events lists',
             icon: CheckCircle2,
             iconClass: 'bg-brand-neutral text-brand-text',
           },

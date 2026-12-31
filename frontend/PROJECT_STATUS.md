@@ -11,7 +11,7 @@
 
 ## Current Phase
 
-**Milestone 14 Implemented — Awaiting Review**
+**Pre-Milestone 15 Public Events Improvement Complete — Awaiting Review (Milestone 15 pending)**
 
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
@@ -46,9 +46,12 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 12** | Admin Members Management & Profile Review | **IMPLEMENTED — awaiting user review** | `400d45b` |
 | **MILESTONE 13** | Events and Announcements Management | **IMPLEMENTED — awaiting user review** | `8efd4a5` |
 | **MILESTONE 14** | Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings | **IMPLEMENTED — awaiting user review** | `8acdb68` |
+| **PUBLIC EVENTS** | Public Events Page and Homepage Integration (pre-Milestone 15 improvement) | **COMPLETE — awaiting user review** | recorded below after the local commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
+
+**Pre-Milestone 15 improvement — Public Events Page and Homepage Integration — COMPLETE and verified; awaiting user review.** The public News & Articles page was replaced by a dedicated Events experience at `/events` (plus public `/events/:eventId` details), the homepage gained an upcoming-events section sharing the single `MemberProfileContext` events dataset, and `/news` redirects to `/events`. Fictional demonstration event records are excluded from every public surface (ADR-037); only events authored and published by authorized administrators appear publicly. No verified GICOSA Hangout record exists in the dataset, so its spotlight renders an explicit pending panel and no Hangout date, time, venue, description, or image was invented. Recovered in place from two interrupted prior agents with all staged work preserved. See [docs/milestones/public-events-page-and-homepage-integration.md](./docs/milestones/public-events-page-and-homepage-integration.md).
 
 **Milestone 14 — Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings** — implemented and verified (pure Node assertions, headless Chrome CDP functional suite, viewport/mobile CDP suite, and M11–M13 regression checks all passed); awaiting user review.
 
@@ -60,6 +63,7 @@ Milestone 14 is implemented and awaiting review (Milestones 06 and 08–14 also 
 
 ## Last Verified Code State
 
+- **Pre-Milestone 15 public Events improvement:** recovered from two interrupted prior agents with all staged work preserved, completed, and verified. Pure Node assertions (temp script outside the repo) passed (`ALL_PUBLIC_EVENTS_ASSERTIONS_PASSED`) for seed integrity, public draft/demo exclusion, admin-authored public event flow and ordering, fail-closed GICOSA Hangout verification gates, and unchanged member/admin helper statistics. Production build `npm --prefix frontend run build` passed: Vite `8.4.6`, built in `958 ms`, `dist/index.html` `1.15 kB`, CSS `72.34 kB` (`index-_mtmWBrJ.css`), JS `810.15 kB` (`index-DkUgMTxJ.js`), with only the pre-existing >500 kB chunk advisory. Built-bundle checks confirmed the public Events copy strings and removed the News & Articles navigation label. Live dev-server and headless-Chrome viewport sweeps were not executed in this session because the execution environment blocks starting servers; that verification gap is recorded honestly instead of being claimed as passed.
 - Milestone 14 recovery, implementation, and verification details are recorded in [docs/milestones/14-communications-reports-insights-admin-settings.md](./docs/milestones/14-communications-reports-insights-admin-settings.md). All test scripts and logs ran from outside the repository (`C:\Users\chind\AppData\Local\Temp\opencode\`); no test runner or package was added.
 - Milestone 14 pure Node assertions (`verify-m14-unit.mjs`): **PASSED (exit 0)** — `All 10 pure-module assertion groups passed.` (role guards, communication allowlist/validation, audience preview privacy, notification visibility guard, 4×5 preference shape, settings allowlist/validation/`isSafeHttpUrl`, RFC 4180 CSV escaping, derived report builders/PII-free columns, M11–M13 visibility helpers).
 - Milestone 14 production build: `npm --prefix frontend run build` **passed (exit 0)** on both runs:
@@ -134,6 +138,7 @@ Milestone 14 is implemented and awaiting review (Milestones 06 and 08–14 also 
   - Reusable suspend/reactivate confirmation modal with Escape/backdrop cancellation, body-scroll locking, and live `adminActivity` logging.
   - Administrator Overview statistics, membership bars, and recent registration links derived live from `adminMembers`, plus live event/announcement counts inside quick actions.
   - Connected Events and Announcements management (`/admin/events`, `/admin/announcements`) and member-facing views (`/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, `/dashboard/announcements/:announcementId`) backed by shared `MemberProfileContext` state with fictional demo data (`src/data/events.js`, `src/data/announcements.js`).
+  - Public Events experience (`/events`, `/events/:eventId`) and the homepage upcoming-events section share the same events state through `isEventVisibleToPublic` public helpers; drafts, past-schedule items, and fictional `isDemo` seed records never render publicly, while admin-authored published records do. `/news` redirects to `/events`.
   - Reusable `EventCoverImage` (wrapping `CloudinaryImage` with branded fallback and verified existing demo presets), `ContentBadges`, `ContentConfirmModal`, `AdminEventForm`, and `AdminAnnouncementForm`.
   - Milestone 14 Communications Centre (`/admin/communications`) with 5 live stat cards, composer (`AdminCommunicationForm`), preview/send-confirmation modal (`CommunicationPreviewModal`), inline details panel, search + status/category filters, `DRAFT`/`SCHEDULED`/`SENT`/`FAILED` lifecycle rules, and simulated-only delivery (`IN_APP` creates notifications; `EMAIL`/`WHATSAPP`/`SMS` simulate counts only).
   - Member Notification Centre (`/dashboard/notifications`) and Notification Preferences (`/dashboard/settings/notifications`) sharing `memberNotifications` and `notificationPreferences` inside `MemberProfileContext`, with single-source preference summary on `AccountSettingsPage`, live unread badge in `DashboardLayout`, and audience/status/sector filtering via `isNotificationVisibleToMember` + `getViewerSectors`.
@@ -154,12 +159,13 @@ Milestone 14 is implemented and awaiting review (Milestones 06 and 08–14 also 
 - Minor code audit notes: `src/styles/tokens.css` line 4 comment says `(@theme)` while line 10 uses `@theme static`; `"Inter Fallback"` `@font-face` override metrics are not declared; Tailwind v4 scans `.md` files unless `@source not` is added.
 - Reference inspection could not run JS `getComputedStyle()` / `document.fonts` inside the browser worker sandbox (values were read directly from the reference CSS bundle and DOM bounding boxes).
 - No ESLint, Prettier, or automated test runner is installed. Milestone 14 verification scripts were standalone Node and Chrome CDP scripts run from outside the repository and are not committed as an in-repo test suite.
+- Public upcoming/past event lists and the homepage events section intentionally show honest empty states until authorized administrators author and publish verified events; the GICOSA Hangout spotlight renders its pending panel because no verified Hangout record or details exist yet.
 - Milestone 14 limitations: communications, notifications, preferences, and settings live in memory only (reset on full reload); all email/SMS/WhatsApp delivery and scheduling execution are simulated (scheduled messages never auto-send); notification preference flags do not filter or suppress Notification Centre items; `registrationOpen`, default notify flags, `profileCompletionReminders`, and `defaultDirectoryVisibility` are informational policy flags only; `getViewerSectors` bridges employment-type vs industry-sector fields via `fullName` roster matching; client-side RBAC is not security; both `ADMIN` and `SUPER_ADMIN` can edit/reset Admin Settings (by M14 policy decision, ADR-031).
 - Pre-existing UI/code notes unchanged by M14: M11 `ADMIN_DEMO_STATS` (`148` etc.) and `ADMIN_DEMO_NOTIFICATIONS` sample bell items remain static labelled samples alongside live data; `/favicon.ico` returns 404; single JS chunk exceeds Vite's 500 kB warning threshold; several pre-existing pages (`/dashboard/directory` confirmed live, `MemberProfilePage`, `ProfessionalModulesPage`, `CommunitySupportPage`) pass `'| GICOSA'` into `useDocumentTitle` and render `| GICOSA | GICOSA` (`AccountSettingsPage` was fixed in M14); `DemoRoleSwitcher` remains a demo-only control.
 - Live Vercel serves an older homepage state; direct requests to the 11 registered non-root routes currently return HTTP 404. The current Vercel project settings and failed build logs require account access and have not been verified. The app is not ready for production release until Vercel targets `frontend/`, applies the SPA rewrite, and a successful production deployment is verified.
 
 ## Immediate Next Action
 
-Review and approve Milestone 14 before starting Milestone 15 (Milestones 06 and 08–13 are also still marked as awaiting review). Do not push, deploy, or introduce backend authentication, real persistence, or real email/SMS/WhatsApp delivery.
+Review and approve the completed pre-Milestone 15 public Events improvement and Milestone 14 (Milestones 06 and 08–13 are also still marked as awaiting review). Milestone 15 remains pending and must not start until explicitly approved; supply verified GICOSA Hangout details (date, times, venue, description, category, organizer, cover image) so it can be authored and published through Admin Events Management. Do not push, deploy, or introduce backend authentication, real persistence, or real email/SMS/WhatsApp delivery.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

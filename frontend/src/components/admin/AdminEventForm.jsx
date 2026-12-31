@@ -122,7 +122,7 @@ function AdminEventForm({ initialEvent = null, onSubmit, onCancel }) {
             {isEditing ? `Editing: ${initialEvent.title}` : 'Create Event'}
           </h2>
           <p className="mt-1 text-xs text-brand-muted">
-            Save as a draft (administrator-only) or publish immediately so it appears in the member portal. No backend storage or official GICOSA event records are created.
+            Save as a draft (administrator-only) or publish immediately so it appears on the public Events page (/events), the homepage Upcoming section, and the member portal. Fictional seed demo records stay internal to admin/member testing and are never shown publicly.
           </p>
         </div>
         <button
@@ -439,7 +439,7 @@ function AdminEventForm({ initialEvent = null, onSubmit, onCancel }) {
                     Mark as Featured Event
                   </span>
                   <span className="block text-xs text-brand-muted">
-                    Highlights this event at the top of the member Events page when published.
+                    Marks this event as Featured on public, homepage, and member event cards once it is published and visible outside the administrator portal.
                   </span>
                 </span>
               </label>

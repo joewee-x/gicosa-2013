@@ -33,6 +33,110 @@ export function classifyMemberEventTiming(event, referenceTime = Date.now()) {
   return 'UPCOMING';
 }
 
+/**
+ * Public visitors may only view member-visible events that are NOT fictional
+ * demonstration seed records (`isDemo: true`). Demo records remain available
+ * inside the admin/member portals for workflow testing, but never render on
+ * the public Events page, homepage section, or public detail routes.
+ */
+export function isEventVisibleToPublic(event) {
+  return isEventVisibleToMembers(event) && !event?.isDemo;
+}
+
+/**
+ * Identifies a GICOSA Hangout event by title so an upcoming, published Hangout
+ * receives featured prominence without fabricating a Hangout record.
+ */
+export function isGicosaHangoutEvent(event) {
+  if (!event || typeof event.title !== 'string') return false;
+  return /\bhangout\b/i.test(event.title);
+}
+
+/**
+ * Publicly visible upcoming events: strictly PUBLISHED (never DRAFT/COMPLETED),
+ * classified UPCOMING, ordered soonest first.
+ */
+export function getPublicUpcomingEvents(events = [], referenceTime = Date.now()) {
+  return (Array.isArray(events) ? events : [])
+    .filter(
+      (event) =>
+        isEventVisibleToPublic(event) &&
+        normalizeEventStatus(event.status) === EVENT_STATUSES.PUBLISHED &&
+        classifyMemberEventTiming(event, referenceTime) === 'UPCOMING',
+    )
+    .sort(
+      (a, b) =>
+        (Date.parse(a.startDateTime || '') || 0) -
+        (Date.parse(b.startDateTime || '') || 0),
+    );
+}
+
+/**
+ * Publicly visible past/completed events (COMPLETED status or published events
+ * whose scheduled end time has passed), ordered most recent first.
+ */
+export function getPublicPastEvents(events = [], referenceTime = Date.now()) {
+  return (Array.isArray(events) ? events : [])
+    .filter(
+      (event) =>
+        isEventVisibleToPublic(event) &&
+        classifyMemberEventTiming(event, referenceTime) === 'PAST',
+    )
+    .sort(
+      (a, b) =>
+        (Date.parse(b.startDateTime || '') || 0) -
+        (Date.parse(a.startDateTime || '') || 0),
+    );
+}
+
+/**
+ * Checks that essential event information is present and non-placeholder so a
+ * record is never spotlighted with missing, TBD, or incomplete details.
+ */
+export function hasEssentialEventDetails(event) {
+  if (!event || typeof event !== 'object') return false;
+  if (typeof event.title !== 'string' || !event.title.trim()) return false;
+
+  const startMs = Date.parse(event.startDateTime || '');
+  const endMs = Date.parse(event.endDateTime || '');
+  if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs <= startMs) return false;
+
+  const venue = String(event.venue || '').trim();
+  const location = String(event.location || '').trim();
+  if (!venue || /\btbd\b/i.test(venue)) return false;
+  if (!location || /\btbd\b/i.test(location)) return false;
+
+  if (!String(event.shortDescription || '').trim()) return false;
+  if (!String(event.fullDescription || '').trim()) return false;
+
+  return true;
+}
+
+/**
+ * A GICOSA Hangout qualifies for public featured prominence only when it is
+ * PUBLISHED, scheduled in the future (UPCOMING), identified as a Hangout by
+ * title, and carries essential non-TBD details.
+ */
+export function isVerifiedHangoutEvent(event, referenceTime = Date.now()) {
+  if (!isGicosaHangoutEvent(event)) return false;
+  if (!isEventVisibleToPublic(event)) return false;
+  if (normalizeEventStatus(event.status) !== EVENT_STATUSES.PUBLISHED) return false;
+  if (classifyMemberEventTiming(event, referenceTime) !== 'UPCOMING') return false;
+  return hasEssentialEventDetails(event);
+}
+
+/**
+ * Returns the eligible upcoming published GICOSA Hangout for public spotlight
+ * sections (both /events and the homepage), or null when none qualifies.
+ */
+export function selectPublicHangoutEvent(events = [], referenceTime = Date.now()) {
+  return (
+    getPublicUpcomingEvents(events, referenceTime).find((event) =>
+      isVerifiedHangoutEvent(event, referenceTime),
+    ) || null
+  );
+}
+
 export function isValidImageUrl(url) {
   if (!url || typeof url !== 'string' || !url.trim()) return true;
   try {

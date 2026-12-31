@@ -1,7 +1,7 @@
 export const PRIMARY_NAVIGATION = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
-  { path: '/news', label: 'News & Articles' },
+  { path: '/events', label: 'Events' },
   { path: '/members', label: 'Members' },
   { path: '/executives', label: 'Executives' },
   { path: '/gallery', label: 'Gallery' },
@@ -20,6 +20,7 @@ export const FOOTER_NAVIGATION = {
     { path: '/donate', label: 'Make a Donation' },
   ],
   community: [
+    { path: '/events', label: 'Events & Gatherings' },
     { path: '/login', label: 'Login to Portal' },
     { path: '/contact', label: 'Contact Association' },
   ],

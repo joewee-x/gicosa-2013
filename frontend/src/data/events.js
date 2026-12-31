@@ -58,6 +58,45 @@ export const EVENT_DEMO_IMAGE_PRESETS = Object.freeze([
   },
 ]);
 
+export const PUBLIC_EVENT_LABELS = Object.freeze({
+  viewDetails: 'View event details',
+  viewFullDetails: 'View full event details',
+  demoBadge: 'Demo Data',
+  demoCoverLabel: 'GICOSA Demo Event',
+  officialCoverLabel: 'GICOSA Event',
+  hangoutBadge: 'GICOSA Hangout',
+  featuredHangoutEyebrow: 'Featured Event — GICOSA Hangout Spotlight',
+  featuredPendingEyebrow: 'Featured Event — GICOSA Hangout',
+  featuredHangoutTitle: 'GICOSA Hangout',
+  hangoutPendingTitle: 'GICOSA Hangout — Official Details Pending',
+  hangoutPendingDescription:
+    'No verified GICOSA Hangout record is currently published as an upcoming event. Official Hangout details will be featured here once confirmed information is supplied and published by authorized administrators.',
+  hangoutMissingHeading: 'Verified information still required before featuring GICOSA Hangout',
+  hangoutMissingItems: [
+    'Confirmed event date and start/end times',
+    'Confirmed venue and location',
+    'Approved event description and programme details',
+    'Official confirmation to publish from authorized administrators',
+  ],
+  hangoutPendingFootnote:
+    'No dates, times, venues, descriptions, or event photographs have been invented for GICOSA Hangout. This spotlight updates automatically from the shared event schedule once a verified upcoming Hangout is published.',
+  browseUpcomingCta: 'Browse Published Upcoming Events',
+  dateTimeLabel: 'Date & Time',
+  venueLabel: 'Venue & Location',
+  categoryLabel: 'Category',
+  organizerLabel: 'Organizer',
+  fullDetailsHeading: 'Full Event Information',
+  backToEvents: 'Back to Events',
+  unavailableTitle: 'Event unavailable',
+  unavailableDescription:
+    'This event may have been unpublished, kept as an administrator draft, marked as a fictional demonstration record, or does not exist. Draft and demo records are never visible to public visitors.',
+  noBookingNotice:
+    'Event booking and registration are not included in this frontend demonstration. Viewing this page does not register you for any event.',
+  demoDetailNotice:
+    'Demo Data notice: this record is a fictional demonstration entry from the shared frontend dataset, not an official GICOSA announcement. Its title, date, venue, and organizer must not be treated as confirmed association plans.',
+  viewAllEvents: 'View All Events',
+});
+
 /**
  * Strictly fictional demonstration events for Milestone 13 frontend testing.
  * These do NOT represent official GICOSA events, dates, venues, or organizers.

@@ -65,10 +65,13 @@ export const HOME_CONTENT = {
       'The photo and media archive will collect approved GICOSA Set 2013 memories in one place.',
   },
   gatherings: {
-    eyebrow: 'Convene',
-    title: 'Upcoming Gatherings',
-    placeholderTitle: 'Event details to be confirmed',
-    placeholderDescription:
-      'No official date, venue, or announcement has been supplied yet.',
+    eyebrow: 'Events & Gatherings',
+    title: 'Upcoming GICOSA Events',
+    description:
+      'Published upcoming activities from the shared association schedule. Fictional demonstration records are never shown here; only events authored and published by authorized administrators appear.',
+    hangoutLabel: 'Featured GICOSA Hangout',
+    emptyTitle: 'No upcoming events published yet',
+    emptyDescription:
+      'Verified GICOSA event dates, times, and venues will appear here once supplied and published by authorized administrators.',
   },
 };

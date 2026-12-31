@@ -1,4 +1,4 @@
-# Project Context
+﻿# Project Context
 
 ## 1. Project Identity
 
@@ -28,7 +28,8 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/members` | Members | Alumni/member directory | Directory shell; no member records or backend |
 | `/executives` | Executives | Executive committee profiles | Leadership shell; profiles pending verified information |
 | `/gallery` | Gallery | Photo and video archive | Gallery shell; no GICOSA media currently available |
-| `/news` | News | News and articles listing | Listing shell; articles pending approved content |
+| `/events` | Events | Public upcoming/past events listing with featured GICOSA Hangout spotlight | Implemented pre-Milestone 15; excludes drafts and fictional demo records |
+| `/events/:eventId` | Event Details | Public full event details (no booking) | Implemented pre-Milestone 15; hides drafts, demo records, unknown IDs |
 | `/impact` | Impact | Community impact and projects | Project shell; no statistics or project claims displayed |
 | `/businesses` | Businesses | Member-owned business directory | Directory shell; listings pending approved information |
 | `/donate` | Donate | Official contribution instructions | Information page; no payment flow or bank details |
@@ -39,7 +40,7 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/dashboard/profile` | My Profile | Member profile editing | Personal, location, career and education sections |
 | `/dashboard/profile/:section` | Profile Section | Direct profile-section route | Personal, location, career or education |
 | `/dashboard/settings` | Account Settings | Profile/privacy demo settings and live read-only notification preference summary | No credential changes or persistence; links to Notification Preferences (summary updated in Milestone 14) |
-| `/dashboard/settings/notifications` | Notification Preferences | 4-channel × 5-category notification preference toggles | Implemented in Milestone 14; shared React state (`notificationPreferences`), simulation only |
+| `/dashboard/settings/notifications` | Notification Preferences | 4-channel Ã— 5-category notification preference toggles | Implemented in Milestone 14; shared React state (`notificationPreferences`), simulation only |
 | `/dashboard/notifications` | Notifications | Member Notification Centre with unread badge, filters, details, mark one/all read | Implemented in Milestone 14; audience/role/status filtered React state |
 | `/dashboard/skills` | My Skills | Professional skill CRUD demo | React state only |
 | `/dashboard/services` | Services Offered | Professional service CRUD demo | React state only |
@@ -64,18 +65,18 @@ The reference site represents a graduating class old-boys/alumni association por
 
 ### Additional Routes Observed on Reference (Not Yet Registered)
 
-- `/join` — Request Access form linked from the reference footer (distinct from `/register`).
-- `/events` — Linked from reference homepage/footer; resolves/redirects to `/gallery` on the reference site.
-- `/privacy` — Linked from reference footer, but returned HTTP `404` on the reference site.
-- `/MSGOBA-10th-Anniversary-Magazine.pdf` — Reference header `Magazine` button target (external/static PDF asset; RSC prefetch returned HTTP `404`).
+- `/join` â€” Request Access form linked from the reference footer (distinct from `/register`).
+- `/events` â€” Linked from reference homepage/footer; resolves/redirects to `/gallery` on the reference site. In this project it is now registered as the public Events page implemented in the pre-Milestone 15 improvement (no reference event content is copied and no association event data is invented).
+- `/privacy` â€” Linked from reference footer, but returned HTTP `404` on the reference site.
+- `/MSGOBA-10th-Anniversary-Magazine.pdf` â€” Reference header `Magazine` button target (external/static PDF asset; RSC prefetch returned HTTP `404`).
 
-Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added to this project must be confirmed with the user during the relevant milestone.
+Whether `/join`, `/privacy`, or a magazine PDF link should be added to this project must be confirmed with the user during the relevant milestone.
 
 ## 4. Intended Frontend Functionality
 
 - Responsive public navigation bar (fixed desktop header with scrolled glassmorphism state, mobile drawer/menu below `1024px`) and multi-column footer.
 - Home showcase sections (hero, stats strip, foundation overview, featured tribute/leadership desk, testimonials/mission & vision, archives teaser, upcoming events).
-- Public inner-page shells for directories, news, archives, projects, donation instructions, and contact details. Search and gallery controls remain disabled until verified records or media are supplied.
+- Public inner-page shells for directories, events listing and details, archives, projects, donation instructions, and contact details. Search and gallery controls remain disabled until verified records or media are supplied; public event lists render honest empty states until verified events are published.
 - Member portal directory at `/dashboard/directory`: fictional profiles, case-insensitive search, combined filters, grid/list views, pagination, and profile previews through a reusable privacy projection.
 - Interactive UI controls such as copy-to-clipboard donation details, mobile menu toggles, modal/lightbox previews where needed, and client-side form interfaces (contact, login, register). Login and registration currently validate only; they do not send or persist data.
 - Standalone authentication card layouts matching the reference (`/login`, `/register`, and potentially `/join`).
@@ -110,7 +111,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 
 - **Completed & Approved:** Milestones 01 (Project Foundation & Architecture) and 02 (Design System & Visual Reconnaissance).
 - **Documentation & AI Knowledge Transfer:** Complete (`85e52b8`).
-- **Milestones 03–05:** Navigation/shared layout, homepage, and nine public inner pages are complete.
+- **Milestones 03â€“05:** Navigation/shared layout, homepage, and nine public inner pages are complete.
 - **Milestone 06:** Login and registration pages are implemented with frontend-only validation.
 - **Milestone 07:** Registration enhancement and onboarding preview are implemented.
 - **Milestone 08:** Member dashboard, profile editing, photo preview, privacy preferences and account settings are implemented with React state only.
@@ -120,7 +121,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Milestone 12:** Admin Members Management & Profile Review is implemented with the unified 12-record fictional roster, search/combined filters, profile completion review, allowlisted temporary edits with validation, suspend/reactivate confirmation modals, and live Administrator Overview synchronization; awaiting user review (`400d45b`).
 - **Milestone 13:** Connected Events and Announcements Management is implemented across `/admin/events`, `/admin/announcements`, `/dashboard/events*`, and `/dashboard/announcements*` using shared `MemberProfileContext` state with fictional demo data; awaiting user review.
 - **Milestone 14:** Communications Centre (`/admin/communications`), Reports & Insights (`/admin/reports`), Admin Settings (`/admin/settings`), Member Notification Centre (`/dashboard/notifications`), and Notification Preferences (`/dashboard/settings/notifications`) are implemented on shared `MemberProfileContext` state with simulated-only delivery, RFC 4180 CSV export of PII-free filtered rows, and strict notification audience/status visibility. Milestone 14 was recovered in place after Google Antigravity stopped mid-milestone (all 13 Antigravity source modules preserved and completed). All six former M11 admin placeholders are now real pages and `AdminSectionPlaceholderPage.jsx` is deleted. Awaiting user review.
-- **Next Milestone:** Milestone 15 — do not begin Milestone 15 until Milestone 14 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seeding, account creation, real profile/content/communication persistence, real email/SMS/WhatsApp delivery, server-side scheduling, and password recovery remain outside the frontend milestone scope.
+- **Next Milestone:** Milestone 15 â€” do not begin Milestone 15 until Milestone 14 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seeding, account creation, real profile/content/communication persistence, real email/SMS/WhatsApp delivery, server-side scheduling, and password recovery remain outside the frontend milestone scope.
 
 ## 9. Member Directory Knowledge Transfer
 
@@ -143,6 +144,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 ## 11. Events and Announcements Knowledge Transfer
 
 - Shared state lives inside `MemberProfileContext` (`events`, `announcements`) seeded from `src/data/events.js` (7 fictional records) and `src/data/announcements.js` (6 fictional records).
+- Public event surfaces (`/events`, `/events/:eventId`, homepage Upcoming Gatherings section) read the same `events` state through `isEventVisibleToPublic` public helpers: only administrator-authored (`isDemo: false`) `PUBLISHED`/`COMPLETED` records render publicly; fictional seed records and drafts never do, and the GICOSA Hangout spotlight requires a verified upcoming published Hangout with complete non-TBD details (`selectPublicHangoutEvent`).
 - Pure visibility/filter/validation helpers live in `src/utils/eventHelpers.js` and `src/utils/announcementHelpers.js`.
 - Member views strictly filter through `isEventVisibleToMembers` (`PUBLISHED`/`COMPLETED` only) and `isAnnouncementVisibleToMembers` (`PUBLISHED` only). Draft/archived direct detail URLs render generic unavailable states.
 - Admin mutations are role-guarded with `canAccessAdminPortal(currentRole)`, allowlisted (`EDITABLE_EVENT_FIELDS`, `EDITABLE_ANNOUNCEMENT_FIELDS`), restricted to draft-only event deletion, and logged live to `adminActivity`.
@@ -158,7 +160,7 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Simulated delivery:** channels `IN_APP`, `EMAIL`, `WHATSAPP`, `SMS` never make external requests. Only `IN_APP` simulated sends (`createCommunication(data, 'SEND')` or `sendCommunication(id)` on `IN_APP`) prepend a `SENT` record into `memberNotifications`; other channels store `simulatedDelivery` (`targeted`, `simulatedDelivered`, `simulatedFailed`, `note`) only. Scheduled records never auto-send by timer.
 - **Lifecycle guards:** `canEditCommunication` and `canDeleteCommunication` allow `DRAFT` only; `canSendCommunication` allows `DRAFT`/`SCHEDULED`; `canCancelScheduledCommunication` allows `SCHEDULED` only (returns to `DRAFT`); `scheduleCommunication` allows `DRAFT` only and requires a future `scheduledFor`. `EDITABLE_COMMUNICATION_FIELDS` excludes `id`, `status`, `createdAt`, `sentAt`, `simulatedDelivery`, `isDemo`.
 - **Notification visibility:** `isNotificationVisibleToMember` hides non-`SENT` items (when `status` is defined) and unknown audiences, restricts `ADMINISTRATORS` via `canAccessAdminPortal(currentRole)`, and matches `BY_SECTOR` against `getViewerSectors(profile, adminMembers)`. Because `profile.employmentSector` holds employment types (e.g. `'Private company'`) while `adminMembers[].employmentSector` holds industry sectors (e.g. `'Education'`), `getViewerSectors` unions both (matching roster row by `fullName`). The same guard must be used for lists, filters, unread badges (`countUnreadNotifications`), and `markNotificationRead`/`markAllNotificationsRead`.
-- **Preferences semantics:** `updateNotificationPreferences` coerces to exact 4 channel booleans (`inApp`, `email`, `whatsapp`, `sms`) and 5 category booleans (`generalAnnouncements`, `events`, `welfare`, `fellowshipUpdates`, `importantNotices`). Preferences are simulation flags — they do not trigger external delivery and do not filter/suppress items in the Notification Centre (ADR-034).
+- **Preferences semantics:** `updateNotificationPreferences` coerces to exact 4 channel booleans (`inApp`, `email`, `whatsapp`, `sms`) and 5 category booleans (`generalAnnouncements`, `events`, `welfare`, `fellowshipUpdates`, `importantNotices`). Preferences are simulation flags â€” they do not trigger external delivery and do not filter/suppress items in the Notification Centre (ADR-034).
 - **Reports & CSV:** `src/utils/reportHelpers.js` builds reports purely from passed arrays and exports via `escapeCsvCell`/`buildCsvString` (CRLF) and `downloadCsvFile` (`text/csv;charset=utf-8;` Blob). Column projections exclude passwords, tokens, emails, phones, WhatsApp numbers, and communication message bodies. `registrationsByMonth` is a seed registration-date distribution, not historical growth (ADR-030). Each export calls `logReportExport` to append a `report` item to `adminActivity`.
 - **Admin Settings:** `src/utils/adminSettingsHelpers.js` (`pickAdminSettingsPatch`, `validateAdminSettings`, `isSafeHttpUrl`) enforces the 16-field `EDITABLE_ADMIN_SETTINGS_FIELDS` allowlist, email format, and `http:`/`https:` URLs only. Default contact values (`placeholder@example.com`, `https://example.com`, `'Official location pending confirmation'`) are placeholders, not official details. `registrationOpen`, default notify flags, `profileCompletionReminders`, and `defaultDirectoryVisibility` are informational only and must not alter `/register` or member state (ADR-032). `compactTables` live-controls Communications desktop `<td>` padding.
-- **Preserved M11 samples & pre-existing issues:** `ADMIN_DEMO_STATS` and `ADMIN_DEMO_NOTIFICATIONS` static sample bell items remain intentionally (labelled Sample Data, ADR-035). Pre-existing issues left untouched include `/favicon.ico` 404, Vite >500 kB chunk advisory, duplicate `| GICOSA | GICOSA` document titles on several M08–M10 pages (`MemberDirectoryPage`, `MemberProfilePage`, `ProfessionalModulesPage`, `CommunitySupportPage`), in-memory-only state, and the outdated Vercel deployment. `AccountSettingsPage` title was fixed to `'Account Settings'`.
+- **Preserved M11 samples & pre-existing issues:** `ADMIN_DEMO_STATS` and `ADMIN_DEMO_NOTIFICATIONS` static sample bell items remain intentionally (labelled Sample Data, ADR-035). Pre-existing issues left untouched include `/favicon.ico` 404, Vite >500 kB chunk advisory, duplicate `| GICOSA | GICOSA` document titles on several M08â€“M10 pages (`MemberDirectoryPage`, `MemberProfilePage`, `ProfessionalModulesPage`, `CommunitySupportPage`), in-memory-only state, and the outdated Vercel deployment. `AccountSettingsPage` title was fixed to `'Account Settings'`.

@@ -8,6 +8,7 @@ function EventCoverImage({
   className = 'h-full w-full object-cover',
   wrapperClassName = 'aspect-[16/9] w-full overflow-hidden rounded-xl bg-brand-light-green',
   compact = false,
+  fallbackLabel = 'GICOSA Demo Event',
 }) {
   const trimmed = String(src || '').trim();
   const hasValidUrl = trimmed && isValidImageUrl(trimmed);
@@ -28,7 +29,7 @@ function EventCoverImage({
       </span>
       {!compact && (
         <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-yellow">
-          GICOSA Demo Event
+          {fallbackLabel}
         </span>
       )}
     </div>

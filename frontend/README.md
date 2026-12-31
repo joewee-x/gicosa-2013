@@ -89,6 +89,10 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 
 `/admin/events` and `/admin/announcements` replace their placeholders with connected frontend-only management tools backed by shared `MemberProfileContext` state (`src/data/events.js`, `src/data/announcements.js`). Authorized admins can create, edit, validate, publish, unpublish, mark events completed, delete draft events with confirmation, and archive/restore announcements. Member-facing routes (`/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, `/dashboard/announcements/:announcementId`) reflect updates immediately and strictly exclude `DRAFT` and `ARCHIVED` records. Event cover images reuse `CloudinaryImage` with existing verified demo assets or `http(s)` URLs and branded fallbacks. Event booking/registration and real notification delivery are not implemented.
 
+## Public Events Page and Homepage Events Section (Pre-Milestone 15 Improvement)
+
+The public News & Articles page was replaced by a dedicated Events experience: `/events` lists published upcoming events (soonest first) and past/completed events separately, spotlights the GICOSA Hangout when an upcoming published Hangout with complete verified details exists (otherwise an explicit details-pending panel is shown — nothing is invented), and `/events/:eventId` provides full public details with an unavailable state for drafts, demo records, or unknown IDs. The homepage Upcoming Gatherings section reuses the same shared events state through public visibility helpers and links to `/events`. Public surfaces never render drafts or the fictional demonstration seed records used for admin/member testing; events authored and published through Admin Events Management appear publicly. The former `/news` route redirects to `/events`. See [docs/milestones/public-events-page-and-homepage-integration.md](./docs/milestones/public-events-page-and-homepage-integration.md).
+
 ## Communications, Notifications, Reports & Admin Settings Demo
 
 Milestone 14 completes the remaining M11 placeholder sections and adds member notification tools on the single `MemberProfileContext` store (`src/data/communications.js`, `src/data/notifications.js`, `src/data/adminSettings.js` and `src/utils/communicationHelpers.js`, `reportHelpers.js`, `adminSettingsHelpers.js`):
@@ -204,6 +208,7 @@ Everything is stored in temporary React state and resets on full reload. Client-
 | [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md) | Milestone 12 admin member management and profile review record |
 | [docs/milestones/13-events-and-announcements-management.md](./docs/milestones/13-events-and-announcements-management.md) | Milestone 13 events and announcements management record |
 | [docs/milestones/14-communications-reports-insights-admin-settings.md](./docs/milestones/14-communications-reports-insights-admin-settings.md) | Milestone 14 communications, notifications, preferences, reports, and admin settings record (includes recovery findings) |
+| [docs/milestones/public-events-page-and-homepage-integration.md](./docs/milestones/public-events-page-and-homepage-integration.md) | Pre-Milestone 15 public Events page and homepage integration record (includes recovery findings) |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

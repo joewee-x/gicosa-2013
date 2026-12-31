@@ -586,6 +586,40 @@ Milestone 14 is implemented and awaiting user review. Do not begin Milestone 15 
 
 ---
 
+## Milestone 15 Placeholder — Public Events Page and Homepage Integration (Pre-Milestone 15 Improvement)
+
+- **Improvement Number:** Pre-Milestone 15 (Milestones 01–14 unchanged)
+- **Title:** Public Events Page and Homepage Integration
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** recorded truthfully in `PROJECT_STATUS.md` after the local commit was created (never invented).
+- **Recovery Note:** Started by prior agents (Antigravity lineage, then Big Pickle/OpenCode) and stopped mid-implementation; recovered in place with all staged work preserved and completed — no reset, clean, restore-discard, stash, push, or deploy.
+- **Detailed Record:** [docs/milestones/public-events-page-and-homepage-integration.md](./milestones/public-events-page-and-homepage-integration.md)
+
+### Objective & Scope
+Replace the public News & Articles page with a dedicated public Events experience at `/events` (with `/events/:eventId` details), publish eligible existing events — particularly the GICOSA Hangout — without fabricating information, and add an upcoming-events section to the homepage sharing the single events dataset. Preserve Milestones 01–14, member/admin event workflows, and role restrictions. No backend, authentication, persistence, new packages, or Milestone 15 work.
+
+### Summary of Completed Work
+- Replaced `/news` with `/events` in route metadata, primary navigation (Events replaces News & Articles), and footer community links; `/news` now client-redirects to `/events`; deleted `NewsPage.jsx` and its copy block; added the public `/events/:eventId` detail route.
+- Created `PublicEventsPage.jsx` (hero, data-integrity notice, upcoming and past event sections with count chip and honest empty states, featured Hangout spotlight), `PublicEventDetailPage.jsx` (full metadata, paragraphed description, no-booking notice, safe unavailable state), and reusable `PublicEventCard.jsx`; all reuse `EventCoverImage`, `ContentBadges`, `InnerPageHero`, `SectionHeading`, `EmptyState`, and existing design tokens.
+- Added public helpers in `eventHelpers.js` (`isEventVisibleToPublic`, `getPublicUpcomingEvents`, `getPublicPastEvents`, `isGicosaHangoutEvent`, `hasEssentialEventDetails`, `isVerifiedHangoutEvent`, `selectPublicHangoutEvent`) with strict draft/demo/past-time exclusion and Hangout verification gates that fail closed on TBD or incomplete data.
+- Repaired the recovered implementation so fictional `isDemo` seed events never render on public surfaces (ADR-037) and `createEvent` authors genuine `event-record-` records (`isDemo: false`) that reach public views when published; admin role guards and allowlists untouched.
+- Verified no GICOSA Hangout record exists anywhere in the dataset (missing date, times, venue, description, category, organizer, cover image); nothing was invented — the spotlight shows an explicit pending panel listing required verified information.
+- Rebuilt `GatheringsSection.jsx` into the homepage upcoming-events section: View All Events link, verified Hangout feature card, up to three shared upcoming event cards, and empty state; homepage layout/order otherwise unchanged and no duplicate dataset created.
+
+### Testing & Build Results
+- Pure Node assertions (temp script outside the repo): **PASSED (`ALL_PUBLIC_EVENTS_ASSERTIONS_PASSED`)** — seed integrity, public draft/demo exclusion, admin-authored public flow and ordering, Hangout fail-closed gates, unchanged member/admin helper stats.
+- `npm --prefix frontend run build`: **PASSED** — Vite `8.4.6`, built in `958 ms`; `dist/index.html` `1.15 kB`, CSS `72.34 kB`, JS `810.15 kB`; only the pre-existing >500 kB chunk advisory.
+- Built-bundle checks confirm public Events copy present and the removed News & Articles label absent. Live dev-server/browser viewport sweeps were not run in this session (server starts blocked by the execution environment) and are recorded as an honest verification gap.
+
+### Known Limitations
+- Public upcoming/past lists intentionally remain empty until verified events are authored and published by administrators; GICOSA Hangout details are still pending from the user.
+- All event state is in-memory and resets on reload; client-side visibility/role checks are demonstrations only.
+
+### Next Milestone
+This pre-Milestone 15 improvement is complete and awaiting user review. Milestone 15 remains pending and must not start until explicitly approved.
+
+---
+
 ## Future Work (Not Authorized)
 
 Milestone 15 and later work require explicit Milestone 14 review/approval and separate scoping (Milestones 06–14 also remain marked as awaiting user review). Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content/communication storage, real email/WhatsApp/SMS delivery providers, server-side scheduling, server-enforced RBAC/report field projections, approved association content/media/contact details, deployment publishing and Vercel configuration remain outside the current frontend-only milestone.

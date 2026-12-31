@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { APP_ROUTES } from './data/routes.js';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import MainLayout from './components/layout/MainLayout.jsx';
@@ -8,7 +8,8 @@ import AboutPage from './pages/AboutPage.jsx';
 import MembersPage from './pages/MembersPage.jsx';
 import ExecutivesPage from './pages/ExecutivesPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
-import NewsPage from './pages/NewsPage.jsx';
+import PublicEventsPage from './pages/PublicEventsPage.jsx';
+import PublicEventDetailPage from './pages/PublicEventDetailPage.jsx';
 import ImpactPage from './pages/ImpactPage.jsx';
 import BusinessesPage from './pages/BusinessesPage.jsx';
 import DonatePage from './pages/DonatePage.jsx';
@@ -47,7 +48,7 @@ const PUBLIC_PAGE_COMPONENTS = {
   '/members': MembersPage,
   '/executives': ExecutivesPage,
   '/gallery': GalleryPage,
-  '/news': NewsPage,
+  '/events': PublicEventsPage,
   '/impact': ImpactPage,
   '/businesses': BusinessesPage,
   '/donate': DonatePage,
@@ -91,6 +92,8 @@ function App() {
             />
           );
         })}
+        <Route path="/events/:eventId" element={<PublicEventDetailPage />} />
+        <Route path="/news" element={<Navigate to="/events" replace />} />
       </Route>
 
       <Route element={<AuthLayout />}>

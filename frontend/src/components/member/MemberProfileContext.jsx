@@ -343,12 +343,14 @@ export function MemberProfileProvider({ children }) {
 
       const today = todayIsoDate();
       const newEvent = {
-        id: `event-demo-${Date.now()}`,
+        id: `event-record-${Date.now()}`,
         ...safeFields,
         status: safeStatus,
         createdAt: today,
         updatedAt: today,
-        isDemo: true,
+        // Admin-authored records are genuine portal content (not fictional seed
+        // demo records) so published entries reach the public Events surface.
+        isDemo: false,
       };
 
       setEvents((current) => [newEvent, ...current]);
@@ -372,7 +374,7 @@ export function MemberProfileProvider({ children }) {
         event: newEvent,
         message:
           safeStatus === EVENT_STATUSES.PUBLISHED
-            ? `"${newEvent.title}" was published and is now visible in the member portal (demo state).`
+            ? `"${newEvent.title}" was published and is now visible on the public Events page (/events), the homepage Upcoming section, and the member portal (demo state).`
             : `"${newEvent.title}" was saved as a draft (administrator-only).`,
       };
     },
