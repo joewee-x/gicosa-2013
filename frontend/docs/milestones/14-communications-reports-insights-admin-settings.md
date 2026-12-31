@@ -440,7 +440,8 @@ Only the pre-existing Vite chunk-size advisory appeared on both builds (`(!) Som
 - **Pre-Milestone-14 HEAD:** `8abfe2d` (`docs: record milestone 13 commit hash`).
 - **Milestone 14 implementation commit:**
   - Message: `feat(frontend): complete communications reports and admin settings`
-  - Commit hash: `__M14_COMMIT_HASH__`
+  - Commit hash (full): `8acdb689c0e4a37abed25d04b5e8fb3370c62106`
+  - Commit hash (short): `8acdb68`
 - **Documentation hash-recording follow-up commit:**
   - Message: `docs: record milestone 14 commit hash`
   - Commit hash: recorded in chat report after creation (the follow-up commit contains the implementation hash above in `PROJECT_STATUS.md`, `docs/MILESTONE_LOG.md`, and this file; a commit cannot contain its own hash).

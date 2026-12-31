@@ -551,7 +551,7 @@ Do not begin Milestone 14 until the user reviews and explicitly approves Milesto
 - **Milestone Number:** 14
 - **Title:** Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** `__M14_SHORT_HASH__` (full: `__M14_COMMIT_HASH__`)
+- **Git Commit:** `8acdb68` (full: `8acdb689c0e4a37abed25d04b5e8fb3370c62106`)
 - **Recovery Note:** Started by Google Antigravity, which stopped mid-milestone; recovered in place by another agent. All 13 Antigravity-created M14 source modules and 9 modified tracked files were preserved and completed — no reset, clean, stash, restore, push, or deploy was performed.
 - **Detailed Record:** [docs/milestones/14-communications-reports-insights-admin-settings.md](./milestones/14-communications-reports-insights-admin-settings.md)
 

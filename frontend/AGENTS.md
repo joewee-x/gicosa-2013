@@ -52,7 +52,7 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 11:** Admin dashboard and role architecture — **IMPLEMENTED; awaiting user review**.
 - **Milestone 12 (`400d45b`):** Admin Members Management & Profile Review — **IMPLEMENTED; awaiting user review**.
 - **Milestone 13 (`8efd4a5`):** Events and Announcements Management — **IMPLEMENTED; awaiting user review**.
-- **Milestone 14 (`__M14_SHORT_HASH__`):** Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings — **IMPLEMENTED; awaiting user review** (recovered and completed from interrupted Antigravity work).
+- **Milestone 14 (`8acdb68`):** Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings — **IMPLEMENTED; awaiting user review** (recovered and completed from interrupted Antigravity work).
 - **Next milestone:** Milestone 15 — Do not begin Milestone 15 (or any backend, real delivery provider, deployment, or push work) until Milestone 14 and prior unreviewed milestones are reviewed and explicitly approved.
 
 ## 4. Documentation Map

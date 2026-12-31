@@ -45,7 +45,7 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 11** | Admin Dashboard and Role Architecture | **IMPLEMENTED — awaiting user review** | `7faf7af` |
 | **MILESTONE 12** | Admin Members Management & Profile Review | **IMPLEMENTED — awaiting user review** | `400d45b` |
 | **MILESTONE 13** | Events and Announcements Management | **IMPLEMENTED — awaiting user review** | `8efd4a5` |
-| **MILESTONE 14** | Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings | **IMPLEMENTED — awaiting user review** | `__M14_SHORT_HASH__` |
+| **MILESTONE 14** | Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings | **IMPLEMENTED — awaiting user review** | `8acdb68` |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
