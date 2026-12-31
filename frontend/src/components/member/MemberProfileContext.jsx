@@ -18,6 +18,17 @@ import {
   INITIAL_DEMO_ANNOUNCEMENTS,
 } from '../../data/announcements.js';
 import {
+  COMMUNICATION_STATUSES,
+  INITIAL_DEMO_COMMUNICATIONS,
+} from '../../data/communications.js';
+import {
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  INITIAL_MEMBER_NOTIFICATIONS,
+} from '../../data/notifications.js';
+import {
+  DEFAULT_ADMIN_SETTINGS,
+} from '../../data/adminSettings.js';
+import {
   canAccessAdminPortal,
   canPromoteToAdmin,
   canRevokeAdmin,
@@ -28,9 +39,52 @@ import {
   normalizeAnnouncementPriority,
   normalizeAnnouncementStatus,
 } from '../../utils/announcementHelpers.js';
+import {
+  COMMUNICATION_FORM_ACTIONS,
+  calculateAudienceCount,
+  canCancelScheduledCommunication,
+  canDeleteCommunication,
+  canEditCommunication,
+  canSendCommunication,
+  getAudienceSectors,
+  getViewerSectors,
+  isNotificationVisibleToMember,
+  normalizeCommunicationPriority,
+  pickCommunicationFields,
+  validateCommunicationForm,
+} from '../../utils/communicationHelpers.js';
+import {
+  pickAdminSettingsPatch,
+  validateAdminSettings,
+} from '../../utils/adminSettingsHelpers.js';
 
 function todayIsoDate() {
   return new Date().toISOString().slice(0, 10);
+}
+
+let demoIdSequence = 0;
+function nextDemoId(prefix) {
+  demoIdSequence += 1;
+  return `${prefix}-${Date.now()}-${demoIdSequence}`;
+}
+
+function buildNotificationFromCommunication(message) {
+  return {
+    id: nextDemoId('notif-comm'),
+    sourceId: message.id,
+    title: message.title,
+    message: message.body,
+    category: message.category,
+    priority: message.priority,
+    audience: message.audience,
+    audienceGroup: message.audienceGroup || '',
+    channel: message.channel,
+    status: COMMUNICATION_STATUSES.SENT,
+    createdAt: todayIsoDate(),
+    read: false,
+    sourceLabel: 'Demo Communications',
+    isDemo: true,
+  };
 }
 
 const MemberProfileContext = createContext(null);
@@ -43,10 +97,12 @@ export function MemberProfileProvider({ children }) {
   const [adminActivity, setAdminActivity] = useState(INITIAL_ADMIN_ACTIVITY);
   const [events, setEvents] = useState(INITIAL_DEMO_EVENTS);
   const [announcements, setAnnouncements] = useState(INITIAL_DEMO_ANNOUNCEMENTS);
-  const [notifications, setNotifications] = useState({
-    opportunities: true,
-    communityUpdates: true,
-  });
+  const [communications, setCommunications] = useState(INITIAL_DEMO_COMMUNICATIONS);
+  const [memberNotifications, setMemberNotifications] = useState(INITIAL_MEMBER_NOTIFICATIONS);
+  const [notificationPreferences, setNotificationPreferences] = useState(
+    DEFAULT_NOTIFICATION_PREFERENCES,
+  );
+  const [adminSettings, setAdminSettings] = useState(DEFAULT_ADMIN_SETTINGS);
   const [skills, setSkills] = useState([
     { id: 'skill-demo-1', name: 'Frontend development', category: 'Technology and IT', experience: 'Built community and portfolio interfaces.', years: '4' },
   ]);
@@ -653,6 +709,545 @@ export function MemberProfileProvider({ children }) {
     [announcements, currentRole],
   );
 
+  const createCommunication = useCallback(
+    (data, action = 'DRAFT') => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may create communications.',
+        };
+      }
+
+      if (!COMMUNICATION_FORM_ACTIONS.includes(action)) {
+        return {
+          ok: false,
+          message: 'Unsupported communication action. Use DRAFT, SCHEDULE, or SEND.',
+        };
+      }
+
+      const safeFields = pickCommunicationFields(data);
+      const isSend = action === 'SEND';
+      const isSchedule = action === 'SCHEDULE';
+      const sectors = getAudienceSectors(adminMembers);
+      const errors = validateCommunicationForm(
+        isSend ? { ...safeFields, scheduledFor: '' } : safeFields,
+        { requireSchedule: isSchedule, sectors },
+      );
+      if (Object.keys(errors).length > 0) {
+        return {
+          ok: false,
+          message: Object.values(errors)[0],
+          errors,
+        };
+      }
+
+      safeFields.priority = normalizeCommunicationPriority(safeFields.priority);
+
+      const today = todayIsoDate();
+      const nowIso = new Date().toISOString().slice(0, 16);
+      const status = isSend
+        ? COMMUNICATION_STATUSES.SENT
+        : isSchedule
+          ? COMMUNICATION_STATUSES.SCHEDULED
+          : COMMUNICATION_STATUSES.DRAFT;
+
+      const targeted = calculateAudienceCount(
+        safeFields.audience,
+        safeFields.audienceGroup,
+        adminMembers,
+      );
+
+      const simulatedDelivery = isSend
+        ? {
+            targeted,
+            simulatedDelivered: targeted,
+            simulatedFailed: 0,
+            note: `Simulated ${safeFields.channel} delivery only — no external message was transmitted.`,
+          }
+        : null;
+
+      const newMessage = {
+        id: nextDemoId('comm-demo'),
+        ...safeFields,
+        status,
+        createdAt: today,
+        scheduledFor: isSchedule ? safeFields.scheduledFor : '',
+        sentAt: isSend ? nowIso : '',
+        simulatedDelivery,
+        isDemo: true,
+      };
+
+      setCommunications((current) => [newMessage, ...current]);
+
+      if (isSend && safeFields.channel === 'IN_APP') {
+        setMemberNotifications((current) => [
+          buildNotificationFromCommunication(newMessage),
+          ...current,
+        ]);
+      }
+
+      setAdminActivity((current) => [
+        {
+          id: nextDemoId('act-comm-create'),
+          category: 'communication',
+          title: isSend
+            ? 'Message sent (simulated)'
+            : isSchedule
+              ? 'Message scheduled (demo)'
+              : 'Message draft created (demo)',
+          description: `"${newMessage.title}" (${newMessage.channel}, ${targeted} demo recipients).`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        communication: newMessage,
+        message: isSend
+          ? `"${newMessage.title}" was marked SENT (simulated delivery to ${targeted} demo recipients — no real message sent).`
+          : isSchedule
+            ? `"${newMessage.title}" was scheduled for ${newMessage.scheduledFor} (simulation only).`
+            : `"${newMessage.title}" was saved as a draft.`,
+      };
+    },
+    [adminMembers, currentRole],
+  );
+
+  const updateCommunication = useCallback(
+    (messageId, updates) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may edit communication drafts.',
+        };
+      }
+      const target = communications.find((item) => item.id === messageId);
+      if (!target) {
+        return { ok: false, message: 'Communication record was not found.' };
+      }
+      if (!canEditCommunication(target)) {
+        return {
+          ok: false,
+          message: 'Only DRAFT messages can be edited. Sent, scheduled, or failed messages are read-only.',
+        };
+      }
+
+      const safePatch = pickCommunicationFields(updates, { partial: true });
+      const merged = { ...target, ...safePatch };
+      const sectors = getAudienceSectors(adminMembers);
+      const errors = validateCommunicationForm(merged, {
+        requireSchedule: false,
+        sectors,
+      });
+      if (Object.keys(errors).length > 0) {
+        return {
+          ok: false,
+          message: Object.values(errors)[0],
+          errors,
+        };
+      }
+
+      const nextFields = pickCommunicationFields(merged);
+      nextFields.priority = normalizeCommunicationPriority(nextFields.priority);
+
+      setCommunications((current) =>
+        current.map((item) =>
+          item.id === messageId ? { ...item, ...nextFields } : item,
+        ),
+      );
+
+      setAdminActivity((current) => [
+        {
+          id: nextDemoId('act-comm-edit'),
+          category: 'communication',
+          title: 'Message draft updated (demo)',
+          description: `Temporary draft edits saved for "${nextFields.title}".`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        message: `Draft "${nextFields.title}" was updated in temporary demo state.`,
+      };
+    },
+    [adminMembers, communications, currentRole],
+  );
+
+  const sendCommunication = useCallback(
+    (messageId) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may simulate sending communications.',
+        };
+      }
+      const target = communications.find((item) => item.id === messageId);
+      if (!target) {
+        return { ok: false, message: 'Communication record was not found.' };
+      }
+      if (!canSendCommunication(target)) {
+        return {
+          ok: false,
+          message: 'Only DRAFT or SCHEDULED messages can be sent.',
+        };
+      }
+
+      const sectors = getAudienceSectors(adminMembers);
+      const errors = validateCommunicationForm(target, {
+        requireSchedule: false,
+        sectors,
+      });
+      if (Object.keys(errors).length > 0) {
+        return {
+          ok: false,
+          message: Object.values(errors)[0],
+          errors,
+        };
+      }
+
+      const targeted = calculateAudienceCount(
+        target.audience,
+        target.audienceGroup,
+        adminMembers,
+      );
+      const nowIso = new Date().toISOString().slice(0, 16);
+      const sentMessage = {
+        ...target,
+        status: COMMUNICATION_STATUSES.SENT,
+        scheduledFor: '',
+        sentAt: nowIso,
+        simulatedDelivery: {
+          targeted,
+          simulatedDelivered: targeted,
+          simulatedFailed: 0,
+          note: `Simulated ${target.channel} delivery only — no external message was transmitted.`,
+        },
+      };
+
+      setCommunications((current) =>
+        current.map((item) => (item.id === messageId ? sentMessage : item)),
+      );
+
+      if (target.channel === 'IN_APP') {
+        setMemberNotifications((current) => [
+          buildNotificationFromCommunication(sentMessage),
+          ...current,
+        ]);
+      }
+
+      setAdminActivity((current) => [
+        {
+          id: nextDemoId('act-comm-send'),
+          category: 'communication',
+          title: 'Message sent (simulated)',
+          description: `"${target.title}" marked SENT (${target.channel}, ${targeted} demo recipients).`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        message: `"${target.title}" marked SENT (simulated delivery to ${targeted} demo recipients — no real email, SMS, or WhatsApp was delivered).`,
+      };
+    },
+    [adminMembers, communications, currentRole],
+  );
+
+  const scheduleCommunication = useCallback(
+    (messageId, scheduledFor) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may schedule communications.',
+        };
+      }
+      const target = communications.find((item) => item.id === messageId);
+      if (!target) {
+        return { ok: false, message: 'Communication record was not found.' };
+      }
+      if (!canEditCommunication(target)) {
+        return { ok: false, message: 'Only DRAFT messages can be scheduled.' };
+      }
+
+      const trimmedSchedule = typeof scheduledFor === 'string' ? scheduledFor.trim() : '';
+      const sectors = getAudienceSectors(adminMembers);
+      const errors = validateCommunicationForm(
+        { ...target, scheduledFor: trimmedSchedule },
+        { requireSchedule: true, sectors },
+      );
+      if (Object.keys(errors).length > 0) {
+        return {
+          ok: false,
+          message: Object.values(errors)[0],
+          errors,
+        };
+      }
+
+      setCommunications((current) =>
+        current.map((item) =>
+          item.id === messageId
+            ? {
+                ...item,
+                status: COMMUNICATION_STATUSES.SCHEDULED,
+                scheduledFor: trimmedSchedule,
+              }
+            : item,
+        ),
+      );
+
+      setAdminActivity((current) => [
+        {
+          id: nextDemoId('act-comm-sched'),
+          category: 'communication',
+          title: 'Message scheduled (demo)',
+          description: `"${target.title}" scheduled for ${trimmedSchedule} (simulation only).`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        message: `"${target.title}" was scheduled for ${trimmedSchedule} (simulated).`,
+      };
+    },
+    [adminMembers, communications, currentRole],
+  );
+
+  const cancelScheduledCommunication = useCallback(
+    (messageId) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may cancel scheduled communications.',
+        };
+      }
+      const target = communications.find((item) => item.id === messageId);
+      if (!target) {
+        return { ok: false, message: 'Communication record was not found.' };
+      }
+      if (!canCancelScheduledCommunication(target)) {
+        return {
+          ok: false,
+          message: 'Only SCHEDULED messages can be cancelled.',
+        };
+      }
+
+      setCommunications((current) =>
+        current.map((item) =>
+          item.id === messageId
+            ? {
+                ...item,
+                status: COMMUNICATION_STATUSES.DRAFT,
+                scheduledFor: '',
+              }
+            : item,
+        ),
+      );
+
+      setAdminActivity((current) => [
+        {
+          id: nextDemoId('act-comm-cancel'),
+          category: 'communication',
+          title: 'Scheduled message cancelled (demo)',
+          description: `"${target.title}" was returned to Draft status.`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        message: `Scheduled message "${target.title}" was cancelled and returned to Draft.`,
+      };
+    },
+    [communications, currentRole],
+  );
+
+  const deleteCommunication = useCallback(
+    (messageId) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may delete draft messages.',
+        };
+      }
+      const target = communications.find((item) => item.id === messageId);
+      if (!target) {
+        return { ok: false, message: 'Communication record was not found.' };
+      }
+      if (!canDeleteCommunication(target)) {
+        return {
+          ok: false,
+          message: 'Only DRAFT messages can be deleted.',
+        };
+      }
+
+      setCommunications((current) => current.filter((item) => item.id !== messageId));
+      setAdminActivity((current) => [
+        {
+          id: nextDemoId('act-comm-del'),
+          category: 'communication',
+          title: 'Draft message deleted (demo)',
+          description: `Draft "${target.title}" was removed from temporary state.`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        message: `Draft message "${target.title}" was deleted from temporary demo state.`,
+      };
+    },
+    [communications, currentRole],
+  );
+
+  const markNotificationRead = useCallback(
+    (notificationId) => {
+      const viewerSectors = getViewerSectors(profile, adminMembers);
+      setMemberNotifications((current) =>
+        current.map((item) => {
+          if (item.id !== notificationId) return item;
+          if (!isNotificationVisibleToMember(item, currentRole, profile, viewerSectors)) return item;
+          return { ...item, read: true };
+        }),
+      );
+    },
+    [adminMembers, currentRole, profile],
+  );
+
+  const markAllNotificationsRead = useCallback(() => {
+    const viewerSectors = getViewerSectors(profile, adminMembers);
+    setMemberNotifications((current) =>
+      current.map((item) => {
+        if (!isNotificationVisibleToMember(item, currentRole, profile, viewerSectors)) return item;
+        return { ...item, read: true };
+      }),
+    );
+  }, [adminMembers, currentRole, profile]);
+
+  const updateNotificationPreferences = useCallback((nextPreferences) => {
+    setNotificationPreferences({
+      channels: {
+        inApp: Boolean(nextPreferences?.channels?.inApp),
+        email: Boolean(nextPreferences?.channels?.email),
+        whatsapp: Boolean(nextPreferences?.channels?.whatsapp),
+        sms: Boolean(nextPreferences?.channels?.sms),
+      },
+      categories: {
+        generalAnnouncements: Boolean(nextPreferences?.categories?.generalAnnouncements),
+        events: Boolean(nextPreferences?.categories?.events),
+        welfare: Boolean(nextPreferences?.categories?.welfare),
+        fellowshipUpdates: Boolean(nextPreferences?.categories?.fellowshipUpdates),
+        importantNotices: Boolean(nextPreferences?.categories?.importantNotices),
+      },
+    });
+    return {
+      ok: true,
+      message: 'Notification preferences saved to temporary demo state (no real delivery is controlled).',
+    };
+  }, []);
+
+  const updateAdminSettings = useCallback(
+    (updates) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may update platform settings.',
+        };
+      }
+
+      const safePatch = pickAdminSettingsPatch(updates);
+      const merged = { ...adminSettings, ...safePatch };
+      const errors = validateAdminSettings(merged);
+      if (Object.keys(errors).length > 0) {
+        return {
+          ok: false,
+          message: Object.values(errors)[0],
+          errors,
+        };
+      }
+
+      setAdminSettings(merged);
+      if (Object.keys(safePatch).length > 0) {
+        setAdminActivity((current) => [
+          {
+            id: nextDemoId('act-settings'),
+            category: 'settings',
+            title: 'Settings updated (demo)',
+            description: 'Demonstration administrative settings updated in temporary frontend state.',
+            timestamp: 'Just now',
+            isDemo: true,
+          },
+          ...current,
+        ]);
+      }
+
+      return {
+        ok: true,
+        message: 'Administrative settings saved to temporary demo state (not persisted to a backend).',
+      };
+    },
+    [adminSettings, currentRole],
+  );
+
+  const resetAdminSettings = useCallback(() => {
+    if (!canAccessAdminPortal(currentRole)) {
+      return {
+        ok: false,
+        message: 'Only authorized administrators may reset platform settings.',
+      };
+    }
+
+    setAdminSettings(DEFAULT_ADMIN_SETTINGS);
+    setAdminActivity((current) => [
+      {
+        id: nextDemoId('act-settings-reset'),
+        category: 'settings',
+        title: 'Settings reset to defaults (demo)',
+        description: 'Demonstration administrative settings restored to initial defaults.',
+        timestamp: 'Just now',
+        isDemo: true,
+      },
+      ...current,
+    ]);
+
+    return {
+      ok: true,
+      message: 'Administrative settings were reset to demonstration defaults.',
+    };
+  }, [currentRole]);
+
+  const logReportExport = useCallback(
+    (reportName, rowCount) => {
+      if (!canAccessAdminPortal(currentRole)) return;
+      const safeName = String(reportName || 'Report').slice(0, 80);
+      setAdminActivity((current) => [
+        {
+          id: nextDemoId('act-report'),
+          category: 'report',
+          title: 'Report exported (CSV demo)',
+          description: `Exported "${safeName}" (${Number(rowCount) || 0} fictional demo rows) to CSV.`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+    },
+    [currentRole],
+  );
+
   const value = useMemo(
     () => ({
       profile,
@@ -664,6 +1259,10 @@ export function MemberProfileProvider({ children }) {
       adminActivity,
       events,
       announcements,
+      communications,
+      memberNotifications,
+      notificationPreferences,
+      adminSettings,
       promoteMemberToAdmin,
       revokeAdminRole,
       updateAdminMember,
@@ -675,8 +1274,18 @@ export function MemberProfileProvider({ children }) {
       createAnnouncement,
       updateAnnouncement,
       setAnnouncementStatus,
-      notifications,
-      setNotifications,
+      createCommunication,
+      updateCommunication,
+      sendCommunication,
+      scheduleCommunication,
+      cancelScheduledCommunication,
+      deleteCommunication,
+      markNotificationRead,
+      markAllNotificationsRead,
+      updateNotificationPreferences,
+      updateAdminSettings,
+      resetAdminSettings,
+      logReportExport,
       skills,
       setSkills,
       services,
@@ -699,6 +1308,10 @@ export function MemberProfileProvider({ children }) {
       adminActivity,
       events,
       announcements,
+      communications,
+      memberNotifications,
+      notificationPreferences,
+      adminSettings,
       promoteMemberToAdmin,
       revokeAdminRole,
       updateAdminMember,
@@ -710,7 +1323,18 @@ export function MemberProfileProvider({ children }) {
       createAnnouncement,
       updateAnnouncement,
       setAnnouncementStatus,
-      notifications,
+      createCommunication,
+      updateCommunication,
+      sendCommunication,
+      scheduleCommunication,
+      cancelScheduledCommunication,
+      deleteCommunication,
+      markNotificationRead,
+      markAllNotificationsRead,
+      updateNotificationPreferences,
+      updateAdminSettings,
+      resetAdminSettings,
+      logReportExport,
       skills,
       services,
       businesses,

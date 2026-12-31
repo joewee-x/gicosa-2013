@@ -24,9 +24,9 @@ const ADMIN_NAV_ITEMS = [
   { to: '/admin/members', label: 'Members', icon: Users, end: false },
   { to: '/admin/events', label: 'Events', icon: CalendarDays, end: false },
   { to: '/admin/announcements', label: 'Announcements', icon: Megaphone, end: false },
-  { to: '/admin/communications', label: 'Communications', icon: MessageSquare, end: false, future: true },
-  { to: '/admin/reports', label: 'Reports', icon: BarChart3, end: false, future: true },
-  { to: '/admin/settings', label: 'Settings', icon: Settings, end: false, future: true },
+  { to: '/admin/communications', label: 'Communications', icon: MessageSquare, end: false },
+  { to: '/admin/reports', label: 'Reports & Insights', icon: BarChart3, end: false },
+  { to: '/admin/settings', label: 'Settings', icon: Settings, end: false },
 ];
 
 const ROUTE_TITLES = {
@@ -34,7 +34,7 @@ const ROUTE_TITLES = {
   '/admin/members': 'Members Management',
   '/admin/events': 'Events Management',
   '/admin/announcements': 'Announcements Management',
-  '/admin/communications': 'Communications',
+  '/admin/communications': 'Communications Centre',
   '/admin/reports': 'Reports & Insights',
   '/admin/settings': 'Admin Settings',
   '/admin/super-admin': 'Super Admin Management',
@@ -342,6 +342,20 @@ function AdminLayout() {
                         </li>
                       ))}
                     </ul>
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-brand-border pt-3 text-[11px] font-bold">
+                      <Link
+                        to="/dashboard/notifications"
+                        className="text-brand-green hover:underline"
+                      >
+                        Open Notification Centre
+                      </Link>
+                      <Link
+                        to="/admin/communications"
+                        className="text-brand-green hover:underline"
+                      >
+                        Communications Centre
+                      </Link>
+                    </div>
                   </div>
                 )}
               </div>

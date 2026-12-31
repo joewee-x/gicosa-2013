@@ -1,4 +1,6 @@
 import {
+  Bell,
+  BellRing,
   BriefcaseBusiness,
   CalendarDays,
   GraduationCap,
@@ -32,6 +34,8 @@ const QUICK_ACCESS = [
   { title: 'Member Directory', description: 'Discover visible demo member profiles', to: '/dashboard/directory', icon: ContactRound },
   { title: 'Events', description: 'Browse upcoming and past demo events', to: '/dashboard/events', icon: CalendarDays },
   { title: 'Announcements', description: 'Read published demo notices and updates', to: '/dashboard/announcements', icon: Megaphone },
+  { title: 'Notifications', description: 'View unread alerts and updates', to: '/dashboard/notifications', icon: Bell },
+  { title: 'Notification preferences', description: 'Manage simulated channels and categories', to: '/dashboard/settings/notifications', icon: BellRing },
   { title: 'Account settings', description: 'Security, notifications and privacy', to: '/dashboard/settings', icon: Settings },
 ];
 

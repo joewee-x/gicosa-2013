@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–12 are implemented; Milestone 13 adds connected Events and Announcements Management across admin and member portals using shared frontend state, awaiting review.
+- **Current Stage:** Milestones 01–14 are implemented. Milestone 14 adds the Communications Centre, Member Notification Centre, Notification Preferences, Reports & Insights (with CSV export), and Admin Settings on shared frontend-only state with simulated-only delivery; Milestones 13 and 14 are awaiting review.
 
 ## Technology Stack
 
@@ -89,6 +89,18 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 
 `/admin/events` and `/admin/announcements` replace their placeholders with connected frontend-only management tools backed by shared `MemberProfileContext` state (`src/data/events.js`, `src/data/announcements.js`). Authorized admins can create, edit, validate, publish, unpublish, mark events completed, delete draft events with confirmation, and archive/restore announcements. Member-facing routes (`/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, `/dashboard/announcements/:announcementId`) reflect updates immediately and strictly exclude `DRAFT` and `ARCHIVED` records. Event cover images reuse `CloudinaryImage` with existing verified demo assets or `http(s)` URLs and branded fallbacks. Event booking/registration and real notification delivery are not implemented.
 
+## Communications, Notifications, Reports & Admin Settings Demo
+
+Milestone 14 completes the remaining M11 placeholder sections and adds member notification tools on the single `MemberProfileContext` store (`src/data/communications.js`, `src/data/notifications.js`, `src/data/adminSettings.js` and `src/utils/communicationHelpers.js`, `reportHelpers.js`, `adminSettingsHelpers.js`):
+
+- **Communications Centre (`/admin/communications`, `ADMIN`/`SUPER_ADMIN`):** 5 live summary cards, create/edit/preview composer (`DRAFT`/`SCHEDULED`/`SENT`/`FAILED` lifecycle), draft-only editing and deletion with confirmation, scheduling with future-date validation and schedule cancellation back to `DRAFT`, simulated-send confirmation, search + status/category filters, audience preview from safe roster fields, desktop table / mobile cards (`lg`), and `compactTables` density support. All channels (`IN_APP`, `EMAIL`, `WHATSAPP`, `SMS`) are **simulated only** — no real email, SMS, or WhatsApp is sent. Only `IN_APP` simulated sends create Notification Centre items; non-`IN_APP` sends record simulated delivery counts only. Private drafts and non-`SENT` items never appear to members.
+- **Member Notification Centre (`/dashboard/notifications`, all roles):** lists notifications visible to the current viewer via `isNotificationVisibleToMember` (`ADMINISTRATORS` only for `ADMIN`/`SUPER_ADMIN`, `BY_SECTOR` matched via `getViewerSectors`, non-`SENT` hidden). Supports derived unread counts, mark one read (also auto-marked when expanding `View details`), mark all visible read, expandable details, and category + read-status filters. Notification badges in member navigation derive from the same selector.
+- **Notification Preferences (`/dashboard/settings/notifications`, all roles):** 4 channels (`inApp`, `email`, `whatsapp`, `sms`) and 5 categories (`generalAnnouncements`, `events`, `welfare`, `fellowshipUpdates`, `importantNotices`) saved to one shared `notificationPreferences` object. `/dashboard/settings` (`AccountSettingsPage`) displays a read-only live summary of this object and links to the preferences page. Preferences are simulation flags only and do not control real delivery or suppress Notification Centre items.
+- **Reports & Insights (`/admin/reports`, `ADMIN`/`SUPER_ADMIN`):** membership (status, location, sector, occupation, completion, and a monthly registration-date snapshot explicitly labelled non-growth), events (status/category), announcements (status/priority), and communications (status/channel and simulated delivery counts) computed live from context datasets with CSS-only bars, global date-range filter with invalid-range handling, per-section status/category filters, and RFC 4180 CSV downloads of the filtered rows. Exports never contain passwords, tokens, member emails, phone numbers, or WhatsApp contacts, and log `report` entries to `adminActivity`.
+- **Admin Settings (`/admin/settings`, `ADMIN`/`SUPER_ADMIN`):** ARIA tabbed interface (General, Platform, Membership, Activity) for association settings with placeholder contact values (not official details), validated email/`http(s)` URL checks, platform defaults and `compactTables`, informational policy flags (`registrationOpen`, default notify flags, `profileCompletionReminders`, `defaultDirectoryVisibility` — never close `/register` or overwrite member settings), and filterable live `adminActivity` history. Both `ADMIN` and `SUPER_ADMIN` can save and reset-to-defaults (confirmed via modal); role promotion/revocation remains `SUPER_ADMIN`-only on `/admin/super-admin`.
+
+Everything is stored in temporary React state and resets on full reload. Client-side guards and visibility checks are demonstrations, not production security. See [docs/milestones/14-communications-reports-insights-admin-settings.md](./docs/milestones/14-communications-reports-insights-admin-settings.md).
+
 ## Folder Structure
 
 ```text
@@ -121,21 +133,28 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 │       ├── 10-member-directory-and-discovery.md
 │       ├── 11-admin-dashboard-and-role-architecture.md
 │       ├── 12-admin-members-management-and-profile-review.md
-│       └── 13-events-and-announcements-management.md
+│       ├── 13-events-and-announcements-management.md
+│       └── 14-communications-reports-insights-admin-settings.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
     │   └── icons/              # Custom SVG/icon assets (.gitkeep)
     ├── components/
-    │   ├── admin/              # AdminMemberEditForm, MemberStatusConfirmModal
-    │   ├── common/             # Shared UI primitives, page blocks, CloudinaryImage
-    │   ├── auth/               # Shared authentication page/form components
-    │   ├── layout/             # MainLayout, AuthLayout, Footer
+    │   ├── admin/              # AdminMemberEditForm, MemberStatusConfirmModal, event/announcement forms, AdminCommunicationForm, CommunicationPreviewModal
+    │   ├── common/             # Shared UI primitives, page blocks, CloudinaryImage, content badges/modals
+    │   ├── auth/               # Shared authentication page/form components, RoleGuard, DemoRoleSwitcher
+    │   ├── layout/             # MainLayout, AuthLayout, DashboardLayout, AdminLayout, Footer
+    │   ├── member/             # MemberProfileContext (single shared frontend state provider)
     │   ├── navigation/         # Navbar and BrandLink
     │   └── home/               # Homepage sections
     ├── data/
     │   ├── routes.js           # Route metadata
     │   ├── adminMembers.js     # Unified fictional admin member roster + allowlist
+    │   ├── events.js           # Fictional events dataset + allowlist
+    │   ├── announcements.js    # Fictional announcements dataset + allowlist
+    │   ├── communications.js   # Simulated communications dataset, channels, audiences, allowlist
+    │   ├── notifications.js    # Member notification seeds and default 4×5 preferences
+    │   ├── adminSettings.js    # Default admin settings and editable allowlist
     │   ├── memberDirectory.js  # Fictional member directory data
     │   ├── navigation.js       # Primary and footer navigation data
     │   ├── cloudinary.js       # Cloud name and Cloudinary URL helper
@@ -143,13 +162,16 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
     │   ├── innerPages.js       # Replaceable public-page copy and empty states
     │   └── siteConfig.js       # Neutral site metadata & placeholder copy
     ├── hooks/
-    │   └── useDocumentTitle.js # Shared page-title hook
-    ├── pages/                  # Public/auth/member pages, including MemberDirectoryPage
+    │   └── useDocumentTitle.js # Shared page-title hook (appends ` | GICOSA`)
+    ├── pages/                  # Public/auth/member/admin pages, including Notification Centre, Preferences, Reports, Settings
     ├── styles/
     │   └── tokens.css          # Tailwind v4 @theme static design tokens
     ├── utils/
     │   ├── adminMemberHelpers.js     # Search, filters, stats, validation helpers
-    │   └── memberDirectoryPrivacy.js # Safe directory projection
+    │   ├── memberDirectoryPrivacy.js # Safe directory projection
+    │   ├── communicationHelpers.js   # Communication validation/lifecycle/audience + notification visibility helpers
+    │   ├── reportHelpers.js          # Derived report builders and RFC 4180 CSV export helpers
+    │   └── adminSettingsHelpers.js   # Settings patch allowlist and validation helpers
     ├── App.jsx                 # Root router table
     ├── main.jsx                # React root & BrowserRouter mount
     └── index.css               # Tailwind import, base rules & utilities
@@ -181,6 +203,7 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 | [docs/milestones/11-admin-dashboard-and-role-architecture.md](./docs/milestones/11-admin-dashboard-and-role-architecture.md) | Milestone 11 admin dashboard and role architecture record |
 | [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md) | Milestone 12 admin member management and profile review record |
 | [docs/milestones/13-events-and-announcements-management.md](./docs/milestones/13-events-and-announcements-management.md) | Milestone 13 events and announcements management record |
+| [docs/milestones/14-communications-reports-insights-admin-settings.md](./docs/milestones/14-communications-reports-insights-admin-settings.md) | Milestone 14 communications, notifications, preferences, reports, and admin settings record (includes recovery findings) |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

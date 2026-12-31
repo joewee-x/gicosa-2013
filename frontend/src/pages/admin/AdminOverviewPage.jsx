@@ -1,12 +1,15 @@
 import {
   Activity,
   ArrowRight,
+  BarChart3,
   Bell,
   CalendarDays,
   CheckCircle2,
   ClipboardCheck,
   FlaskConical,
   Megaphone,
+  MessageSquare,
+  Settings,
   ShieldCheck,
   UserCheck,
   UserPlus,
@@ -42,6 +45,9 @@ const QUICK_ACTION_ICONS = {
   'incomplete-profiles': ClipboardCheck,
   'manage-announcements': Megaphone,
   'manage-events': CalendarDays,
+  'manage-communications': MessageSquare,
+  'view-reports': BarChart3,
+  'admin-settings': Settings,
 };
 
 const ACTIVITY_ICONS = {
@@ -49,6 +55,9 @@ const ACTIVITY_ICONS = {
   profile: Users,
   announcement: Megaphone,
   event: CalendarDays,
+  communication: MessageSquare,
+  settings: Settings,
+  report: BarChart3,
   review: ClipboardCheck,
   role: ShieldCheck,
   status: AlertCircle,
@@ -318,7 +327,7 @@ function AdminOverviewPage() {
             Quick Actions
           </h2>
           <p className="mt-0.5 text-xs text-brand-muted">
-            Shortcuts to Member Management, Events, and Announcements
+            Shortcuts to Member Management, Content, Communications, Reports, and Settings
           </p>
           <div className="mt-4 grid gap-3">
             {ADMIN_QUICK_ACTIONS.map((action) => {

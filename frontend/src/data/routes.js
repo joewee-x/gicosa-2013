@@ -14,6 +14,8 @@ export const APP_ROUTES = [
   { path: '/dashboard', label: 'Dashboard', title: 'Member Dashboard' },
   { path: '/dashboard/profile', label: 'My Profile', title: 'Member Profile' },
   { path: '/dashboard/settings', label: 'Account Settings', title: 'Account Settings' },
+  { path: '/dashboard/settings/notifications', label: 'Notification Preferences', title: 'Notification Preferences' },
+  { path: '/dashboard/notifications', label: 'Notifications', title: 'Notifications' },
   { path: '/dashboard/skills', label: 'My Skills', title: 'My Skills' },
   { path: '/dashboard/services', label: 'Services Offered', title: 'Services Offered' },
   { path: '/dashboard/businesses', label: 'My Business', title: 'My Business' },
@@ -28,7 +30,7 @@ export const APP_ROUTES = [
   { path: '/admin/events', label: 'Events', title: 'Events Management' },
   { path: '/admin/announcements', label: 'Announcements', title: 'Announcements' },
   { path: '/admin/communications', label: 'Communications', title: 'Communications' },
-  { path: '/admin/reports', label: 'Reports', title: 'Reports & Insights' },
+  { path: '/admin/reports', label: 'Reports & Insights', title: 'Reports & Insights' },
   { path: '/admin/settings', label: 'Settings', title: 'Admin Settings' },
   { path: '/admin/super-admin', label: 'Super Admin Management', title: 'Super Admin Management' },
 ];

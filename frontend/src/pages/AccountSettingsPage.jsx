@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../components/member/MemberProfileContext.jsx';
 
@@ -53,8 +54,8 @@ function PasswordField({ id, label, value, onChange, error, visible, onToggle, a
 }
 
 function AccountSettingsPage() {
-  useDocumentTitle('Account Settings | GICOSA');
-  const { profile, setProfile, notifications, setNotifications } = useMemberProfile();
+  useDocumentTitle('Account Settings');
+  const { profile, setProfile, notificationPreferences } = useMemberProfile();
   const formRef = useRef(null);
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
   const [passwordErrors, setPasswordErrors] = useState({});
@@ -171,26 +172,30 @@ function AccountSettingsPage() {
 
         <section className="rounded-2xl border border-brand-border bg-white p-5 sm:p-7" aria-labelledby="notifications-heading">
           <h2 id="notifications-heading" className="text-xl font-bold">Notification preferences</h2>
-          <p className="mt-2 text-sm text-brand-muted">Basic frontend preferences for the simulated member portal.</p>
-          <div className="mt-5 space-y-3">
-            {[
-              { id: 'opportunities', label: 'Opportunities and mentorship', description: 'Demo alerts for opportunities and support.' },
-              { id: 'communityUpdates', label: 'Community updates', description: 'Demo alerts for set news and announcements.' },
-            ].map((item) => (
-              <label key={item.id} className="flex items-start gap-3 rounded-xl border border-brand-border p-4">
-                <input
-                  type="checkbox"
-                  checked={notifications[item.id]}
-                  onChange={(event) => setNotifications((current) => ({ ...current, [item.id]: event.target.checked }))}
-                  className="mt-0.5 h-5 w-5 shrink-0 accent-brand-green focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
-                />
-                <span>
-                  <span className="block text-sm font-bold">{item.label}</span>
-                  <span className="mt-1 block text-sm text-brand-muted">{item.description}</span>
-                </span>
-              </label>
-            ))}
-          </div>
+          <p className="mt-2 text-sm text-brand-muted">
+            Channel and category preferences are managed in one place. All controls are simulated and never send real emails, SMS, or WhatsApp messages.
+          </p>
+          <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-brand-border p-4">
+              <dt className="text-xs font-bold uppercase tracking-wider text-brand-muted">Enabled channels</dt>
+              <dd className="mt-1 text-lg font-bold text-brand-text">
+                {Object.values(notificationPreferences.channels).filter(Boolean).length} of 4
+              </dd>
+            </div>
+            <div className="rounded-xl border border-brand-border p-4">
+              <dt className="text-xs font-bold uppercase tracking-wider text-brand-muted">Enabled categories</dt>
+              <dd className="mt-1 text-lg font-bold text-brand-text">
+                {Object.values(notificationPreferences.categories).filter(Boolean).length} of 5
+              </dd>
+            </div>
+          </dl>
+          <Link
+            to="/dashboard/settings/notifications"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-brand-green bg-brand-light-green px-4 py-2.5 text-xs font-bold text-brand-dark-green transition hover:bg-brand-green hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
+          >
+            Manage channel &amp; category preferences
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </section>
       </div>
 

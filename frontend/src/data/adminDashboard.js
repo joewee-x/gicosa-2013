@@ -181,6 +181,27 @@ export const ADMIN_QUICK_ACTIONS = Object.freeze([
     to: '/admin/events',
     status: 'Available',
   },
+  {
+    id: 'manage-communications',
+    title: 'Communications Centre',
+    description: 'Compose, preview, schedule, and simulate member broadcasts.',
+    to: '/admin/communications',
+    status: 'Available',
+  },
+  {
+    id: 'view-reports',
+    title: 'Reports & Insights',
+    description: 'Inspect live demo summaries and export safe CSV reports.',
+    to: '/admin/reports',
+    status: 'Available',
+  },
+  {
+    id: 'admin-settings',
+    title: 'Admin Settings',
+    description: 'Manage demonstration platform settings and view activity logs.',
+    to: '/admin/settings',
+    status: 'Available',
+  },
 ]);
 
 /**
@@ -289,73 +310,3 @@ export const INITIAL_ADMIN_DEMO_USERS = [
     note: 'Eligible fictional demo member',
   },
 ];
-
-export const ADMIN_PLACEHOLDER_SECTIONS = Object.freeze({
-  members: {
-    title: 'Members Management',
-    eyebrow: 'Administration — Future Module',
-    description:
-      'Full member roster search, verification workflows, incomplete-profile outreach, and account review will be implemented in a future milestone.',
-    plannedItems: [
-      'Searchable administrative roster with profile completion filters',
-      'Review and follow up on incomplete member profiles',
-      'Account status notes and verification controls (backend required)',
-      'Safe handling of private directory fields per executive permissions',
-    ],
-  },
-  events: {
-    title: 'Events Management',
-    eyebrow: 'Administration — Future Module',
-    description:
-      'Event creation, reunion planning, attendance tracking, and RSVP oversight are reserved for a future approved milestone.',
-    plannedItems: [
-      'Draft, schedule, and publish GICOSA Set 2013 gatherings',
-      'Manage venue, date, and event briefing details',
-      'Track member attendance and RSVP summaries',
-    ],
-  },
-  announcements: {
-    title: 'Announcements',
-    eyebrow: 'Administration — Future Module',
-    description:
-      'Drafting, approving, and publishing official association notices will be added in a future milestone.',
-    plannedItems: [
-      'Create and preview official set announcements',
-      'Categorize notices (welfare, reunions, general updates)',
-      'Publish history and editorial workflow (backend required)',
-    ],
-  },
-  communications: {
-    title: 'Communications',
-    eyebrow: 'Administration — Future Module',
-    description:
-      'Structured member outreach, broadcast templates, and welfare notification tools are planned for a future milestone.',
-    plannedItems: [
-      'Draft email and WhatsApp broadcast templates',
-      'Segment recipients by location or profile status (backend required)',
-      'Message delivery logs and consent respect',
-    ],
-  },
-  reports: {
-    title: 'Reports & Insights',
-    eyebrow: 'Administration — Future Module',
-    description:
-      'Exportable membership reports, engagement trends, and audit summaries will be implemented once verified backend data is available.',
-    plannedItems: [
-      'Profile completion and registration trend reports',
-      'Skill, service, and business participation summaries',
-      'Role-change and administrative audit log exports (backend required)',
-    ],
-  },
-  settings: {
-    title: 'Admin Settings',
-    eyebrow: 'Administration — Future Module',
-    description:
-      'Portal configuration, executive permission policies, and notification rules are prepared here for future implementation.',
-    plannedItems: [
-      'Role policy reference and future backend security checklist',
-      'Administrative notification preferences',
-      'Association branding and portal metadata configuration',
-    ],
-  },
-});

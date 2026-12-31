@@ -1,4 +1,6 @@
 import {
+  Bell,
+  BellRing,
   BriefcaseBusiness,
   CalendarDays,
   ContactRound,
@@ -18,11 +20,13 @@ import BrandLink from '../navigation/BrandLink.jsx';
 import DemoRoleSwitcher from '../auth/DemoRoleSwitcher.jsx';
 import { useMemberProfile } from '../member/MemberProfileContext.jsx';
 import { canAccessAdminPortal, getRoleMetadata } from '../../utils/roleAccess.js';
+import { countUnreadNotifications, getViewerSectors } from '../../utils/communicationHelpers.js';
 
 const DASHBOARD_LINKS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/dashboard/profile', label: 'My profile', icon: UserRound, end: false },
   { to: '/dashboard/settings', label: 'Account settings', icon: Settings, end: true },
+  { to: '/dashboard/settings/notifications', label: 'Notification Preferences', icon: BellRing, end: true },
   { to: '/dashboard/skills', label: 'My skills', icon: Sparkles, end: false },
   { to: '/dashboard/services', label: 'Services offered', icon: BriefcaseBusiness, end: true },
   { to: '/dashboard/businesses', label: 'My business', icon: BriefcaseBusiness, end: true },
@@ -32,33 +36,47 @@ const DASHBOARD_LINKS = [
   { to: '/dashboard/directory', label: 'Member Directory', icon: ContactRound, end: true },
   { to: '/dashboard/events', label: 'Events', icon: CalendarDays, end: false },
   { to: '/dashboard/announcements', label: 'Announcements', icon: Megaphone, end: false },
+  { to: '/dashboard/notifications', label: 'Notifications', icon: Bell, end: true, badge: 'unread' },
 ];
 
 function DashboardLayout() {
-  const { profile, currentRole } = useMemberProfile();
+  const { profile, currentRole, memberNotifications, adminMembers } = useMemberProfile();
   const showAdminLink = canAccessAdminPortal(currentRole);
   const roleMeta = getRoleMetadata(currentRole);
+  const unreadCount = countUnreadNotifications(
+    memberNotifications,
+    currentRole,
+    profile,
+    getViewerSectors(profile, adminMembers),
+  );
 
   return (
     <div className="min-h-screen bg-brand-neutral text-brand-text">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 overflow-y-auto border-r border-brand-border bg-white px-5 py-6 lg:flex lg:flex-col">
         <BrandLink inverse />
         <nav className="mt-8 space-y-1.5" aria-label="Member dashboard">
-          {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end }) => (
+          {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
+                `flex items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
                   isActive
                     ? 'bg-brand-light-green text-brand-green'
                     : 'text-brand-muted hover:bg-brand-neutral hover:text-brand-green'
                 }`
               }
             >
-              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-              {label}
+              <span className="flex items-center gap-3">
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                {label}
+              </span>
+              {badge === 'unread' && unreadCount > 0 && (
+                <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-brand-green px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  {unreadCount}
+                </span>
+              )}
             </NavLink>
           ))}
 
@@ -134,7 +152,7 @@ function DashboardLayout() {
 
         <nav className="border-b border-brand-border bg-white px-4 lg:hidden" aria-label="Member dashboard mobile">
           <div className="flex gap-2 overflow-x-auto py-2">
-            {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end }) => (
+            {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -147,6 +165,11 @@ function DashboardLayout() {
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
+                {badge === 'unread' && unreadCount > 0 && (
+                  <span className="rounded-full bg-brand-green px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    {unreadCount}
+                  </span>
+                )}
               </NavLink>
             ))}
 

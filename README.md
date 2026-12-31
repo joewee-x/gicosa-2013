@@ -23,7 +23,7 @@ npm --prefix frontend run build
 
 ## Current status
 
-Milestones 01–13 are implemented in `frontend/`. Milestones 11–13 provide the frontend-only admin portal, three-role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), Admin Members Management & Profile Review, and connected Events & Announcements Management backed by shared fictional datasets. Authentication, real persistence, and backend services are not implemented; client-side role checks are demonstrations only. Do not push changes unless explicitly requested.
+Milestones 01–14 are implemented in `frontend/` (all awaiting user review from Milestone 11 onward as applicable). Milestones 11–14 provide the frontend-only admin portal, three-role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), Admin Members Management & Profile Review, connected Events & Announcements Management, the Communications Centre (`/admin/communications`), Member Notification Centre (`/dashboard/notifications`) and Notification Preferences (`/dashboard/settings/notifications`), Reports & Insights with RFC 4180 CSV export (`/admin/reports`), and Admin Settings (`/admin/settings`) backed by shared fictional datasets and simulated-only delivery. Milestone 14 was recovered and completed from interrupted prior agent work. Authentication, real persistence, real email/SMS/WhatsApp delivery, and backend services are not implemented; client-side role checks are demonstrations only. Do not begin Milestone 15 until Milestone 14 is reviewed and explicitly approved. Do not push changes unless explicitly requested.
 
 ## Vercel deployment
 

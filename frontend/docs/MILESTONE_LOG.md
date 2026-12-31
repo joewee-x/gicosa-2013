@@ -544,6 +544,48 @@ Implement a connected, frontend-only Events and Announcements system across the 
 ### Next Milestone
 Do not begin Milestone 14 until the user reviews and explicitly approves Milestone 13.
 
+---
+
+## Milestone 14 — Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings
+
+- **Milestone Number:** 14
+- **Title:** Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** `__M14_SHORT_HASH__` (full: `__M14_COMMIT_HASH__`)
+- **Recovery Note:** Started by Google Antigravity, which stopped mid-milestone; recovered in place by another agent. All 13 Antigravity-created M14 source modules and 9 modified tracked files were preserved and completed — no reset, clean, stash, restore, push, or deploy was performed.
+- **Detailed Record:** [docs/milestones/14-communications-reports-insights-admin-settings.md](./milestones/14-communications-reports-insights-admin-settings.md)
+
+### Objective & Scope
+Deliver frontend-only Communications Centre, member Notification Centre, Notification Preferences, Reports & Insights (with RFC 4180 CSV export), and Admin Settings using a single shared `MemberProfileContext` state source. Preserve three-role RBAC (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), privacy rules, and Milestones 01–13 without backend, database, real APIs, chart libraries, test runners, or new npm packages.
+
+### Summary of Completed Work
+- Preserved and completed Antigravity's 13 new source files: `src/data/communications.js` (6 seed communications: 2 `DRAFT`, 1 `SCHEDULED`, 2 `SENT`, 1 `FAILED`; 4 simulated channels, 4 audiences), `src/data/notifications.js` (6 seed notifications; 4×5 default notification preferences), `src/data/adminSettings.js` (`DEFAULT_ADMIN_SETTINGS` 16 fields with placeholder contact values), `src/utils/communicationHelpers.js`, `src/utils/reportHelpers.js`, `src/utils/adminSettingsHelpers.js`, `AdminCommunicationForm.jsx`, `CommunicationPreviewModal.jsx`, `AdminCommunicationsPage.jsx`, `AdminReportsPage.jsx`, `AdminSettingsPage.jsx`, `MemberNotificationsPage.jsx`, and `NotificationPreferencesPage.jsx`.
+- Repaired and hardened `MemberProfileContext.jsx`: added role-guarded (`canAccessAdminPortal`), allowlisted (`EDITABLE_COMMUNICATION_FIELDS`, `EDITABLE_ADMIN_SETTINGS_FIELDS`), validated context actions for communications (`createCommunication`, `updateCommunication`, `sendCommunication`, `scheduleCommunication`, `cancelScheduledCommunication`, `deleteCommunication`), notifications (`markNotificationRead`, `markAllNotificationsRead`), preferences (`updateNotificationPreferences`), settings (`updateAdminSettings`, `resetAdminSettings`), and CSV logging (`logReportExport`). Removed legacy competing `notifications`/`setNotifications` slice.
+- Enforced simulated-only delivery: only `IN_APP` sends create `memberNotifications` items (`SENT` status); `EMAIL`/`WHATSAPP`/`SMS` record simulated delivery counts only. Centralized `isNotificationVisibleToMember` (status, audience `ADMINISTRATORS`/`BY_SECTOR`/`ALL_MEMBERS`/`ACTIVE_MEMBERS`, fail-closed unknown audiences) applied to lists, filters, unread badges, and mark-read actions, bridged across the two sector schemas by `getViewerSectors`.
+- Replaced M11 placeholders at `/admin/communications`, `/admin/reports`, and `/admin/settings` with full pages; added `/dashboard/notifications` and `/dashboard/settings/notifications`. Updated admin/member nav, `DashboardPage` quick-access cards, `AdminOverviewPage` quick-action icons and activity categories, and `routes.js`. Updated `AccountSettingsPage` to a read-only live preference summary and fixed its duplicate document-title suffix. Deleted unused `AdminSectionPlaceholderPage.jsx` and removed `ADMIN_PLACEHOLDER_SECTIONS`.
+- Implemented live derived reports (membership status/location/sector/occupation/completion, registration-date month snapshot explicitly not labelled growth, events by status/category, announcements by status/priority, communications by status/channel) with CSS-only bars, date-range and per-section filters, and RFC 4180 CSV export of filtered rows excluding passwords, tokens, emails, phones, and WhatsApp contacts. Settings include general association placeholders, platform preferences (`compactTables` live-drives Communications desktop table density), informational membership/privacy policy flags (never close `/register` or overwrite member preferences), and filterable `adminActivity` history. Both `ADMIN` and `SUPER_ADMIN` may save/reset settings (ADR-031).
+
+### Testing & Build Results
+All verification scripts ran from outside the repo in `C:\Users\chind\AppData\Local\Temp\opencode\` (not committed; no test runner added to `package.json`). Node `v26.15.1`, Chrome `159.0.8154.113` over CDP, against existing Vite dev server `http://localhost:5173/` (left running).
+- Pure Node assertions: `node "C:\Users\chind\AppData\Local\Temp\opencode\verify-m14-unit.mjs"` — **exit 0, PASSED** (`All 10 pure-module assertion groups passed.`).
+- Functional Chrome CDP suite A: `node "C:\Users\chind\AppData\Local\Temp\opencode\verify-m14-browser-a.mjs"` — **exit 0, PASSED** (`ALL 13 browser functional assertion groups PASSED.`) across `MEMBER`, `ADMIN`, `SUPER_ADMIN` with SPA state persistence, 8 `/admin/*` URL denials for `MEMBER`, privacy/unread/read filters, 4×5 preferences sync to Account Settings, full Communications lifecycle, 4 CSV downloads parsed with RFC 4180 and verified row counts/no PII, settings tabs/validation/save/`compactTables`/reset/informational flags, and M11–M13 regressions. Zero page errors, `console.error` calls, or non-favicon HTTP ≥400 responses.
+- Viewport & mobile Chrome CDP suite B: `node "C:\Users\chind\AppData\Local\Temp\opencode\verify-m14-browser-b.mjs"` — **exit 0, PASSED** (`ALL 17 viewport & mobile interaction assertion groups PASSED.`) — 9 direct full-page loads and 111 route × viewport combinations (`1440×900`, `768×1024`, `390×844`) plus mobile chip nav, mobile notification details, admin drawer, preview modal bounds at 390/768, CSS report bars, mobile CSV, settings reset modal, and Super Admin page at 390. Zero horizontal overflow, broken images, oversized inputs, console errors, page errors, failed requests, and **0 console/log warnings**.
+- Extra M11–M13 regression: `node "C:\Users\chind\AppData\Local\Temp\opencode\verify-m14-m13-regression.mjs"` — **exit 0, 3/3 PASSED** (seed event/announcement visibility per status for `MEMBER`, `MEMBER` blocked from `/admin/members/gicosa-demo-001`, `ADMIN` member detail has 0 promote/revoke buttons, `SUPER_ADMIN` management loads).
+- Production build: `npm --prefix frontend run build` — **exit 0, PASSED** on both runs:
+  - With final source (pre-doc): Vite `8.4.6`, `✓ built in 438ms`; `dist/index.html` `1.15 kB` (gzip `0.55 kB`), CSS `71.56 kB` (`index-DISOuR26.css`, gzip `11.76 kB`), JS `787.35 kB` (`index-Byg3GBg2.js`, gzip `185.05 kB`).
+  - Re-runs on the committed tree after `.md` doc updates: Vite `8.4.6`, `✓ 2347 modules transformed`, `✓ built in 518ms` / `✓ built in 413ms` (byte-identical outputs); `dist/index.html` `1.15 kB` (gzip `0.55 kB`), `dist/assets/index-6BGROa1E.css` `71.65 kB` (gzip `11.77 kB`), `dist/assets/index-CVyZQCSP.js` `787.35 kB` (gzip `185.05 kB`). (Tiny CSS delta is from Tailwind v4 scanning Markdown utility examples; no `src/` file changed after tests passed.) Only pre-existing >500 kB chunk advisory.
+
+### Known Limitations
+- In-memory React state resets on full page reload; client-side RBAC/privacy is a demonstration only, not real security.
+- Delivery is simulated only; scheduled messages do not auto-send when time passes; preference flags do not suppress Notification Centre items; policy flags (`registrationOpen`, `defaultDirectoryVisibility`, default notify flags) are informational only.
+- `getViewerSectors` bridges employment-type `profile.employmentSector` and industry-sector roster `employmentSector` via `fullName` matching (requires immutable user IDs and normalized schema on a real backend).
+- M11 static `ADMIN_DEMO_STATS` and `ADMIN_DEMO_NOTIFICATIONS` sample bell items remain (labelled Sample Data) alongside live datasets; `DemoRoleSwitcher` is demo-only; `/favicon.ico` 404, Vite >500 kB chunk warning, pre-existing duplicate `| GICOSA` titles on several M08–M10 pages (e.g. `/dashboard/directory`), and outdated live Vercel deployment are unchanged.
+
+### Next Milestone
+Milestone 14 is implemented and awaiting user review. Do not begin Milestone 15 until the user reviews and explicitly approves Milestone 14.
+
+---
+
 ## Future Work (Not Authorized)
 
-Milestone 14 and later work require explicit Milestone 13 approval and separate scoping. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content storage, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.
+Milestone 15 and later work require explicit Milestone 14 review/approval and separate scoping (Milestones 06–14 also remain marked as awaiting user review). Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content/communication storage, real email/WhatsApp/SMS delivery providers, server-side scheduling, server-enforced RBAC/report field projections, approved association content/media/contact details, deployment publishing and Vercel configuration remain outside the current frontend-only milestone.

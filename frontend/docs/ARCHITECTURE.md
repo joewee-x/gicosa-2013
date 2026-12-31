@@ -15,54 +15,55 @@ index.html
         └── StrictMode
               └── BrowserRouter (react-router-dom)
                     └── App (src/App.jsx)
-                          └── Routes
-                                ├── MainLayout
-                                │     ├── Navbar
-                                │     ├── `/` → HomePage
-                                │     ├── `/about` → AboutPage
-                                │     ├── `/members` → MembersPage
-                                │     ├── `/executives` → ExecutivesPage
-                                │     ├── `/gallery` → GalleryPage
-                                │     ├── `/news` → NewsPage
-                                │     ├── `/impact` → ImpactPage
-                                │     ├── `/businesses` → BusinessesPage
-                                │     ├── `/donate` → DonatePage
-                                │     ├── `/contact` → ContactPage
-                                │     └── Footer
-                                ├── AuthLayout
-                                │     ├── `/login` → LoginPage
-                                │     └── `/register` → RegisterPage
-                                ├── MemberProfileProvider
-                                │     └── DashboardLayout
-                                │           ├── `/dashboard` → DashboardPage
-                                │           ├── `/dashboard/profile/:section` → MemberProfilePage
-                                │           ├── `/dashboard/settings` → AccountSettingsPage
-                                │           ├── `/dashboard/skills` → ProfessionalModulesPage
-                                │           ├── `/dashboard/services` → ProfessionalModulesPage
-                                │           ├── `/dashboard/businesses` → ProfessionalModulesPage
-                                │           ├── `/dashboard/opportunities` → OpportunitiesPage
-                                │           ├── `/dashboard/mentorship` → MentorshipPage
-                                │           ├── `/dashboard/community` → CommunitySupportPage
-                                │           ├── `/dashboard/directory` → MemberDirectoryPage
-                                │           │     └── `/dashboard/directory/:memberId` → generic unavailable state
-                                │           ├── `/dashboard/events` → MemberEventsPage
-                                │           ├── `/dashboard/events/:eventId` → MemberEventDetailPage
-                                │           ├── `/dashboard/announcements` → MemberAnnouncementsPage
-                                │           └── `/dashboard/announcements/:announcementId` → MemberAnnouncementDetailPage
-                                ├── RoleGuard (ADMIN, SUPER_ADMIN)
-                                │     └── AdminLayout
-                                │           ├── `/admin` → AdminOverviewPage
-                                │           ├── `/admin/members` → AdminMembersPage
-                                │           ├── `/admin/members/:memberId` → AdminMemberDetailPage
-                                │           ├── `/admin/events` → AdminEventsPage
-                                │           ├── `/admin/announcements` → AdminAnnouncementsPage
-                                │           ├── `/admin/communications` → AdminSectionPlaceholderPage
-                                │           ├── `/admin/reports` → AdminSectionPlaceholderPage
-                                │           ├── `/admin/settings` → AdminSectionPlaceholderPage
-                                │           └── RoleGuard (SUPER_ADMIN, embedded)
-                                │                 └── `/admin/super-admin` → SuperAdminManagementPage
-                                └── Fallback "*" route
-                                      └── PlaceholderPage (isNotFound=true)
+                          └── MemberProfileProvider (wraps Routes; shared across member & admin trees)
+                                └── Routes
+                                      ├── MainLayout
+                                      │     ├── Navbar
+                                      │     ├── `/` → HomePage
+                                      │     ├── `/about` → AboutPage
+                                      │     ├── `/members` → MembersPage
+                                      │     ├── `/executives` → ExecutivesPage
+                                      │     ├── `/gallery` → GalleryPage
+                                      │     ├── `/news` → NewsPage
+                                      │     ├── `/impact` → ImpactPage
+                                      │     ├── `/businesses` → BusinessesPage
+                                      │     ├── `/donate` → DonatePage
+                                      │     ├── `/contact` → ContactPage
+                                      │     └── Footer
+                                      ├── AuthLayout
+                                      │     ├── `/login` → LoginPage
+                                      │     └── `/register` → RegisterPage
+                                      ├── DashboardLayout
+                                      │     ├── `/dashboard` → DashboardPage
+                                      │     ├── `/dashboard/profile` and `/dashboard/profile/:section` → MemberProfilePage
+                                      │     ├── `/dashboard/settings` → AccountSettingsPage
+                                      │     ├── `/dashboard/settings/notifications` → NotificationPreferencesPage
+                                      │     ├── `/dashboard/notifications` → MemberNotificationsPage
+                                      │     ├── `/dashboard/skills` → ProfessionalModulesPage (`kind="skills"`)
+                                      │     ├── `/dashboard/services` → ProfessionalModulesPage (`kind="services"`)
+                                      │     ├── `/dashboard/businesses` → ProfessionalModulesPage (`kind="businesses"`)
+                                      │     ├── `/dashboard/opportunities` → OpportunitiesPage
+                                      │     ├── `/dashboard/mentorship` → MentorshipPage
+                                      │     ├── `/dashboard/community` → CommunitySupportPage
+                                      │     ├── `/dashboard/directory` → MemberDirectoryPage
+                                      │     ├── `/dashboard/directory/:memberId` → DirectoryProfileUnavailablePage
+                                      │     ├── `/dashboard/events` → MemberEventsPage
+                                      │     ├── `/dashboard/events/:eventId` → MemberEventDetailPage
+                                      │     ├── `/dashboard/announcements` → MemberAnnouncementsPage
+                                      │     └── `/dashboard/announcements/:announcementId` → MemberAnnouncementDetailPage
+                                      ├── `/admin` wrapped in RoleGuard (ADMIN_PORTAL_ALLOWED_ROLES) → AdminLayout
+                                      │     ├── index (`/admin`) → AdminOverviewPage
+                                      │     ├── `members` → AdminMembersPage
+                                      │     ├── `members/:memberId` → AdminMemberDetailPage
+                                      │     ├── `events` → AdminEventsPage
+                                      │     ├── `announcements` → AdminAnnouncementsPage
+                                      │     ├── `communications` → AdminCommunicationsPage
+                                      │     ├── `reports` → AdminReportsPage
+                                      │     ├── `settings` → AdminSettingsPage
+                                      │     └── RoleGuard (SUPER_ADMIN_ALLOWED_ROLES, embedded)
+                                      │           └── `super-admin` (`/admin/super-admin`) → SuperAdminManagementPage
+                                      └── Fallback "*" route
+                                            └── PlaceholderPage (isNotFound=true)
 ```
 
 Global CSS enters through `src/main.jsx` importing `src/index.css`, which imports `tailwindcss` and `src/styles/tokens.css`.
@@ -85,10 +86,10 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   └── images/.gitkeep        # Reserved for local images
     ├── components/
     │   ├── common/                # Cloudinary image and reusable inner-page blocks
-    │   ├── admin/                 # AdminMemberEditForm, MemberStatusConfirmModal
+    │   ├── admin/                 # AdminMemberEditForm, MemberStatusConfirmModal, AdminEventForm, AdminAnnouncementForm, AdminCommunicationForm, CommunicationPreviewModal (+ content badges/modals)
     │   ├── auth/                  # AuthPageCard, AuthField, RoleGuard, DemoRoleSwitcher
     │   ├── layout/                # MainLayout, AuthLayout, DashboardLayout, AdminLayout, Footer
-    │   ├── member/                # MemberProfileContext (shared profile, modules, demo role/admin member state)
+    │   ├── member/                # MemberProfileContext (single shared store: profile, modules, role/admin roster, events, announcements, communications, notifications, preferences, settings, activity)
     │   ├── home/                  # Homepage-only sections
     │   └── navigation/            # Navbar, BrandLink
     ├── data/
@@ -96,6 +97,11 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   ├── roles.js               # Role constants, metadata, demo switcher flag
     │   ├── adminDashboard.js      # Fictional admin notifications, quick actions, activity, demo users
     │   ├── adminMembers.js        # Unified 12-record fictional admin member dataset + allowlist
+    │   ├── events.js              # Fictional events dataset (7 records), statuses, categories, presets, allowlist
+    │   ├── announcements.js       # Fictional announcements dataset (6 records), statuses, priorities, categories, allowlist
+    │   ├── communications.js      # M14 simulated communications dataset (6 seeds), statuses, channels, audiences, priorities, categories, allowlist
+    │   ├── notifications.js       # M14 member notification seeds, default 4×5 preferences, preference channel/category metadata
+    │   ├── adminSettings.js       # M14 DEFAULT_ADMIN_SETTINGS (16 fields), editable allowlist, boolean fields
     │   ├── navigation.js          # Primary and footer navigation data
     │   ├── memberDirectory.js     # Fictional member directory dataset
     │   ├── innerPages.js          # Replaceable copy and pending states for inner pages
@@ -103,15 +109,18 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   ├── images.js              # Centralized image references
     │   └── siteConfig.js          # Site identity, footer copy, fallback copy
     ├── hooks/
-    │   └── useDocumentTitle.js    # Shared page-title hook
-    ├── pages/                     # Public/auth/member screens + AccessDeniedPage + pages/admin/
+    │   └── useDocumentTitle.js    # Shared page-title hook (appends ` | GICOSA`)
+    ├── pages/                     # Public/auth/member screens (incl. MemberNotificationsPage, NotificationPreferencesPage) + AccessDeniedPage + pages/admin/
     ├── styles/
     │   ├── .gitkeep
     │   └── tokens.css             # Tailwind v4 @theme static tokens + :root vars
     ├── utils/
     │   ├── adminMemberHelpers.js     # Search, filters, stats, validation, completion labels
     │   ├── memberDirectoryPrivacy.js # Safe allowlisted directory projection
-    │   └── roleAccess.js             # Fail-closed RBAC & mutation policy helpers
+    │   ├── roleAccess.js             # Fail-closed RBAC & mutation policy helpers
+    │   ├── communicationHelpers.js   # M14 comm allowlist/validation/lifecycle/stats/audience + notification visibility & sector bridge
+    │   ├── reportHelpers.js          # M14 pure report builders, date-range filter, RFC 4180 CSV builder & Blob download
+    │   └── adminSettingsHelpers.js   # M14 settings patch allowlist, validation & http(s) URL guard
     ├── App.jsx                    # Route table
     ├── main.jsx                   # React root + BrowserRouter + global CSS import
     └── index.css                  # Tailwind import, @layer base, @layer components
@@ -125,7 +134,7 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
 | `vite.config.js` | Registers `@vitejs/plugin-react` and `@tailwindcss/vite` | Implemented & Verified |
 | `package.json` | Defines package name (`gicosa2013-frontend`), `"type": "module"`, scripts (`dev`, `build`, `preview`), dependencies | Implemented & Verified |
 | `src/main.jsx` | Renders `<App />` inside `<StrictMode>` and `<BrowserRouter>`, imports `src/index.css` | Implemented & Verified |
-| `src/App.jsx` | Maps `APP_ROUTES` to `<Route>` elements and defines `*` fallback | Implemented & Verified |
+| `src/App.jsx` | Wraps `<Routes>` in `MemberProfileProvider`; maps public/auth/dashboard/admin routes (with `RoleGuard` on `/admin` and nested `/admin/super-admin`) and defines `*` fallback | Implemented & Verified |
 | `.gitignore` | Excludes `node_modules/`, `dist/`, `dist-ssr/`, `.env*`, keys, logs, editor/OS artifacts | Implemented & Verified |
 
 ## 3. Routing Configuration (Current)
@@ -151,13 +160,15 @@ export const APP_ROUTES = [
 
 - `/` renders `HomePage`; the nine public inner routes map to their dedicated page components through `PUBLIC_PAGE_COMPONENTS` in `src/App.jsx`.
 - `/login` and `/register` render dedicated `LoginPage` and `RegisterPage` components inside `AuthLayout`.
-- `/dashboard`, `/dashboard/profile`, and `/dashboard/settings` render dedicated member-dashboard components inside `DashboardLayout` and `MemberProfileProvider`.
-- `/dashboard/directory` renders a privacy-projected fictional member directory inside the same dashboard provider/layout. Previews resolve only against currently visible projected members. `/dashboard/directory/:memberId` renders a generic “unavailable or private” state without looking up or revealing any record.
-- Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users. Registration has a frontend-only welcome and onboarding-preview state; successful validation clears password fields and explicitly reports that no account was created.
-- `/admin` is guarded by `RoleGuard` (`ADMIN`, `SUPER_ADMIN`) and rendered inside `AdminLayout`. It displays live statistics derived from `adminMembers`; `/admin/super-admin` adds an embedded `SUPER_ADMIN`-only `RoleGuard`.
+- `MemberProfileProvider` wraps `<Routes>` in `src/App.jsx`, so `DashboardLayout` routes and `AdminLayout` routes share the **same** context instance during SPA navigation (full page reloads reinitialize state). `/dashboard`, `/dashboard/profile`, `/dashboard/profile/:section`, and `/dashboard/settings` render dedicated member-dashboard components inside `DashboardLayout`.
+- `/dashboard/directory` renders a privacy-projected fictional member directory inside the same dashboard layout/provider. Previews resolve only against currently visible projected members. `/dashboard/directory/:memberId` renders `DirectoryProfileUnavailablePage` (a generic “unavailable or private” state) without looking up or revealing any record.
+- Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users. Registration has a frontend-only welcome and onboarding-preview state; successful validation clears password fields and explicitly reports that no account was created. Public registration always assigns `MEMBER` regardless of admin settings.
+- `/admin` is guarded by `RoleGuard` (`ADMIN_PORTAL_ALLOWED_ROLES` = `ADMIN`, `SUPER_ADMIN`) and rendered inside `AdminLayout`. It displays M11 sample summary cards (`ADMIN_DEMO_STATS`) plus live statistics/sections derived from `adminMembers` and live quick-action counts/activity; `/admin/super-admin` adds an embedded `RoleGuard` (`SUPER_ADMIN_ALLOWED_ROLES`) around `SuperAdminManagementPage`.
 - `/admin/members` and `/admin/members/:memberId` render `AdminMembersPage` and `AdminMemberDetailPage` inside the admin guard/layout. `/admin/members?view=incomplete` initializes the incomplete-profile filter.
-- `/admin/events` and `/admin/announcements` render `AdminEventsPage` and `AdminAnnouncementsPage` inside the admin guard/layout; `/admin/communications`, `/admin/reports`, and `/admin/settings` remain `AdminSectionPlaceholderPage` placeholders.
+- `/admin/events` and `/admin/announcements` render `AdminEventsPage` and `AdminAnnouncementsPage` inside the admin guard/layout.
+- Milestone 14 replaces the final three M11 placeholders: `/admin/communications` renders `AdminCommunicationsPage`, `/admin/reports` renders `AdminReportsPage` (metadata label `Reports & Insights` in `src/data/routes.js`), and `/admin/settings` renders `AdminSettingsPage` — all inside the `ADMIN`/`SUPER_ADMIN` `RoleGuard` + `AdminLayout` branch. `AdminSectionPlaceholderPage.jsx` was deleted after M14 because no route imports it.
 - `/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, and `/dashboard/announcements/:announcementId` render member-facing views inside `DashboardLayout` backed by shared `MemberProfileContext` state.
+- `/dashboard/notifications` renders `MemberNotificationsPage` and `/dashboard/settings/notifications` renders `NotificationPreferencesPage` inside `DashboardLayout` for all three demo roles (`MEMBER`, `ADMIN`, `SUPER_ADMIN`); notification item visibility inside the Notification Centre is further scoped per viewer role/audience/sectors via `isNotificationVisibleToMember`.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
 - Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
 - Active route state uses React Router `<NavLink>` (`end={route.path === '/'}`).
@@ -178,11 +189,18 @@ export const APP_ROUTES = [
 - `adminMembers.js` — Single unified fictional admin roster (12 records), `ACCOUNT_STATUSES`, and `EDITABLE_ADMIN_MEMBER_FIELDS` allowlist.
 - `events.js` — Fictional events dataset (7 records), `EVENT_STATUSES`, `EVENT_CATEGORIES`, `EVENT_DEMO_IMAGE_PRESETS`, and `EDITABLE_EVENT_FIELDS`.
 - `announcements.js` — Fictional announcements dataset (6 records), `ANNOUNCEMENT_STATUSES`, `ANNOUNCEMENT_PRIORITIES`, `ANNOUNCEMENT_CATEGORIES`, and `EDITABLE_ANNOUNCEMENT_FIELDS`.
-- `src/utils/roleAccess.js` — Fail-closed RBAC and promotion/revocation policy helpers.
+- `communications.js` — Milestone 14 fictional communications dataset (6 seeds: 2 `DRAFT`, 1 `SCHEDULED`, 2 `SENT`, 1 `FAILED`), `COMMUNICATION_STATUSES`, `COMMUNICATION_CHANNELS` (all `simulated: true`), `COMMUNICATION_AUDIENCES` (`ALL_MEMBERS`, `ACTIVE_MEMBERS`, `ADMINISTRATORS`, `BY_SECTOR`), `COMMUNICATION_PRIORITIES`, `COMMUNICATION_CATEGORIES`, and `EDITABLE_COMMUNICATION_FIELDS` (8 fields).
+- `notifications.js` — Milestone 14 member notification seeds (`INITIAL_MEMBER_NOTIFICATIONS`, 6 records), `DEFAULT_NOTIFICATION_PREFERENCES` (4 channels + 5 categories), `NOTIFICATION_PREFERENCE_CHANNELS`, `NOTIFICATION_PREFERENCE_CATEGORIES`, and `NOTIFICATION_FILTER_CATEGORIES`.
+- `adminSettings.js` — Milestone 14 `DEFAULT_ADMIN_SETTINGS` (16 fields, placeholder-only contact values), `EDITABLE_ADMIN_SETTINGS_FIELDS`, and `ADMIN_SETTINGS_BOOLEAN_FIELDS`.
+- `src/utils/roleAccess.js` — Fail-closed RBAC and promotion/revocation policy helpers (`canAccessAdminPortal` unchanged).
 - `src/utils/adminMemberHelpers.js` — Pure search, compose filters, stats, field labels, and validation helpers built on the shared `calculateProfileCompletion` utility.
 - `src/utils/eventHelpers.js` — Pure visibility, timing classification, URL check, stats, filtering, formatting, and validation helpers for events.
 - `src/utils/announcementHelpers.js` — Pure visibility, priority sorting, stats, filtering, formatting, and validation helpers for announcements.
 - `src/utils/memberDirectoryPrivacy.js` — Reusable visibility guard and allowlisted directory projection.
+- `src/utils/communicationHelpers.js` — Milestone 14 communication allowlisting (`pickCommunicationFields`), validation (`validateCommunicationForm` with future `scheduledFor` check and sector membership), status transition guards, audience filtering/preview/counts (`getAudienceMembers`, `getAudiencePreview`, `calculateAudienceCount`, `getAudienceSectors`), stats/search filters, `getViewerSectors` sector-schema bridge, and `isNotificationVisibleToMember` / `countUnreadNotifications` / `filterMemberNotifications`.
+- `src/utils/reportHelpers.js` — Pure report builders (`buildMembershipReport`, `buildEventsReport`, `buildAnnouncementsReport`, `buildCommunicationsReport`), inclusive `filterItemsByDateRange`, RFC 4180 `escapeCsvCell` / `buildCsvString`, and Blob-based `downloadCsvFile`.
+- `src/utils/adminSettingsHelpers.js` — `pickAdminSettingsPatch` allowlist, `validateAdminSettings`, and `isSafeHttpUrl` (`http:`/`https:` protocol check).
+- **Shared state (`src/components/member/MemberProfileContext.jsx`):** single React context for profile, community modules, demo `currentRole`, `adminUsers`, `adminMembers`, `events`, `announcements`, `communications`, `memberNotifications`, `notificationPreferences`, `adminSettings`, and `adminActivity`. All M14 admin mutations and `logReportExport` require `canAccessAdminPortal(currentRole)`, apply allowlists/validation/lifecycle guards inside context, and prepend entries to `adminActivity`. Legacy `notifications`/`setNotifications` state was removed in M14.
 
 ### Image Delivery
 
@@ -232,6 +250,9 @@ export const APP_ROUTES = [
 - `src/components/common/` contains `InnerPageHero`, `SectionHeading`, `InfoCard`, `EmptyState`, `PendingSearch`, and `CloudinaryImage`.
 - `src/components/admin/AdminMemberEditForm.jsx` provides allowlisted admin profile editing with inline validation; `src/components/admin/MemberStatusConfirmModal.jsx` handles suspend/reactivate confirmation from both roster and detail pages.
 - `src/pages/admin/AdminMembersPage.jsx`, `AdminMemberDetailPage.jsx`, and `AdminOverviewPage.jsx` consume `adminMembers` and `adminActivity` from `MemberProfileContext` so statistics, recent registrations, and activity stay synchronized with simulated admin edits and status changes.
+- Milestone 14 admin pages/components: `src/pages/admin/AdminCommunicationsPage.jsx` (summary cards, search/filters, responsive table/cards, inline details, confirmation flows) uses `src/components/admin/AdminCommunicationForm.jsx` and `CommunicationPreviewModal.jsx`; `src/pages/admin/AdminReportsPage.jsx` renders four derived report sections with CSS bars and filtered CSV exports; `src/pages/admin/AdminSettingsPage.jsx` renders ARIA tabs, validated settings forms, and filterable `adminActivity` history. All consume `MemberProfileContext`.
+- Milestone 14 member pages: `src/pages/MemberNotificationsPage.jsx` (viewer-scoped notification list, unread counts, mark one/all read, expandable details, category/read filters) and `src/pages/NotificationPreferencesPage.jsx` (4-channel × 5-category preferences form). `AccountSettingsPage.jsx` displays a read-only live summary of `notificationPreferences` and links to `/dashboard/settings/notifications`; `DashboardLayout.jsx` renders Notifications (with live unread badge) and Notification Preferences links; `DashboardPage.jsx` and `AdminOverviewPage.jsx` link into the new routes; `AdminLayout.jsx` adds Communications, Reports & Insights, and Settings nav items plus bell-popover footer links.
+- `AdminSectionPlaceholderPage.jsx` no longer exists (deleted in Milestone 14). `PlaceholderPage.jsx` remains only for unmatched `*` routes (and unimplemented route fallbacks).
 - `src/data/innerPages.js` holds public-page copy; public `/members` remains a placeholder until verified membership content is supplied. The separate member-platform directory uses clearly labelled fictional data.
 - The About page uses the already verified emblem from `IMAGES.branding.emblem`; other missing inner-page media is represented by an empty state. The shared header and footer also use this centralized emblem.
 - Auth pages reuse `BrandLink`'s inverse color variant and `IMAGES.branding.emblem`; they do not add image or design-token configuration.
@@ -251,8 +272,8 @@ export const APP_ROUTES = [
 1. Keep the route definition in `src/data/routes.js` (update metadata if needed).
 2. Store replaceable copy/items in a module under `src/data/`.
 3. Create the page component in `src/pages/<PageName>Page.jsx` using semantic HTML and existing design tokens/components.
-4. Register the component in `src/App.jsx` inside the appropriate layout route (`MainLayout` or `AuthLayout`) instead of `PlaceholderPage`.
-5. Keep `PlaceholderPage.jsx` for the unknown-route fallback; auth pages now have dedicated route components.
+4. Register the component in `src/App.jsx` inside the appropriate layout route (`MainLayout`, `AuthLayout`, `DashboardLayout` inside `MemberProfileProvider`, or `/admin` `RoleGuard` + `AdminLayout`) instead of `PlaceholderPage`.
+5. Keep `PlaceholderPage.jsx` for the unknown-route fallback; all other current routes have dedicated page components (or `DirectoryProfileUnavailablePage` for `/dashboard/directory/:memberId`).
 
 ### How to Create Reusable Components
 
