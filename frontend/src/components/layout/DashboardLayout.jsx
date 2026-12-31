@@ -1,10 +1,12 @@
 import {
   BriefcaseBusiness,
+  CalendarDays,
   ContactRound,
   Handshake,
   HeartHandshake,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   Settings,
   ShieldCheck,
   Sparkles,
@@ -28,6 +30,8 @@ const DASHBOARD_LINKS = [
   { to: '/dashboard/mentorship', label: 'Mentorship', icon: UsersRound, end: true },
   { to: '/dashboard/community', label: 'Community support', icon: HeartHandshake, end: true },
   { to: '/dashboard/directory', label: 'Member Directory', icon: ContactRound, end: true },
+  { to: '/dashboard/events', label: 'Events', icon: CalendarDays, end: false },
+  { to: '/dashboard/announcements', label: 'Announcements', icon: Megaphone, end: false },
 ];
 
 function DashboardLayout() {

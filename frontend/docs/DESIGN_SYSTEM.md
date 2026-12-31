@@ -207,3 +207,11 @@ The `/admin` portal reuses the existing GICOSA institutional tokens with a disti
 ## 13. Admin Member Management & Profile Review UI
 
 Milestone 12 reuses the same institutional token set: white `rounded-2xl`/`rounded-3xl` cards on the neutral admin canvas, green/yellow completion progress tracks (`bg-brand-green` for complete, `bg-brand-yellow` for incomplete), light-green initials avatars, pale-yellow demo badges, red-50/red-800 suspended and validation states, and visible green focus rings. The roster uses a desktop table and stacked cards below `lg`, matching the portal's existing responsive table convention. The status confirmation modal reuses the established dialog treatment (`role="dialog"`, backdrop, `shadow-card-elevated`) with red emphasis for suspension and green for reactivation. No new design tokens, fonts, images, shadows, or UI dependencies were introduced.
+
+## 14. Events and Announcements Management UI
+
+Milestone 13 extends the same institutional visual language without adding tokens, fonts, or dependencies:
+- **Event Status & Timing Badges:** Published/Upcoming (`bg-brand-light-green text-brand-dark-green`), Draft (`bg-brand-pale-yellow text-brand-black`), Completed/Past (`bg-brand-neutral text-brand-muted`/`text-brand-text`), and Featured (`bg-brand-yellow text-brand-black`).
+- **Announcement Priority Distinction:** `NORMAL` uses clean white bordered cards; `IMPORTANT` adds a `border-l-4 border-l-brand-yellow` accent, subtle `bg-brand-pale-yellow/40` tint, pale-yellow badge, and detail banner; `URGENT` adds a `border-l-4 border-l-red-600` accent, subtle `bg-red-50/35` tint, red badge, and red detail banner.
+- **Event Cover Images & Fallbacks:** `EventCoverImage` wraps `CloudinaryImage` inside `aspect-[16/9]` containers with a forest-green branded fallback card when empty or on load error; emblem presets use `object-contain` on a neutral background.
+- **Confirmation Dialogs:** `ContentConfirmModal` matches `MemberStatusConfirmModal` with tone variants (`danger`, `warning`, `primary`, `neutral`).

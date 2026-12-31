@@ -1,7 +1,9 @@
 import {
   BriefcaseBusiness,
+  CalendarDays,
   GraduationCap,
   MapPin,
+  Megaphone,
   Settings,
   ShieldCheck,
   Sparkles,
@@ -28,6 +30,8 @@ const QUICK_ACCESS = [
   { title: 'Mentorship', description: 'Offer or request mentorship', to: '/dashboard/mentorship', icon: UsersRound },
   { title: 'Community support', description: 'Contribute and support fellow members', to: '/dashboard/community', icon: UsersRound },
   { title: 'Member Directory', description: 'Discover visible demo member profiles', to: '/dashboard/directory', icon: ContactRound },
+  { title: 'Events', description: 'Browse upcoming and past demo events', to: '/dashboard/events', icon: CalendarDays },
+  { title: 'Announcements', description: 'Read published demo notices and updates', to: '/dashboard/announcements', icon: Megaphone },
   { title: 'Account settings', description: 'Security, notifications and privacy', to: '/dashboard/settings', icon: Settings },
 ];
 

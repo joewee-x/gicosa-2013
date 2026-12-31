@@ -21,6 +21,8 @@ export const APP_ROUTES = [
   { path: '/dashboard/mentorship', label: 'Mentorship', title: 'Mentorship' },
   { path: '/dashboard/community', label: 'Community Support', title: 'Community Support' },
   { path: '/dashboard/directory', label: 'Member Directory', title: 'Member Directory' },
+  { path: '/dashboard/events', label: 'Events', title: 'Events' },
+  { path: '/dashboard/announcements', label: 'Announcements', title: 'Announcements' },
   { path: '/admin', label: 'Admin Dashboard', title: 'Admin Dashboard Overview' },
   { path: '/admin/members', label: 'Members', title: 'Members Management' },
   { path: '/admin/events', label: 'Events', title: 'Events Management' },

@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–11 are implemented; Milestone 12 adds Admin Members Management & Profile Review (unified fictional roster, search/filters, profile review, simulated edits, and status confirmation) awaiting review.
+- **Current Stage:** Milestones 01–12 are implemented; Milestone 13 adds connected Events and Announcements Management across admin and member portals using shared frontend state, awaiting review.
 
 ## Technology Stack
 
@@ -85,6 +85,10 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 
 `/admin/members` and `/admin/members/:memberId` use one unified 12-record fictional roster (`src/data/adminMembers.js`) shared with the live Administrator Overview statistics and recent registrations. Authorized admins can search, compose status/completion/location/sector filters, use the `?view=incomplete` deep link, inspect section-by-section profile completion, make allowlisted simulated edits with validation, and suspend/reactivate non-protected accounts via confirmation modals. Edits, statuses, and activity entries are temporary React state and reset on reload; future backend endpoints must enforce RBAC, protected accounts, audit trails, and safe field projections.
 
+## Events and Announcements Management Demo
+
+`/admin/events` and `/admin/announcements` replace their placeholders with connected frontend-only management tools backed by shared `MemberProfileContext` state (`src/data/events.js`, `src/data/announcements.js`). Authorized admins can create, edit, validate, publish, unpublish, mark events completed, delete draft events with confirmation, and archive/restore announcements. Member-facing routes (`/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, `/dashboard/announcements/:announcementId`) reflect updates immediately and strictly exclude `DRAFT` and `ARCHIVED` records. Event cover images reuse `CloudinaryImage` with existing verified demo assets or `http(s)` URLs and branded fallbacks. Event booking/registration and real notification delivery are not implemented.
+
 ## Folder Structure
 
 ```text
@@ -116,7 +120,8 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 │       ├── 09-skills-services-community-support.md
 │       ├── 10-member-directory-and-discovery.md
 │       ├── 11-admin-dashboard-and-role-architecture.md
-│       └── 12-admin-members-management-and-profile-review.md
+│       ├── 12-admin-members-management-and-profile-review.md
+│       └── 13-events-and-announcements-management.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
@@ -175,6 +180,7 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 | [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md) | Milestone 10 member directory and discovery record |
 | [docs/milestones/11-admin-dashboard-and-role-architecture.md](./docs/milestones/11-admin-dashboard-and-role-architecture.md) | Milestone 11 admin dashboard and role architecture record |
 | [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md) | Milestone 12 admin member management and profile review record |
+| [docs/milestones/13-events-and-announcements-management.md](./docs/milestones/13-events-and-announcements-management.md) | Milestone 13 events and announcements management record |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

@@ -510,6 +510,40 @@ Replace the `/admin/members` placeholder with a frontend-only admin member manag
 ### Next Milestone
 Do not begin Milestone 13 until the user reviews and explicitly approves Milestone 12.
 
+---
+
+## Milestone 13 — Events and Announcements Management
+
+- **Milestone Number:** 13
+- **Title:** Events and Announcements Management
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending commit
+- **Detailed Record:** [docs/milestones/13-events-and-announcements-management.md](./milestones/13-events-and-announcements-management.md)
+
+### Objective & Scope
+Implement a connected, frontend-only Events and Announcements system across the Administrator Portal (`/admin/events`, `/admin/announcements`) and Member Portal (`/dashboard/events*`, `/dashboard/announcements*`) using shared `MemberProfileContext` state with zero duplicate datasets. Preserve Milestones 01–12.
+
+### Summary of Completed Work
+- Added fictional demonstration datasets `src/data/events.js` (7 records) and `src/data/announcements.js` (6 records) plus pure helpers `src/utils/eventHelpers.js` and `src/utils/announcementHelpers.js`.
+- Extended `MemberProfileContext` with role-guarded, allowlisted, activity-logging mutations for events (`createEvent`, `updateEvent`, `setEventStatus`, draft-only `deleteEvent`) and announcements (`createAnnouncement`, `updateAnnouncement`, `setAnnouncementStatus`).
+- Built reusable `EventCoverImage` (wrapping `CloudinaryImage` with existing verified demo presets and branded fallback), `ContentBadges`, `ContentConfirmModal`, `AdminEventForm`, and `AdminAnnouncementForm`.
+- Replaced `/admin/events` and `/admin/announcements` placeholders with full CRUD, statistics, search/filters, validation, cover image selection/preview, and confirmation modals.
+- Built `/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, and `/dashboard/announcements/:announcementId` with strict visibility rules (`DRAFT` events and `DRAFT`/`ARCHIVED` announcements never exposed to members), upcoming/past distinction, featured events, priority distinction, and no booking/registration UI.
+- Integrated Admin/Member navigation and updated Administrator Overview quick actions with live counts.
+
+### Testing & Build Results
+- Standalone Node assertions: **PASSED (`ALL_MILESTONE_13_NODE_ASSERTIONS_PASSED`)**.
+- `npm --prefix frontend run build`: **PASSED** — Vite `8.4.6`, `dist/index.html 1.15 kB`, CSS `70.46 kB`, JS `674.69 kB`, built in `3.04s`.
+- Headless Chrome CDP browser verification: **PASSED (`ALL_BROWSER_VERIFICATION_CHECKS_PASSED`)** at `1440×900`, `768×1024`, and `390×844` — zero horizontal overflow, zero broken images, zero console errors, zero page errors, zero failed requests (excluding pre-existing `/favicon.ico` 404).
+
+### Known Limitations
+- All content, edits, status transitions, and activity logs live in React state and reset on reload.
+- Event booking/registration, image uploads, and real notification delivery are out of scope.
+- Client-side role checks and visibility filtering are demonstrations only.
+
+### Next Milestone
+Do not begin Milestone 14 until the user reviews and explicitly approves Milestone 13.
+
 ## Future Work (Not Authorized)
 
-Milestone 13 and later work require explicit Milestone 12 approval and separate scoping. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/role storage, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.
+Milestone 14 and later work require explicit Milestone 13 approval and separate scoping. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content storage, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.

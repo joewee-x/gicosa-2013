@@ -26,6 +26,8 @@ import {
   computeAdminMemberStats,
   getMemberCompletionSummary,
 } from '../../utils/adminMemberHelpers.js';
+import { computeEventStats } from '../../utils/eventHelpers.js';
+import { computeAnnouncementStats } from '../../utils/announcementHelpers.js';
 
 const STAT_ICONS = {
   'total-members': Users,
@@ -46,6 +48,7 @@ const ACTIVITY_ICONS = {
   registration: UserPlus,
   profile: Users,
   announcement: Megaphone,
+  event: CalendarDays,
   review: ClipboardCheck,
   role: ShieldCheck,
   status: AlertCircle,
@@ -60,11 +63,21 @@ function statusBadgeClass(status) {
 
 function AdminOverviewPage() {
   useDocumentTitle('Admin Dashboard Overview');
-  const { profile, currentRole, adminUsers, adminMembers, adminActivity } = useMemberProfile();
+  const {
+    profile,
+    currentRole,
+    adminUsers,
+    adminMembers,
+    adminActivity,
+    events,
+    announcements,
+  } = useMemberProfile();
   const roleMeta = getRoleMetadata(currentRole);
   const showSuperAdmin = canAccessSuperAdminManagement(currentRole);
 
   const memberStats = computeAdminMemberStats(adminMembers);
+  const eventStats = computeEventStats(events);
+  const announcementStats = computeAnnouncementStats(announcements);
   const liveStats = [
     {
       id: 'total-members',
@@ -305,7 +318,7 @@ function AdminOverviewPage() {
             Quick Actions
           </h2>
           <p className="mt-0.5 text-xs text-brand-muted">
-            Shortcuts to Member Management and upcoming administrative modules
+            Shortcuts to Member Management, Events, and Announcements
           </p>
           <div className="mt-4 grid gap-3">
             {ADMIN_QUICK_ACTIONS.map((action) => {
@@ -336,7 +349,11 @@ function AdminOverviewPage() {
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-brand-muted">
-                      {action.description}
+                      {action.id === 'manage-events'
+                        ? `${eventStats.published} published, ${eventStats.draft} draft, ${eventStats.completed} completed (demo)`
+                        : action.id === 'manage-announcements'
+                          ? `${announcementStats.published} published, ${announcementStats.draft} draft, ${announcementStats.archived} archived (demo)`
+                          : action.description}
                     </p>
                   </div>
                 </Link>

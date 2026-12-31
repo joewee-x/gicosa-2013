@@ -46,10 +46,14 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/dashboard/mentorship` | Mentorship | Offered/needed preferences | React state only |
 | `/dashboard/community` | Community Support | Community contribution CRUD demo | React state only |
 | `/dashboard/directory` | Member Directory | Fictional member search, filters, privacy-aware previews | React state and static demo data only |
-| `/admin` | Admin Dashboard | Role-aware administrator portal overview | Implemented in Milestone 11; sample data only (`ADMIN`/`SUPER_ADMIN`) |
-| `/admin/members` | Members | Future member roster administration | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
-| `/admin/events` | Events | Future event management | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
-| `/admin/announcements` | Announcements | Future announcements management | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
+| `/dashboard/events` | Events | Browse published upcoming and past demo events | Implemented in Milestone 13; shared React state |
+| `/dashboard/events/:eventId` | Event Details | View published/completed event details (no booking) | Implemented in Milestone 13; hides drafts |
+| `/dashboard/announcements` | Announcements | Browse published priority-sorted demo notices | Implemented in Milestone 13; hides drafts/archived |
+| `/dashboard/announcements/:announcementId` | Announcement Details | Read full published notice content | Implemented in Milestone 13; hides drafts/archived |
+| `/admin` | Admin Dashboard | Role-aware administrator portal overview | Implemented in Milestone 11; live demo metrics (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/members` | Members | Member roster administration & profile review | Implemented in Milestone 12 (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/events` | Events | Event creation, editing, publishing, completion, draft delete | Implemented in Milestone 13 (`ADMIN`/`SUPER_ADMIN`) |
+| `/admin/announcements` | Announcements | Announcement creation, editing, publish, archive, restore | Implemented in Milestone 13 (`ADMIN`/`SUPER_ADMIN`) |
 | `/admin/communications` | Communications | Future broadcast & outreach tools | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
 | `/admin/reports` | Reports | Future reporting & insights | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
 | `/admin/settings` | Settings | Future admin settings | Placeholder route (`ADMIN`/`SUPER_ADMIN`) |
@@ -111,8 +115,9 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Milestone 09:** Skills, services, businesses, support requests, mentorship and community contributions are implemented with React state only.
 - **Milestone 10:** Member directory and discovery is implemented with static fictional records and client-side privacy filtering; awaiting user review, with real access control deferred.
 - **Milestone 11:** Admin dashboard, three-role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), reusable `RoleGuard`, shared member-dashboard integration, and `SUPER_ADMIN`-only Super Admin Management are implemented with mock data and React state; awaiting user review.
-- **Milestone 12:** Admin Members Management & Profile Review is implemented with the unified 12-record fictional roster, search/combined filters, profile completion review, allowlisted temporary edits with validation, suspend/reactivate confirmation modals, and live Administrator Overview synchronization; awaiting user review.
-- **Next Milestone:** Do not begin Milestone 13 until Milestone 12 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seeding, account creation, real profile persistence and password recovery remain outside the frontend milestone scope.
+- **Milestone 12:** Admin Members Management & Profile Review is implemented with the unified 12-record fictional roster, search/combined filters, profile completion review, allowlisted temporary edits with validation, suspend/reactivate confirmation modals, and live Administrator Overview synchronization; awaiting user review (`400d45b`).
+- **Milestone 13:** Connected Events and Announcements Management is implemented across `/admin/events`, `/admin/announcements`, `/dashboard/events*`, and `/dashboard/announcements*` using shared `MemberProfileContext` state with fictional demo data; awaiting user review.
+- **Next Milestone:** Do not begin Milestone 14 until Milestone 13 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seeding, account creation, real profile/content persistence and password recovery remain outside the frontend milestone scope.
 
 ## 9. Member Directory Knowledge Transfer
 
@@ -131,3 +136,11 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - `MemberProfileContext` holds `adminMembers` and exposes role-guarded `updateAdminMember` (allowlisted fields only; cannot change `role` or `accountStatus`) and `setAdminMemberStatus` (cannot suspend the primary `SUPER_ADMIN`). Both write live `adminActivity` entries; all state resets on full reload.
 - `/admin/members?view=incomplete` is the quick-action deep link from the Overview; `AdminMembersPage.jsx` applies it on entry and resets the completion filter to `ALL` when the query parameter is removed.
 - Client-side role and field checks are demonstrations only; future backend APIs must enforce authorization, protected accounts, immutable audit trails, and authorized field projections.
+
+## 11. Events and Announcements Knowledge Transfer
+
+- Shared state lives inside `MemberProfileContext` (`events`, `announcements`) seeded from `src/data/events.js` (7 fictional records) and `src/data/announcements.js` (6 fictional records).
+- Pure visibility/filter/validation helpers live in `src/utils/eventHelpers.js` and `src/utils/announcementHelpers.js`.
+- Member views strictly filter through `isEventVisibleToMembers` (`PUBLISHED`/`COMPLETED` only) and `isAnnouncementVisibleToMembers` (`PUBLISHED` only). Draft/archived direct detail URLs render generic unavailable states.
+- Admin mutations are role-guarded with `canAccessAdminPortal(currentRole)`, allowlisted (`EDITABLE_EVENT_FIELDS`, `EDITABLE_ANNOUNCEMENT_FIELDS`), restricted to draft-only event deletion, and logged live to `adminActivity`.
+- Event cover images reuse `CloudinaryImage` via `EventCoverImage` with existing verified demo assets or `http(s)` URLs and branded fallbacks. Event booking/registration and real notification delivery are out of scope.

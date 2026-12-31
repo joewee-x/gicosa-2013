@@ -43,15 +43,19 @@ index.html
                                 │           ├── `/dashboard/opportunities` → OpportunitiesPage
                                 │           ├── `/dashboard/mentorship` → MentorshipPage
                                 │           ├── `/dashboard/community` → CommunitySupportPage
-                                │           └── `/dashboard/directory` → MemberDirectoryPage
-                                │                 └── `/dashboard/directory/:memberId` → generic unavailable state
+                                │           ├── `/dashboard/directory` → MemberDirectoryPage
+                                │           │     └── `/dashboard/directory/:memberId` → generic unavailable state
+                                │           ├── `/dashboard/events` → MemberEventsPage
+                                │           ├── `/dashboard/events/:eventId` → MemberEventDetailPage
+                                │           ├── `/dashboard/announcements` → MemberAnnouncementsPage
+                                │           └── `/dashboard/announcements/:announcementId` → MemberAnnouncementDetailPage
                                 ├── RoleGuard (ADMIN, SUPER_ADMIN)
                                 │     └── AdminLayout
                                 │           ├── `/admin` → AdminOverviewPage
                                 │           ├── `/admin/members` → AdminMembersPage
-                                 │           ├── `/admin/members/:memberId` → AdminMemberDetailPage
-                                │           ├── `/admin/events` → AdminSectionPlaceholderPage
-                                │           ├── `/admin/announcements` → AdminSectionPlaceholderPage
+                                │           ├── `/admin/members/:memberId` → AdminMemberDetailPage
+                                │           ├── `/admin/events` → AdminEventsPage
+                                │           ├── `/admin/announcements` → AdminAnnouncementsPage
                                 │           ├── `/admin/communications` → AdminSectionPlaceholderPage
                                 │           ├── `/admin/reports` → AdminSectionPlaceholderPage
                                 │           ├── `/admin/settings` → AdminSectionPlaceholderPage
@@ -151,7 +155,9 @@ export const APP_ROUTES = [
 - `/dashboard/directory` renders a privacy-projected fictional member directory inside the same dashboard provider/layout. Previews resolve only against currently visible projected members. `/dashboard/directory/:memberId` renders a generic “unavailable or private” state without looking up or revealing any record.
 - Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users. Registration has a frontend-only welcome and onboarding-preview state; successful validation clears password fields and explicitly reports that no account was created.
 - `/admin` is guarded by `RoleGuard` (`ADMIN`, `SUPER_ADMIN`) and rendered inside `AdminLayout`. It displays live statistics derived from `adminMembers`; `/admin/super-admin` adds an embedded `SUPER_ADMIN`-only `RoleGuard`.
-- `/admin/members` and `/admin/members/:memberId` render `AdminMembersPage` and `AdminMemberDetailPage` inside the admin guard/layout. `/admin/members?view=incomplete` initializes the incomplete-profile filter; all other `/admin/*` sections remain `AdminSectionPlaceholderPage` placeholders.
+- `/admin/members` and `/admin/members/:memberId` render `AdminMembersPage` and `AdminMemberDetailPage` inside the admin guard/layout. `/admin/members?view=incomplete` initializes the incomplete-profile filter.
+- `/admin/events` and `/admin/announcements` render `AdminEventsPage` and `AdminAnnouncementsPage` inside the admin guard/layout; `/admin/communications`, `/admin/reports`, and `/admin/settings` remain `AdminSectionPlaceholderPage` placeholders.
+- `/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, and `/dashboard/announcements/:announcementId` render member-facing views inside `DashboardLayout` backed by shared `MemberProfileContext` state.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
 - Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
 - Active route state uses React Router `<NavLink>` (`end={route.path === '/'}`).
@@ -170,8 +176,12 @@ export const APP_ROUTES = [
 - `home.js` — Homepage copy and replaceable content.
 - `roles.js` — Role constants, metadata, and demo switcher flag.
 - `adminMembers.js` — Single unified fictional admin roster (12 records), `ACCOUNT_STATUSES`, and `EDITABLE_ADMIN_MEMBER_FIELDS` allowlist.
+- `events.js` — Fictional events dataset (7 records), `EVENT_STATUSES`, `EVENT_CATEGORIES`, `EVENT_DEMO_IMAGE_PRESETS`, and `EDITABLE_EVENT_FIELDS`.
+- `announcements.js` — Fictional announcements dataset (6 records), `ANNOUNCEMENT_STATUSES`, `ANNOUNCEMENT_PRIORITIES`, `ANNOUNCEMENT_CATEGORIES`, and `EDITABLE_ANNOUNCEMENT_FIELDS`.
 - `src/utils/roleAccess.js` — Fail-closed RBAC and promotion/revocation policy helpers.
 - `src/utils/adminMemberHelpers.js` — Pure search, compose filters, stats, field labels, and validation helpers built on the shared `calculateProfileCompletion` utility.
+- `src/utils/eventHelpers.js` — Pure visibility, timing classification, URL check, stats, filtering, formatting, and validation helpers for events.
+- `src/utils/announcementHelpers.js` — Pure visibility, priority sorting, stats, filtering, formatting, and validation helpers for announcements.
 - `src/utils/memberDirectoryPrivacy.js` — Reusable visibility guard and allowlisted directory projection.
 
 ### Image Delivery

@@ -11,7 +11,7 @@
 
 ## Current Phase
 
-**Milestone 12 Implemented — Awaiting Review**
+**Milestone 13 Implemented — Awaiting Review**
 
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
@@ -44,19 +44,25 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 10** | Member Directory and Discovery | **IMPLEMENTED — awaiting user review** | `230b1d3` |
 | **MILESTONE 11** | Admin Dashboard and Role Architecture | **IMPLEMENTED — awaiting user review** | `7faf7af` |
 | **MILESTONE 12** | Admin Members Management & Profile Review | **IMPLEMENTED — awaiting user review** | `400d45b` |
+| **MILESTONE 13** | Events and Announcements Management | **IMPLEMENTED — awaiting user review** | Pending commit |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 12 — Admin Members Management & Profile Review** — implemented and browser-verified; awaiting user review.
+**Milestone 13 — Events and Announcements Management** — implemented and browser-verified; awaiting user review.
 
-Milestone 12 replaces the `/admin/members` placeholder with a unified 12-record fictional roster, composable search and filters, member detail/profile completion review, allowlisted temporary profile editing with validation, suspension/reactivation confirmation modals, and live synchronization of Administrator Overview statistics and activity. See [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md).
+Milestone 13 replaces the `/admin/events` and `/admin/announcements` placeholders with full connected frontend management workflows and adds member-facing `/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, and `/dashboard/announcements/:announcementId` backed by shared `MemberProfileContext` state. See [docs/milestones/13-events-and-announcements-management.md](./docs/milestones/13-events-and-announcements-management.md).
 
 ## Pending Milestones
 
-Milestone 12 is implemented and awaiting review. Do not start Milestone 13 until Milestone 12 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seed script, real profile persistence, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
+Milestone 13 is implemented and awaiting review. Do not start Milestone 14 until Milestone 13 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seed script, real profile/content persistence, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
 
 ## Last Verified Code State
+
+- Milestone 13 events & announcements build and browser verification are recorded in [docs/milestones/13-events-and-announcements-management.md](./docs/milestones/13-events-and-announcements-management.md).
+- Milestone 13 Node assertions: **passed** (`ALL_MILESTONE_13_NODE_ASSERTIONS_PASSED`) for datasets, stats, member visibility/timing, priority sorting, validation, allowlists, and role restrictions.
+- Milestone 13 production build: `npm --prefix frontend run build` **passed** — Vite 8.4.6, `dist/index.html 1.15 kB`, CSS `70.46 kB`, JavaScript `674.69 kB`; built in `3.04s`.
+- Milestone 13 browser verification: headless Chrome CDP checks at `1440×900`, `768×1024`, and `390×844` passed (`ALL_BROWSER_VERIFICATION_CHECKS_PASSED`) for member/admin event & announcement visibility, validation, create/edit/publish/unpublish/complete/delete-draft/archive/restore flows, live admin↔member state sync, Overview quick-action counts, role restrictions, and Milestone 11/12/public/auth regressions. Zero console errors, page errors, broken images, horizontal overflow, or failed requests (excluding pre-existing `/favicon.ico` 404).
 
 - Milestone 12 admin member management build and browser verification are recorded in [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md).
 - Milestone 12 Node assertions: **passed** (`ALL_NODE_ASSERTIONS_PASSED`) for the 12-record fictional dataset, stats, search/combined filters, validation, shared completion parity, editable-field allowlist, and role guards.
@@ -117,7 +123,9 @@ Milestone 12 is implemented and awaiting review. Do not start Milestone 13 until
   - `/admin/members` roster with case-insensitive search, composable status/completion/location/sector filters, `?view=incomplete` deep-link handling, live statistics, responsive table/stacked-card layouts, and protected `SUPER_ADMIN` row.
   - `/admin/members/:memberId` profile review with section completion breakdown, full A–G admin-only detail sections, allowlisted temporary profile editing with inline validation and first-invalid focus, and safe unknown-ID fallback.
   - Reusable suspend/reactivate confirmation modal with Escape/backdrop cancellation, body-scroll locking, and live `adminActivity` logging.
-  - Administrator Overview statistics, membership bars, and recent registration links derived live from `adminMembers`.
+  - Administrator Overview statistics, membership bars, and recent registration links derived live from `adminMembers`, plus live event/announcement counts inside quick actions.
+  - Connected Events and Announcements management (`/admin/events`, `/admin/announcements`) and member-facing views (`/dashboard/events`, `/dashboard/events/:eventId`, `/dashboard/announcements`, `/dashboard/announcements/:announcementId`) backed by shared `MemberProfileContext` state with fictional demo data (`src/data/events.js`, `src/data/announcements.js`).
+  - Reusable `EventCoverImage` (wrapping `CloudinaryImage` with branded fallback and verified existing demo presets), `ContentBadges`, `ContentConfirmModal`, `AdminEventForm`, and `AdminAnnouncementForm`.
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
   - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-dark`, `.text-shadow-sm`.
 - **Not Yet Implemented:**
@@ -137,6 +145,6 @@ Milestone 12 is implemented and awaiting review. Do not start Milestone 13 until
 
 ## Immediate Next Action
 
-Review and approve Milestone 12 before starting Milestone 13. Do not push, deploy, or introduce backend authentication or real role/profile persistence.
+Review and approve Milestone 13 before starting Milestone 14. Do not push, deploy, or introduce backend authentication or real persistence.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

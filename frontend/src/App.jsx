@@ -23,11 +23,17 @@ import { MemberProfileProvider } from './components/member/MemberProfileContext.
 import ProfessionalModulesPage from './pages/ProfessionalModulesPage.jsx';
 import { OpportunitiesPage, MentorshipPage, CommunitySupportPage } from './pages/CommunitySupportPage.jsx';
 import MemberDirectoryPage, { DirectoryProfileUnavailablePage } from './pages/MemberDirectoryPage.jsx';
+import MemberEventsPage from './pages/MemberEventsPage.jsx';
+import MemberEventDetailPage from './pages/MemberEventDetailPage.jsx';
+import MemberAnnouncementsPage from './pages/MemberAnnouncementsPage.jsx';
+import MemberAnnouncementDetailPage from './pages/MemberAnnouncementDetailPage.jsx';
 import RoleGuard from './components/auth/RoleGuard.jsx';
 import AdminLayout from './components/layout/AdminLayout.jsx';
 import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx';
 import AdminMembersPage from './pages/admin/AdminMembersPage.jsx';
 import AdminMemberDetailPage from './pages/admin/AdminMemberDetailPage.jsx';
+import AdminEventsPage from './pages/admin/AdminEventsPage.jsx';
+import AdminAnnouncementsPage from './pages/admin/AdminAnnouncementsPage.jsx';
 import SuperAdminManagementPage from './pages/admin/SuperAdminManagementPage.jsx';
 import AdminSectionPlaceholderPage from './pages/admin/AdminSectionPlaceholderPage.jsx';
 import { ADMIN_PORTAL_ALLOWED_ROLES, SUPER_ADMIN_ALLOWED_ROLES } from './data/roles.js';
@@ -103,6 +109,10 @@ function App() {
         <Route path="/dashboard/community" element={<CommunitySupportPage />} />
         <Route path="/dashboard/directory" element={<MemberDirectoryPage />} />
         <Route path="/dashboard/directory/:memberId" element={<DirectoryProfileUnavailablePage />} />
+        <Route path="/dashboard/events" element={<MemberEventsPage />} />
+        <Route path="/dashboard/events/:eventId" element={<MemberEventDetailPage />} />
+        <Route path="/dashboard/announcements" element={<MemberAnnouncementsPage />} />
+        <Route path="/dashboard/announcements/:announcementId" element={<MemberAnnouncementDetailPage />} />
       </Route>
 
       <Route
@@ -122,8 +132,8 @@ function App() {
         <Route index element={<AdminOverviewPage />} />
         <Route path="members" element={<AdminMembersPage />} />
         <Route path="members/:memberId" element={<AdminMemberDetailPage />} />
-        <Route path="events" element={<AdminSectionPlaceholderPage sectionKey="events" />} />
-        <Route path="announcements" element={<AdminSectionPlaceholderPage sectionKey="announcements" />} />
+        <Route path="events" element={<AdminEventsPage />} />
+        <Route path="announcements" element={<AdminAnnouncementsPage />} />
         <Route path="communications" element={<AdminSectionPlaceholderPage sectionKey="communications" />} />
         <Route path="reports" element={<AdminSectionPlaceholderPage sectionKey="reports" />} />
         <Route path="settings" element={<AdminSectionPlaceholderPage sectionKey="settings" />} />

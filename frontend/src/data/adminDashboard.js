@@ -170,16 +170,16 @@ export const ADMIN_QUICK_ACTIONS = Object.freeze([
   {
     id: 'manage-announcements',
     title: 'Manage Announcements',
-    description: 'Placeholder for drafting and publishing official set notices.',
+    description: 'Create, edit, publish, archive, and restore demonstration announcements.',
     to: '/admin/announcements',
-    status: 'Future module',
+    status: 'Available',
   },
   {
     id: 'manage-events',
     title: 'Manage Events',
-    description: 'Placeholder for future event scheduling and RSVP tracking.',
+    description: 'Create, edit, publish, complete, and manage draft demonstration events.',
     to: '/admin/events',
-    status: 'Future module',
+    status: 'Available',
   },
 ]);
 
