@@ -68,10 +68,10 @@ export const HOME_CONTENT = {
     eyebrow: 'Events & Gatherings',
     title: 'Upcoming GICOSA Events',
     description:
-      'Published upcoming activities from the shared association schedule. Fictional demonstration records are never shown here; only events authored and published by authorized administrators appear.',
-    hangoutLabel: 'Featured GICOSA Hangout',
+      'Published upcoming activities from the shared association schedule. Entries marked Demo Data are fictional demonstration samples from the frontend dataset, not official GICOSA announcements.',
+    featuredLabel: 'Featured Event',
     emptyTitle: 'No upcoming events published yet',
     emptyDescription:
-      'Verified GICOSA event dates, times, and venues will appear here once supplied and published by authorized administrators.',
+      'No published upcoming events are currently available. Records appear here as soon as an administrator publishes them; drafts are never shown in their place.',
   },
 };

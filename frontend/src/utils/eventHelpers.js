@@ -34,13 +34,14 @@ export function classifyMemberEventTiming(event, referenceTime = Date.now()) {
 }
 
 /**
- * Public visitors may only view member-visible events that are NOT fictional
- * demonstration seed records (`isDemo: true`). Demo records remain available
- * inside the admin/member portals for workflow testing, but never render on
- * the public Events page, homepage section, or public detail routes.
+ * Public visitors may view member-visible events (`PUBLISHED`/`COMPLETED`).
+ * Drafts remain strictly administrator-only. Fictional demonstration records
+ * (`isDemo: true`) ARE rendered on public surfaces, but every public card,
+ * spotlight, and detail view labels them explicitly as Demo Data (ADR-039);
+ * admin-authored records (`isDemo: false`) render without that label.
  */
 export function isEventVisibleToPublic(event) {
-  return isEventVisibleToMembers(event) && !event?.isDemo;
+  return isEventVisibleToMembers(event);
 }
 
 /**
@@ -135,6 +136,30 @@ export function selectPublicHangoutEvent(events = [], referenceTime = Date.now()
       isVerifiedHangoutEvent(event, referenceTime),
     ) || null
   );
+}
+
+/**
+ * Selects the public spotlight event with kind 'HANGOUT' or 'FEATURED':
+ * a verified upcoming published GICOSA Hangout always takes precedence;
+ * otherwise the earliest upcoming published event flagged `featured` with
+ * complete essential details (e.g., the yearly set reunion demonstration
+ * record); otherwise the earliest upcoming published event at all. Returns
+ * null only when no publicly visible upcoming event exists.
+ */
+export function selectPublicFeaturedEvent(events = [], referenceTime = Date.now()) {
+  const upcoming = getPublicUpcomingEvents(events, referenceTime);
+  const hangout = upcoming.find((event) =>
+    isVerifiedHangoutEvent(event, referenceTime),
+  );
+  if (hangout) return { event: hangout, kind: 'HANGOUT' };
+
+  const featured = upcoming.find(
+    (event) => Boolean(event.featured) && hasEssentialEventDetails(event),
+  );
+  if (featured) return { event: featured, kind: 'FEATURED' };
+
+  const fallback = upcoming[0];
+  return fallback ? { event: fallback, kind: 'FEATURED' } : null;
 }
 
 export function isValidImageUrl(url) {

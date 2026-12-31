@@ -25,7 +25,7 @@ import {
   formatEventDateRange,
   getPublicPastEvents,
   getPublicUpcomingEvents,
-  selectPublicHangoutEvent,
+  selectPublicFeaturedEvent,
 } from '../utils/eventHelpers.js';
 
 function PublicEventsPage() {
@@ -37,7 +37,8 @@ function PublicEventsPage() {
 
   const upcomingEvents = getPublicUpcomingEvents(events);
   const pastEvents = getPublicPastEvents(events);
-  const hangoutEvent = selectPublicHangoutEvent(events);
+  const featuredSelection = selectPublicFeaturedEvent(events);
+  const featuredEvent = featuredSelection?.event || null;
 
   return (
     <main className="bg-brand-neutral">
@@ -98,11 +99,7 @@ function PublicEventsPage() {
                 <PublicEventCard
                   key={eventItem.id}
                   eventItem={eventItem}
-                  highlighted={
-                    hangoutEvent
-                      ? eventItem.id === hangoutEvent.id
-                      : Boolean(eventItem.featured)
-                  }
+                  highlighted={Boolean(featuredEvent && eventItem.id === featuredEvent.id)}
                 />
               ))}
             </div>
@@ -151,33 +148,40 @@ function PublicEventsPage() {
           <SectionHeading
             eyebrow={copy.featuredEyebrow}
             title={
-              hangoutEvent ? labels.featuredHangoutTitle : labels.hangoutPendingTitle
+              featuredEvent ? featuredEvent.title : labels.hangoutPendingTitle
             }
             description={copy.featuredDescription}
           />
 
-          {hangoutEvent ? (
+          {featuredEvent ? (
             <article
-              data-hangout-spotlight="published"
-              data-event-id={hangoutEvent.id}
+              data-event-spotlight="published"
+              data-event-id={featuredEvent.id}
               className="mt-10 overflow-hidden rounded-3xl border-2 border-brand-yellow bg-white shadow-card"
             >
               <EventCoverImage
-                src={hangoutEvent.coverImage}
-                alt={hangoutEvent.title}
+                src={featuredEvent.coverImage}
+                alt={featuredEvent.title}
                 fallbackLabel={
-                  hangoutEvent.isDemo ? labels.demoCoverLabel : labels.officialCoverLabel
+                  featuredEvent.isDemo ? labels.demoCoverLabel : labels.officialCoverLabel
                 }
                 wrapperClassName="aspect-[16/9] max-h-[440px] w-full overflow-hidden bg-brand-light-green"
               />
               <div className="p-6 sm:p-8 md:p-10">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold text-brand-black">
-                    {labels.hangoutBadge}
-                  </span>
-                  <EventTimingBadge timing={classifyMemberEventTiming(hangoutEvent)} />
-                  {hangoutEvent.featured && <FeaturedBadge />}
-                  {hangoutEvent.isDemo && (
+                  {featuredSelection.kind === 'HANGOUT' && (
+                    <span className="rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold text-brand-black">
+                      {labels.hangoutBadge}
+                    </span>
+                  )}
+                  {featuredSelection.kind === 'FEATURED' && (
+                    <span className="rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold text-brand-black">
+                      {labels.featuredBadgeLabel}
+                    </span>
+                  )}
+                  <EventTimingBadge timing={classifyMemberEventTiming(featuredEvent)} />
+                  {featuredEvent.featured && <FeaturedBadge />}
+                  {featuredEvent.isDemo && (
                     <span className="inline-flex items-center gap-1 rounded-full border border-brand-yellow/80 bg-brand-pale-yellow px-2.5 py-0.5 text-[11px] font-bold text-brand-black">
                       <FlaskConical className="h-3 w-3" aria-hidden="true" />
                       {labels.demoBadge}
@@ -186,10 +190,10 @@ function PublicEventsPage() {
                 </div>
 
                 <h3 className="mt-4 text-2xl font-bold text-brand-text sm:text-3xl">
-                  {hangoutEvent.title}
+                  {featuredEvent.title}
                 </h3>
                 <p className="mt-3 max-w-3xl text-base leading-relaxed text-brand-muted">
-                  {hangoutEvent.shortDescription}
+                  {featuredEvent.shortDescription}
                 </p>
 
                 <dl className="mt-6 grid gap-4 rounded-2xl border border-brand-border bg-brand-neutral p-5 sm:grid-cols-3">
@@ -199,7 +203,7 @@ function PublicEventsPage() {
                       {labels.dateTimeLabel}
                     </dt>
                     <dd className="mt-1.5 text-sm font-semibold text-brand-text">
-                      {formatEventDateRange(hangoutEvent.startDateTime, hangoutEvent.endDateTime)}
+                      {formatEventDateRange(featuredEvent.startDateTime, featuredEvent.endDateTime)}
                     </dd>
                   </div>
                   <div>
@@ -208,9 +212,9 @@ function PublicEventsPage() {
                       {labels.venueLabel}
                     </dt>
                     <dd className="mt-1.5 text-sm font-semibold text-brand-text">
-                      {hangoutEvent.venue}
+                      {featuredEvent.venue}
                     </dd>
-                    <dd className="text-xs text-brand-muted">{hangoutEvent.location}</dd>
+                    <dd className="text-xs text-brand-muted">{featuredEvent.location}</dd>
                   </div>
                   <div>
                     <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-muted">
@@ -218,15 +222,15 @@ function PublicEventsPage() {
                       {labels.organizerLabel}
                     </dt>
                     <dd className="mt-1.5 text-sm font-semibold text-brand-text">
-                      {hangoutEvent.organizer}
+                      {featuredEvent.organizer}
                     </dd>
-                    <dd className="text-xs text-brand-muted">{hangoutEvent.category}</dd>
+                    <dd className="text-xs text-brand-muted">{featuredEvent.category}</dd>
                   </div>
                 </dl>
 
                 <div className="mt-7">
                   <Link
-                    to={`/events/${hangoutEvent.id}`}
+                    to={`/events/${featuredEvent.id}`}
                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-green px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark-green focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/25"
                   >
                     {labels.viewFullDetails}

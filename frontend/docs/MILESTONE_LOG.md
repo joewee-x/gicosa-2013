@@ -612,8 +612,16 @@ Replace the public News & Articles page with a dedicated public Events experienc
 - Built-bundle checks confirm public Events copy present and the removed News & Articles label absent. Live dev-server/browser viewport sweeps were not run in this session (server starts blocked by the execution environment) and are recorded as an honest verification gap.
 
 ### Known Limitations
-- Public upcoming/past lists intentionally remain empty until verified events are authored and published by administrators; GICOSA Hangout details are still pending from the user.
+- Public upcoming/past lists and the homepage section display the shared demo dataset with explicit Demo Data labelling (ADR-039); the spotlight features the yearly set reunion demonstration record until a verified GICOSA Hangout with complete details is published. GICOSA Hangout details are still pending from the user.
 - All event state is in-memory and resets on reload; client-side visibility/role checks are demonstrations only.
+
+### Amendment — Demo-Data Linkage and Featured Reunion Spotlight (ADR-039)
+
+Following user review feedback that everything is intentionally dummy data for now and that member/admin events should also reflect publicly, with a selected event (such as the yearly reunion) featured on the homepage events section:
+- `isEventVisibleToPublic` now equals member visibility, so `/events`, `/events/:eventId`, and the homepage section render the shared demo dataset; drafts remain strictly hidden and every fictional record keeps its explicit Demo Data badge, cover-fallback label, and detail-page notice.
+- Added `selectPublicFeaturedEvent(events)` (`{ event, kind }`): a verified upcoming published GICOSA Hangout (ADR-037 gates retained) outranks everything; otherwise the featured-flagged upcoming record with complete essential details is spotlighted — today the yearly set reunion demonstration record (`event-demo-001`) — otherwise the earliest upcoming event; null only when no publicly visible upcoming event exists.
+- The `/events` featured section and the homepage feature card both consume this selection and render the selected event's own title with Featured Event / GICOSA Hangout plus Demo Data badges; the details-pending panel now appears only when no public upcoming event exists at all.
+- Verification re-run: pure Node assertions passed (`ALL_PUBLIC_EVENTS_ASSERTIONS_PASSED`) covering demo record ordering on public upcoming/past lists, reunion spotlight selection, Hangout precedence over the featured record, draft exclusion, fail-closed Hangout gates, and unchanged member/admin helper statistics; production build passed (Vite `8.4.6`, `715 ms`, `dist/index.html` `1.15 kB`, CSS `72.34 kB`, JS `811.07 kB`; only the pre-existing chunk advisory).
 
 ### Next Milestone
 This pre-Milestone 15 improvement is complete and awaiting user review. Milestone 15 remains pending and must not start until explicitly approved.

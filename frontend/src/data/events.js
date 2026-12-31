@@ -65,9 +65,7 @@ export const PUBLIC_EVENT_LABELS = Object.freeze({
   demoCoverLabel: 'GICOSA Demo Event',
   officialCoverLabel: 'GICOSA Event',
   hangoutBadge: 'GICOSA Hangout',
-  featuredHangoutEyebrow: 'Featured Event — GICOSA Hangout Spotlight',
-  featuredPendingEyebrow: 'Featured Event — GICOSA Hangout',
-  featuredHangoutTitle: 'GICOSA Hangout',
+  featuredBadgeLabel: 'Featured Event',
   hangoutPendingTitle: 'GICOSA Hangout — Official Details Pending',
   hangoutPendingDescription:
     'No verified GICOSA Hangout record is currently published as an upcoming event. Official Hangout details will be featured here once confirmed information is supplied and published by authorized administrators.',

@@ -122,7 +122,7 @@ function AdminEventForm({ initialEvent = null, onSubmit, onCancel }) {
             {isEditing ? `Editing: ${initialEvent.title}` : 'Create Event'}
           </h2>
           <p className="mt-1 text-xs text-brand-muted">
-            Save as a draft (administrator-only) or publish immediately so it appears on the public Events page (/events), the homepage Upcoming section, and the member portal. Fictional seed demo records stay internal to admin/member testing and are never shown publicly.
+            Save as a draft (administrator-only) or publish immediately so it appears on the public Events page (/events), the homepage Upcoming section, and the member portal. Existing seed records are fictional Demo Data entries and stay clearly labelled wherever they appear.
           </p>
         </div>
         <button

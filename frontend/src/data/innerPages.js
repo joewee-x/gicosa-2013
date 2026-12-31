@@ -1,4 +1,4 @@
-export const INNER_PAGE_COPY = {
+﻿export const INNER_PAGE_COPY = {
   about: {
     documentTitle: 'About',
     eyebrow: 'About the Association',
@@ -9,7 +9,7 @@ export const INNER_PAGE_COPY = {
       eyebrow: 'Our Foundation',
       title: 'A shared school experience',
       description:
-        'This space is reserved for GICOSA’s verified history and the experiences that connect its members.',
+        'This space is reserved for GICOSAâ€™s verified history and the experiences that connect its members.',
       notice:
         'Official history, dates, and institutional details have not yet been provided.',
     },
@@ -17,12 +17,12 @@ export const INNER_PAGE_COPY = {
       {
         title: 'Our Mission',
         description:
-          'The association’s approved mission statement will be published here.',
+          'The associationâ€™s approved mission statement will be published here.',
       },
       {
         title: 'Our Vision',
         description:
-          'The association’s approved vision statement will be published here.',
+          'The associationâ€™s approved vision statement will be published here.',
       },
     ],
   },
@@ -58,7 +58,7 @@ export const INNER_PAGE_COPY = {
     categories: ['All media', 'Photographs', 'Videos'],
     emptyTitle: 'The gallery is waiting for approved media',
     emptyDescription:
-      'No albums or photographs are available yet. Images will be added through the project’s centralized image library.',
+      'No albums or photographs are available yet. Images will be added through the projectâ€™s centralized image library.',
   },
   events: {
     documentTitle: 'Events',
@@ -66,9 +66,9 @@ export const INNER_PAGE_COPY = {
     title: 'GICOSA Events',
     description:
       'Explore upcoming gatherings, past activities, and featured association events from the shared GICOSA schedule.',
-    dataNoticeTitle: 'Shared event schedule — fictional demo records never shown publicly',
+    dataNoticeTitle: 'Shared event schedule - demo records clearly labelled',
     dataNoticeDescription:
-      'This page reads the same live event records as the homepage, member portal, and Admin Events Management. Only events authored and published by authorized administrators appear here; unpublished drafts and the fictional demonstration records used for internal portal testing are strictly excluded, and no GICOSA dates, venues, or photographs have been invented.',
+      'This page reads the same live event records as the homepage, member portal, and Admin Events Management, so administrator changes appear here immediately. Current entries are fictional demonstration records shared from the frontend dataset and are clearly labelled Demo Data. They are not official GICOSA announcements, and no genuine association dates, venues, or photographs have been invented. Unpublished drafts are never shown publicly.',
     upcomingEyebrow: 'Schedule',
     upcomingTitle: 'Upcoming Events',
     upcomingDescription:
@@ -79,10 +79,10 @@ export const INNER_PAGE_COPY = {
       'Completed gatherings and events whose scheduled end time has passed, kept separate from upcoming activities.',
     featuredEyebrow: 'Featured Event',
     featuredDescription:
-      'GICOSA Hangout receives top public prominence here whenever an upcoming published Hangout with complete verified details exists.',
+      'A verified upcoming published GICOSA Hangout always takes top prominence here; otherwise the selected featured upcoming event â€” currently the yearly set reunion demonstration record â€” is spotlighted. Entries marked Demo Data are fictional demonstration records, not official GICOSA announcements.',
     emptyUpcomingTitle: 'No upcoming events published yet',
     emptyUpcomingDescription:
-      'Official upcoming event details will appear here once verified dates, times, and venues are supplied and published by an administrator. Draft events are never shown in their place.',
+      'Published events will appear here once an administrator publishes or unpublishes records; drafts are never shown in their place.',
     emptyPastTitle: 'No past or completed events to show',
     emptyPastDescription:
       'Completed gatherings will be listed here once events are marked completed or their scheduled end time has passed.',
