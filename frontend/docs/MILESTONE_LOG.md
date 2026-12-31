@@ -591,7 +591,7 @@ Milestone 14 is implemented and awaiting user review. Do not begin Milestone 15 
 - **Improvement Number:** Pre-Milestone 15 (Milestones 01–14 unchanged)
 - **Title:** Public Events Page and Homepage Integration
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** recorded truthfully in `PROJECT_STATUS.md` after the local commit was created (never invented).
+- **Git Commit:** `c08f3f3` (full: `c08f3f3d6c6594b2cc975299bc38339a7707c897`), recorded via a short follow-up documentation commit after the implementation commit was created.
 - **Recovery Note:** Started by prior agents (Antigravity lineage, then Big Pickle/OpenCode) and stopped mid-implementation; recovered in place with all staged work preserved and completed — no reset, clean, restore-discard, stash, push, or deploy.
 - **Detailed Record:** [docs/milestones/public-events-page-and-homepage-integration.md](./milestones/public-events-page-and-homepage-integration.md)
 
