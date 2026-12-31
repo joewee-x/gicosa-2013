@@ -2,7 +2,7 @@
 
 - **Improvement Title:** Replace the public News & Articles page with a dedicated public Events experience and add an upcoming-events section to the homepage.
 - **Approval Status:** IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW
-- **Git Commit:** `c08f3f3` (full: `c08f3f3d6c6594b2cc975299bc38339a7707c897`), recorded via a short follow-up documentation commit after the implementation commit was created (never invented beforehand).
+- **Git Commit:** `c08f3f3` (full: `c08f3f3d6c6594b2cc975299bc38339a7707c897`) plus demo-data linkage amendment `f30ab5c` (full: `f30ab5c793b53c9fafcac3aa92471b02f5f134b5`), recorded via short follow-up documentation commits after each implementation commit was created (never invented beforehand).
 - **Position in Plan:** Completed strictly before Milestone 15. Milestone 15 has NOT been started.
 - **Recovery Note:** Started by two prior agents (Google Antigravity lineage, then Big Pickle/OpenCode), which stopped mid-implementation. All of their staged work was preserved and completed in place; no `git reset`, `git clean`, `git checkout`/`restore` discard, stash, push, or deploy was performed.
 
