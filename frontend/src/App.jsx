@@ -26,6 +26,8 @@ import MemberDirectoryPage, { DirectoryProfileUnavailablePage } from './pages/Me
 import RoleGuard from './components/auth/RoleGuard.jsx';
 import AdminLayout from './components/layout/AdminLayout.jsx';
 import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx';
+import AdminMembersPage from './pages/admin/AdminMembersPage.jsx';
+import AdminMemberDetailPage from './pages/admin/AdminMemberDetailPage.jsx';
 import SuperAdminManagementPage from './pages/admin/SuperAdminManagementPage.jsx';
 import AdminSectionPlaceholderPage from './pages/admin/AdminSectionPlaceholderPage.jsx';
 import { ADMIN_PORTAL_ALLOWED_ROLES, SUPER_ADMIN_ALLOWED_ROLES } from './data/roles.js';
@@ -118,7 +120,8 @@ function App() {
         }
       >
         <Route index element={<AdminOverviewPage />} />
-        <Route path="members" element={<AdminSectionPlaceholderPage sectionKey="members" />} />
+        <Route path="members" element={<AdminMembersPage />} />
+        <Route path="members/:memberId" element={<AdminMemberDetailPage />} />
         <Route path="events" element={<AdminSectionPlaceholderPage sectionKey="events" />} />
         <Route path="announcements" element={<AdminSectionPlaceholderPage sectionKey="announcements" />} />
         <Route path="communications" element={<AdminSectionPlaceholderPage sectionKey="communications" />} />

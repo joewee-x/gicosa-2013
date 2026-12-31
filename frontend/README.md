@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–10 are implemented; Milestone 11 adds the frontend-only Admin Dashboard, role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), and Super Admin Management awaiting review.
+- **Current Stage:** Milestones 01–11 are implemented; Milestone 12 adds Admin Members Management & Profile Review (unified fictional roster, search/filters, profile review, simulated edits, and status confirmation) awaiting review.
 
 ## Technology Stack
 
@@ -81,6 +81,10 @@ The member portal includes `/dashboard/directory`, a discovery interface populat
 
 Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member dashboard (`/dashboard`) using the same demo identity and profile. `ADMIN` and `SUPER_ADMIN` users receive an additional **Administration → Admin Dashboard** navigation entry opening the separate `/admin` portal. Only `SUPER_ADMIN` can access `/admin/super-admin` to temporarily promote eligible demo `MEMBER` accounts to `ADMIN` or revoke ordinary `ADMIN` accounts. Public registration always assigns `MEMBER` by default; the initial `SUPER_ADMIN` will eventually be seeded securely on the backend. Client-side role checks and the clearly labelled **Demo Role Preview** switcher are demonstrations only, not production security.
 
+## Admin Member Management Demo
+
+`/admin/members` and `/admin/members/:memberId` use one unified 12-record fictional roster (`src/data/adminMembers.js`) shared with the live Administrator Overview statistics and recent registrations. Authorized admins can search, compose status/completion/location/sector filters, use the `?view=incomplete` deep link, inspect section-by-section profile completion, make allowlisted simulated edits with validation, and suspend/reactivate non-protected accounts via confirmation modals. Edits, statuses, and activity entries are temporary React state and reset on reload; future backend endpoints must enforce RBAC, protected accounts, audit trails, and safe field projections.
+
 ## Folder Structure
 
 ```text
@@ -111,12 +115,14 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 │       ├── 08-member-dashboard-profile-management.md
 │       ├── 09-skills-services-community-support.md
 │       ├── 10-member-directory-and-discovery.md
-│       └── 11-admin-dashboard-and-role-architecture.md
+│       ├── 11-admin-dashboard-and-role-architecture.md
+│       └── 12-admin-members-management-and-profile-review.md
 └── src/
     ├── assets/
     │   ├── images/             # Static image assets (.gitkeep)
     │   └── icons/              # Custom SVG/icon assets (.gitkeep)
     ├── components/
+    │   ├── admin/              # AdminMemberEditForm, MemberStatusConfirmModal
     │   ├── common/             # Shared UI primitives, page blocks, CloudinaryImage
     │   ├── auth/               # Shared authentication page/form components
     │   ├── layout/             # MainLayout, AuthLayout, Footer
@@ -124,6 +130,7 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
     │   └── home/               # Homepage sections
     ├── data/
     │   ├── routes.js           # Route metadata
+    │   ├── adminMembers.js     # Unified fictional admin member roster + allowlist
     │   ├── memberDirectory.js  # Fictional member directory data
     │   ├── navigation.js       # Primary and footer navigation data
     │   ├── cloudinary.js       # Cloud name and Cloudinary URL helper
@@ -136,6 +143,7 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
     ├── styles/
     │   └── tokens.css          # Tailwind v4 @theme static design tokens
     ├── utils/
+    │   ├── adminMemberHelpers.js     # Search, filters, stats, validation helpers
     │   └── memberDirectoryPrivacy.js # Safe directory projection
     ├── App.jsx                 # Root router table
     ├── main.jsx                # React root & BrowserRouter mount
@@ -166,6 +174,7 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 | [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md) | Milestone 09 skills, services and community support record |
 | [docs/milestones/10-member-directory-and-discovery.md](./docs/milestones/10-member-directory-and-discovery.md) | Milestone 10 member directory and discovery record |
 | [docs/milestones/11-admin-dashboard-and-role-architecture.md](./docs/milestones/11-admin-dashboard-and-role-architecture.md) | Milestone 11 admin dashboard and role architecture record |
+| [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md) | Milestone 12 admin member management and profile review record |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image infrastructure |
 | [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) | Cloudinary image delivery setup |
 

@@ -11,7 +11,7 @@
 
 ## Current Phase
 
-**Milestone 11 Implemented — Awaiting Review**
+**Milestone 12 Implemented — Awaiting Review**
 
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
@@ -43,20 +43,25 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 09** | Skills, Services and Community Support | **IMPLEMENTED — awaiting review** | `763b788` |
 | **MILESTONE 10** | Member Directory and Discovery | **IMPLEMENTED — awaiting user review** | `230b1d3` |
 | **MILESTONE 11** | Admin Dashboard and Role Architecture | **IMPLEMENTED — awaiting user review** | `7faf7af` |
+| **MILESTONE 12** | Admin Members Management & Profile Review | **IMPLEMENTED — awaiting user review** | *pending* |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
 
-**Milestone 11 — Admin Dashboard and Role Architecture** — implemented and browser-verified; awaiting user review.
+**Milestone 12 — Admin Members Management & Profile Review** — implemented and browser-verified; awaiting user review.
 
-Milestone 11 introduces the permanent three-role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), reusable `RoleGuard`, shared member-dashboard integration with a separate dark-green administrator portal (`/admin`), Administrator Overview with clearly labelled sample figures, placeholder modules for future admin sections, and `SUPER_ADMIN`-only Super Admin Management with temporary role promotion/revocation. See [docs/milestones/11-admin-dashboard-and-role-architecture.md](./docs/milestones/11-admin-dashboard-and-role-architecture.md).
+Milestone 12 replaces the `/admin/members` placeholder with a unified 12-record fictional roster, composable search and filters, member detail/profile completion review, allowlisted temporary profile editing with validation, suspension/reactivation confirmation modals, and live synchronization of Administrator Overview statistics and activity. See [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md).
 
 ## Pending Milestones
 
-Milestone 11 is implemented and awaiting review. Do not start Milestone 12 until Milestone 11 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seed script, real profile persistence, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
+Milestone 12 is implemented and awaiting review. Do not start Milestone 13 until Milestone 12 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seed script, real profile persistence, association content/media replacement, deployment publishing and Vercel dashboard configuration remain outside the current scope.
 
 ## Last Verified Code State
 
+- Milestone 12 admin member management build and browser verification are recorded in [docs/milestones/12-admin-members-management-and-profile-review.md](./docs/milestones/12-admin-members-management-and-profile-review.md).
+- Milestone 12 Node assertions: **passed** (`ALL_NODE_ASSERTIONS_PASSED`) for the 12-record fictional dataset, stats, search/combined filters, validation, shared completion parity, editable-field allowlist, and role guards.
+- Milestone 12 production build (after the `?view=incomplete` filter-reset fix): `npm run build` **passed** — Vite 8.4.6, `dist/index.html 1.15 kB`, CSS `65.07 kB`, JavaScript `559.72 kB`; built in `411ms`.
+- Milestone 12 browser verification: Chrome CDP checks at `1440×900`, `768×1024`, and `390×844` passed for `/admin`, `/admin/members`, `/admin/members?view=incomplete`, `/admin/members/:memberId`, edit validation/save, suspend/reactivate confirmation modals, live Overview stat/activity synchronization, protected `SUPER_ADMIN`, unknown ID fallback, stacked-card mobile roster, mobile admin drawer, Milestone 11 role restrictions, and direct-load regression on all public/auth/dashboard routes. One confirmed issue (`?view=incomplete` filter sticking when navigating back to `/admin/members`) was fixed and re-verified. Zero console errors, page errors, broken images, or failed requests beyond the pre-existing `/favicon.ico` 404.
 - Milestone 09 skills/services/community build and browser verification are recorded in [docs/milestones/09-skills-services-community-support.md](./docs/milestones/09-skills-services-community-support.md).
 - Milestone 11 admin dashboard, role architecture, and Super Admin Management verification are recorded in [docs/milestones/11-admin-dashboard-and-role-architecture.md](./docs/milestones/11-admin-dashboard-and-role-architecture.md).
 - Milestone 11 role-access Node assertions: **passed** (`ALL_ROLE_ACCESS_ASSERTIONS_PASSED`).
@@ -108,6 +113,11 @@ Milestone 11 is implemented and awaiting review. Do not start Milestone 12 until
   - Existing demo profile Private/Basic/Extended selection updates its directory visibility and professional projection immediately.
   - Central Cloudinary URL helper, image library, reusable image component, and header emblem integration.
   - Verified Cloudinary emblem: `gicosa-logo` at `https://res.cloudinary.com/ssmu1zpo/image/upload/v1798495599/gicosa-logo.jpg`.
+  - Unified 12-record fictional admin member dataset (`src/data/adminMembers.js`) and pure helpers (`src/utils/adminMemberHelpers.js`) sharing `calculateProfileCompletion`.
+  - `/admin/members` roster with case-insensitive search, composable status/completion/location/sector filters, `?view=incomplete` deep-link handling, live statistics, responsive table/stacked-card layouts, and protected `SUPER_ADMIN` row.
+  - `/admin/members/:memberId` profile review with section completion breakdown, full A–G admin-only detail sections, allowlisted temporary profile editing with inline validation and first-invalid focus, and safe unknown-ID fallback.
+  - Reusable suspend/reactivate confirmation modal with Escape/backdrop cancellation, body-scroll locking, and live `adminActivity` logging.
+  - Administrator Overview statistics, membership bars, and recent registration links derived live from `adminMembers`.
 - **Implemented, Not Yet Visually Exercised on Live Page Designs:**
   - `.section-space*`, `.type-display`, `.type-page-title`, `.type-card-title`, `.type-body-lg`, `.eyebrow-label`, `.btn*`, `.glass-dark`, `.text-shadow-sm`.
 - **Not Yet Implemented:**
@@ -127,6 +137,6 @@ Milestone 11 is implemented and awaiting review. Do not start Milestone 12 until
 
 ## Immediate Next Action
 
-Review and approve Milestone 11 before starting Milestone 12. Do not push, deploy, or introduce backend authentication or real role/profile persistence.
+Review and approve Milestone 12 before starting Milestone 13. Do not push, deploy, or introduce backend authentication or real role/profile persistence.
 
 Full chronological history: [docs/MILESTONE_LOG.md](./docs/MILESTONE_LOG.md).

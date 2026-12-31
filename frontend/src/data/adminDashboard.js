@@ -132,7 +132,7 @@ export const ADMIN_DEMO_NOTIFICATIONS = Object.freeze([
   {
     id: 'notif-demo-01',
     title: 'Incomplete profile reminder',
-    message: '41 fictional sample profiles have missing career or location fields.',
+    message: 'Several fictional demo profiles have missing hometown, birthday, or education fields.',
     time: '1 hour ago',
     unread: true,
   },
@@ -146,7 +146,7 @@ export const ADMIN_DEMO_NOTIFICATIONS = Object.freeze([
   {
     id: 'notif-demo-03',
     title: 'Demo registration summary',
-    message: '12 fictional registrations recorded in the sample 30-day period.',
+    message: 'Recent fictional registrations are available for review inside Member Management.',
     time: '1 day ago',
     unread: false,
   },
@@ -156,16 +156,16 @@ export const ADMIN_QUICK_ACTIONS = Object.freeze([
   {
     id: 'view-members',
     title: 'View Members',
-    description: 'Placeholder for future full member directory administration.',
+    description: 'Search, filter, review, and manage fictional demonstration member records.',
     to: '/admin/members',
-    status: 'Future module',
+    status: 'Available',
   },
   {
     id: 'incomplete-profiles',
     title: 'Review Incomplete Profiles',
-    description: 'Placeholder for future profile completeness review tools.',
+    description: 'Jump directly to demo members with missing important profile fields.',
     to: '/admin/members?view=incomplete',
-    status: 'Future module',
+    status: 'Available',
   },
   {
     id: 'manage-announcements',

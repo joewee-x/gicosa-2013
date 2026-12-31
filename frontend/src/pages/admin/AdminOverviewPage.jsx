@@ -18,13 +18,14 @@ import useDocumentTitle from '../../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../../components/member/MemberProfileContext.jsx';
 import {
   ADMIN_DEMO_NOTIFICATIONS,
-  ADMIN_DEMO_STATS,
-  ADMIN_MEMBERSHIP_BREAKDOWN,
   ADMIN_QUICK_ACTIONS,
-  ADMIN_RECENT_REGISTRATIONS,
 } from '../../data/adminDashboard.js';
 import { ROLES } from '../../data/roles.js';
 import { canAccessSuperAdminManagement, getRoleMetadata } from '../../utils/roleAccess.js';
+import {
+  computeAdminMemberStats,
+  getMemberCompletionSummary,
+} from '../../utils/adminMemberHelpers.js';
 
 const STAT_ICONS = {
   'total-members': Users,
@@ -47,31 +48,79 @@ const ACTIVITY_ICONS = {
   announcement: Megaphone,
   review: ClipboardCheck,
   role: ShieldCheck,
+  status: AlertCircle,
 };
 
 function statusBadgeClass(status) {
   if (status === 'Complete') {
     return 'bg-brand-light-green text-brand-dark-green border border-brand-green/20';
   }
-  if (status === 'In Progress') {
-    return 'bg-brand-pale-yellow text-brand-black border border-brand-yellow/80';
-  }
-  return 'bg-red-50 text-red-800 border border-red-200';
+  return 'bg-brand-pale-yellow text-brand-black border border-brand-yellow/80';
 }
 
 function AdminOverviewPage() {
   useDocumentTitle('Admin Dashboard Overview');
-  const { profile, currentRole, adminUsers, adminActivity } = useMemberProfile();
+  const { profile, currentRole, adminUsers, adminMembers, adminActivity } = useMemberProfile();
   const roleMeta = getRoleMetadata(currentRole);
   const showSuperAdmin = canAccessSuperAdminManagement(currentRole);
 
-  const completedPct = Math.round(
-    (ADMIN_MEMBERSHIP_BREAKDOWN.completedProfiles / ADMIN_MEMBERSHIP_BREAKDOWN.total) * 100,
-  );
+  const memberStats = computeAdminMemberStats(adminMembers);
+  const liveStats = [
+    {
+      id: 'total-members',
+      label: 'Total Registered Members',
+      value: memberStats.total,
+      detail: 'Live fictional demo roster',
+      accent: 'green',
+    },
+    {
+      id: 'active-members',
+      label: 'Active Members',
+      value: memberStats.active,
+      detail: `${memberStats.suspended} suspended (demo)`,
+      accent: 'green',
+    },
+    {
+      id: 'incomplete-profiles',
+      label: 'Incomplete Profiles',
+      value: memberStats.incomplete,
+      detail: 'Needs profile follow-up',
+      accent: 'yellow',
+    },
+    {
+      id: 'new-registrations',
+      label: 'New Registrations',
+      value: memberStats.recentCount,
+      detail: 'Past 30 days (demo)',
+      accent: 'green',
+    },
+    {
+      id: 'completed-profiles',
+      label: 'Completed Profiles',
+      value: memberStats.complete,
+      detail: `${memberStats.completePercent}% of demo roster`,
+      accent: 'green',
+    },
+  ];
+
+  const completedPct = memberStats.completePercent;
   const incompletePct = 100 - completedPct;
-  const activePct = Math.round(
-    (ADMIN_MEMBERSHIP_BREAKDOWN.activeMembers / ADMIN_MEMBERSHIP_BREAKDOWN.total) * 100,
-  );
+  const activePct = memberStats.activePercent;
+
+  const recentRegistrations = [...adminMembers]
+    .sort((a, b) => b.registeredAt.localeCompare(a.registeredAt))
+    .slice(0, 5)
+    .map((member) => {
+      const completion = getMemberCompletionSummary(member);
+      return {
+        id: member.id,
+        fullName: member.fullName,
+        location: [member.city, member.stateCountry?.split(',')[0]].filter(Boolean).join(', '),
+        registeredAt: member.registeredAt,
+        completionStatus: completion.statusLabel,
+        completionPercent: completion.percentage,
+      };
+    });
 
   const roleCounts = {
     [ROLES.MEMBER]: adminUsers.filter((user) => user.role === ROLES.MEMBER).length,
@@ -114,7 +163,7 @@ function AdminOverviewPage() {
 
       <section aria-label="Sample membership statistics">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {ADMIN_DEMO_STATS.map((stat) => {
+          {liveStats.map((stat) => {
             const Icon = STAT_ICONS[stat.id] || Users;
             const iconBg =
               stat.accent === 'yellow'
@@ -155,7 +204,7 @@ function AdminOverviewPage() {
                 Membership Overview
               </h2>
               <p className="mt-0.5 text-xs text-brand-muted">
-                Visual summary based on {ADMIN_MEMBERSHIP_BREAKDOWN.total} fictional demo profiles
+                Visual summary based on {memberStats.total} fictional demo profiles
               </p>
             </div>
             <span className="rounded-full bg-brand-pale-yellow px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-black">
@@ -188,18 +237,18 @@ function AdminOverviewPage() {
               <div className="mt-2.5 flex flex-wrap gap-4 text-xs text-brand-muted">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-green" aria-hidden="true" />
-                  Completed ({ADMIN_MEMBERSHIP_BREAKDOWN.completedProfiles})
+                  Completed ({memberStats.complete})
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-yellow" aria-hidden="true" />
-                  Incomplete ({ADMIN_MEMBERSHIP_BREAKDOWN.incompleteProfiles})
+                  Incomplete ({memberStats.incomplete})
                 </span>
               </div>
             </div>
 
             <div>
               <div className="flex items-baseline justify-between gap-2 text-sm">
-                <span className="font-semibold text-brand-text">Active Members (90 days)</span>
+                <span className="font-semibold text-brand-text">Active Accounts</span>
                 <span className="font-bold text-brand-green">{activePct}%</span>
               </div>
               <div
@@ -216,7 +265,7 @@ function AdminOverviewPage() {
                 />
               </div>
               <p className="mt-1.5 text-xs text-brand-muted">
-                {ADMIN_MEMBERSHIP_BREAKDOWN.activeMembers} active, {ADMIN_MEMBERSHIP_BREAKDOWN.inactiveOrPending} inactive or pending (fictional sample)
+                {memberStats.active} active, {memberStats.suspended} suspended (fictional demo roster)
               </p>
             </div>
 
@@ -256,11 +305,12 @@ function AdminOverviewPage() {
             Quick Actions
           </h2>
           <p className="mt-0.5 text-xs text-brand-muted">
-            Shortcuts to administrative sections prepared for future milestones
+            Shortcuts to Member Management and upcoming administrative modules
           </p>
           <div className="mt-4 grid gap-3">
             {ADMIN_QUICK_ACTIONS.map((action) => {
               const Icon = QUICK_ACTION_ICONS[action.id] || ArrowRight;
+              const isAvailable = action.status === 'Available';
               return (
                 <Link
                   key={action.id}
@@ -275,7 +325,13 @@ function AdminOverviewPage() {
                       <p className="text-sm font-bold text-brand-text group-hover:text-brand-green">
                         {action.title}
                       </p>
-                      <span className="rounded-full bg-brand-neutral px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-muted">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                          isAvailable
+                            ? 'bg-brand-light-green text-brand-dark-green'
+                            : 'bg-brand-neutral text-brand-muted'
+                        }`}
+                      >
                         {action.status}
                       </span>
                     </div>
@@ -308,7 +364,7 @@ function AdminOverviewPage() {
               to="/admin/members"
               className="text-xs font-bold text-brand-green hover:text-brand-dark-green focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
             >
-              View placeholder →
+              Manage members →
             </Link>
           </div>
 
@@ -322,10 +378,15 @@ function AdminOverviewPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-brand-border">
-                {ADMIN_RECENT_REGISTRATIONS.map((member) => (
+                {recentRegistrations.map((member) => (
                   <tr key={member.id} className="hover:bg-brand-neutral/70">
                     <td className="py-3.5 pr-4">
-                      <p className="font-semibold text-brand-text">{member.fullName}</p>
+                      <Link
+                        to={`/admin/members/${member.id}`}
+                        className="font-semibold text-brand-text hover:text-brand-green focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
+                      >
+                        {member.fullName}
+                      </Link>
                       <p className="text-xs text-brand-muted">{member.location} · Demo</p>
                     </td>
                     <td className="py-3.5 pr-4 text-xs font-medium text-brand-muted">
@@ -348,14 +409,19 @@ function AdminOverviewPage() {
           </div>
 
           <ul className="mt-4 space-y-3 md:hidden">
-            {ADMIN_RECENT_REGISTRATIONS.map((member) => (
+            {recentRegistrations.map((member) => (
               <li
                 key={member.id}
                 className="rounded-xl border border-brand-border bg-brand-neutral/50 p-3.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-sm font-bold text-brand-text">{member.fullName}</p>
+                    <Link
+                      to={`/admin/members/${member.id}`}
+                      className="text-sm font-bold text-brand-text hover:text-brand-green"
+                    >
+                      {member.fullName}
+                    </Link>
                     <p className="text-xs text-brand-muted">{member.location} · Demo</p>
                   </div>
                   <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${statusBadgeClass(member.completionStatus)}`}>

@@ -475,6 +475,41 @@ Implement the permanent three-role frontend architecture (`MEMBER`, `ADMIN`, `SU
 ### Next Milestone
 Do not begin Milestone 12 until the user reviews and explicitly approves Milestone 11.
 
+## Milestone 12 — Admin Members Management & Profile Review
+
+- **Milestone Number:** 12
+- **Title:** Admin Members Management & Profile Review
+- **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** *pending* (recorded immediately after the local commit `feat(frontend): implement admin member management`)
+- **Detailed Record:** [docs/milestones/12-admin-members-management-and-profile-review.md](./milestones/12-admin-members-management-and-profile-review.md)
+
+### Objective & Scope
+Replace the `/admin/members` placeholder with a frontend-only admin member management experience backed by one unified fictional dataset: search and combined filters, profile completion review, allowlisted temporary profile editing with validation, suspension/reactivation confirmation modals, and live synchronization with the Administrator Overview. Preserve all existing routes and completed milestones.
+
+### Summary of Completed Work
+- Added 12 strictly fictional unified demo records, account status constants, and an editable-field allowlist in `src/data/adminMembers.js`, plus pure helpers in `src/utils/adminMemberHelpers.js` reusing the shared `calculateProfileCompletion` utility.
+- Extended `MemberProfileContext` with `adminMembers`, role-guarded `updateAdminMember` and `setAdminMemberStatus` (blocking suspension of the primary `SUPER_ADMIN`), and live `adminActivity` logging.
+- Built `/admin/members` with live stats, search, composable status/completion/location/sector filters, `?view=incomplete` deep link, responsive table/cards, empty states, and protected `SUPER_ADMIN` row.
+- Built `/admin/members/:memberId` with completion review, section-by-section missing-field breakdown, full admin-only detail sections A–G, read-only role note, and unknown-ID fallback.
+- Added `AdminMemberEditForm` (allowlisted fields, required/format validation, inline errors, first-invalid focus) and reusable `MemberStatusConfirmModal` (Escape/backdrop cancel, focus/scroll handling).
+- Synchronized Administrator Overview stats, membership bars, recent registrations (linked to detail pages), and activity feed with `adminMembers`; marked the two member-management quick actions `Available` and updated notification copy.
+- Removed `future: true` from the Members admin nav item and added the dynamic `Member Profile Review` page title for detail routes.
+
+### Testing & Build Results
+- Standalone Node assertions: **PASSED (`ALL_NODE_ASSERTIONS_PASSED`)** for dataset uniqueness, exact baseline stats, search/filters, validation, completion parity, editable-field allowlist, and role guards.
+- `npm run build`: **PASSED** — Vite `8.4.6`, `dist/index.html 1.15 kB`, CSS `65.07 kB`, JS `559.72 kB`, built in `411ms`.
+- Chrome CDP browser verification (`http://localhost:5173/`): **PASSED** across direct-load regression, Milestone 11 role restrictions, Overview live sync, quick-action deep link, search/combined filters, edit validation/save, suspend/reactivate modals, protected `SUPER_ADMIN`, unknown-ID fallback, and `1440×900` / `768×1024` / `390×844` responsive checks (no horizontal overflow, broken images, console errors, page errors, or failed requests beyond the pre-existing `/favicon.ico` 404).
+- Confirmed and fixed one issue: `/admin/members?view=incomplete` left the incomplete filter stuck when navigating back to `/admin/members`; `AdminMembersPage.jsx` now tracks the previous `view` parameter and resets `completionFilter` to `ALL` when the parameter is removed.
+
+### Known Limitations
+- Fictional demo data and role/profile/status edits live in React state only and reset on full reload.
+- Client-side role checks and field allowlisting are demonstrations only; backend authorization is required.
+- `DemoRoleSwitcher` remains a testing control to remove before production.
+- No automated test runner, ESLint, or Prettier is configured.
+
+### Next Milestone
+Do not begin Milestone 13 until the user reviews and explicitly approves Milestone 12.
+
 ## Future Work (Not Authorized)
 
-Milestone 12 and later work require explicit Milestone 11 approval and separate scoping. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/role storage, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.
+Milestone 13 and later work require explicit Milestone 12 approval and separate scoping. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/role storage, approved association content/media, deployment publishing and configuration remain outside the current frontend-only milestone.

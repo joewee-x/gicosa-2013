@@ -111,7 +111,8 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - **Milestone 09:** Skills, services, businesses, support requests, mentorship and community contributions are implemented with React state only.
 - **Milestone 10:** Member directory and discovery is implemented with static fictional records and client-side privacy filtering; awaiting user review, with real access control deferred.
 - **Milestone 11:** Admin dashboard, three-role architecture (`MEMBER`, `ADMIN`, `SUPER_ADMIN`), reusable `RoleGuard`, shared member-dashboard integration, and `SUPER_ADMIN`-only Super Admin Management are implemented with mock data and React state; awaiting user review.
-- **Next Milestone:** Do not begin Milestone 12 until Milestone 11 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seeding, account creation, real profile persistence and password recovery remain outside the frontend milestone scope.
+- **Milestone 12:** Admin Members Management & Profile Review is implemented with the unified 12-record fictional roster, search/combined filters, profile completion review, allowlisted temporary edits with validation, suspend/reactivate confirmation modals, and live Administrator Overview synchronization; awaiting user review.
+- **Next Milestone:** Do not begin Milestone 13 until Milestone 12 is reviewed and explicitly approved. Backend authentication, initial `SUPER_ADMIN` backend seeding, account creation, real profile persistence and password recovery remain outside the frontend milestone scope.
 
 ## 9. Member Directory Knowledge Transfer
 
@@ -121,3 +122,12 @@ Whether `/join`, `/events`, `/privacy`, or a magazine PDF link should be added t
 - `src/pages/MemberDirectoryPage.jsx` searches only projected data; city, state, occupation, sector, skill-category and business-category filters are composed together. Results support grid/list view, six-at-a-time load more, featured/recent demo panels and an accessible in-page preview. `/dashboard/directory/:memberId` shows a generic unavailable/private state and never resolves raw member data.
 - The signed-in demo profile is composed from shared profile/skills/services/business React state. Its existing Private/Basic/Extended selection immediately controls directory inclusion and professional-field projection.
 - All names, businesses and statistics are fictional. Client-side filtering is not security; a future backend must enforce visibility and safe fields before returning data.
+
+## 10. Admin Member Management Knowledge Transfer
+
+- Admin routes: `/admin/members` (roster, search, composable filters, live stats, suspend/reactivate) and `/admin/members/:memberId` (profile review, completion breakdown, allowlisted editing, status controls), guarded by `RoleGuard` (`ADMIN`, `SUPER_ADMIN`) inside `AdminLayout`.
+- `src/data/adminMembers.js` is the single unified fictional 12-record admin roster and defines `ACCOUNT_STATUSES` and `EDITABLE_ADMIN_MEMBER_FIELDS`. It powers the roster, detail review, and the live Administrator Overview statistics/recent registrations in `src/pages/admin/AdminOverviewPage.jsx`.
+- `src/utils/adminMemberHelpers.js` provides pure search, combined filters, stats, field labels, location/sector options, and form validation; completion percentages come from the shared `calculateProfileCompletion` utility in `src/utils/profileCompletion.js`.
+- `MemberProfileContext` holds `adminMembers` and exposes role-guarded `updateAdminMember` (allowlisted fields only; cannot change `role` or `accountStatus`) and `setAdminMemberStatus` (cannot suspend the primary `SUPER_ADMIN`). Both write live `adminActivity` entries; all state resets on full reload.
+- `/admin/members?view=incomplete` is the quick-action deep link from the Overview; `AdminMembersPage.jsx` applies it on entry and resets the completion filter to `ALL` when the query parameter is removed.
+- Client-side role and field checks are demonstrations only; future backend APIs must enforce authorization, protected accounts, immutable audit trails, and authorized field projections.

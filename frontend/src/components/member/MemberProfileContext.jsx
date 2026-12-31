@@ -2,7 +2,17 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 import { INITIAL_MEMBER_PROFILE } from '../../data/memberProfile.js';
 import { DEFAULT_REGISTRATION_ROLE, ROLES } from '../../data/roles.js';
 import { INITIAL_ADMIN_ACTIVITY, INITIAL_ADMIN_DEMO_USERS } from '../../data/adminDashboard.js';
-import { canPromoteToAdmin, canRevokeAdmin, normalizeRole } from '../../utils/roleAccess.js';
+import {
+  ACCOUNT_STATUSES,
+  EDITABLE_ADMIN_MEMBER_FIELDS,
+  INITIAL_ADMIN_MEMBERS,
+} from '../../data/adminMembers.js';
+import {
+  canAccessAdminPortal,
+  canPromoteToAdmin,
+  canRevokeAdmin,
+  normalizeRole,
+} from '../../utils/roleAccess.js';
 
 const MemberProfileContext = createContext(null);
 
@@ -10,6 +20,7 @@ export function MemberProfileProvider({ children }) {
   const [profile, setProfile] = useState(INITIAL_MEMBER_PROFILE);
   const [currentRole, setCurrentRole] = useState(DEFAULT_REGISTRATION_ROLE);
   const [adminUsers, setAdminUsers] = useState(INITIAL_ADMIN_DEMO_USERS);
+  const [adminMembers, setAdminMembers] = useState(INITIAL_ADMIN_MEMBERS);
   const [adminActivity, setAdminActivity] = useState(INITIAL_ADMIN_ACTIVITY);
   const [notifications, setNotifications] = useState({
     opportunities: true,
@@ -125,6 +136,110 @@ export function MemberProfileProvider({ children }) {
     [adminUsers, currentRole],
   );
 
+  const updateAdminMember = useCallback(
+    (memberId, updates) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may edit member records.',
+        };
+      }
+      const target = adminMembers.find((member) => member.id === memberId);
+      if (!target) {
+        return { ok: false, message: 'Demo member record was not found.' };
+      }
+
+      const safePatch = {};
+      EDITABLE_ADMIN_MEMBER_FIELDS.forEach((field) => {
+        if (Object.prototype.hasOwnProperty.call(updates, field)) {
+          safePatch[field] =
+            typeof updates[field] === 'string' ? updates[field].trim() : updates[field];
+        }
+      });
+
+      setAdminMembers((current) =>
+        current.map((member) =>
+          member.id === memberId ? { ...member, ...safePatch } : member,
+        ),
+      );
+
+      const updatedName = safePatch.fullName || target.fullName;
+      setAdminActivity((current) => [
+        {
+          id: `act-member-edit-${Date.now()}`,
+          category: 'profile',
+          title: 'Member profile updated (admin demo)',
+          description: `Temporary frontend edit saved for ${updatedName} (${memberId}).`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        message: `Changes for ${updatedName} were saved to temporary demo state (not permanently persisted).`,
+      };
+    },
+    [adminMembers, currentRole],
+  );
+
+  const setAdminMemberStatus = useCallback(
+    (memberId, nextStatus) => {
+      if (!canAccessAdminPortal(currentRole)) {
+        return {
+          ok: false,
+          message: 'Only authorized administrators may change member account status.',
+        };
+      }
+      if (
+        nextStatus !== ACCOUNT_STATUSES.ACTIVE &&
+        nextStatus !== ACCOUNT_STATUSES.SUSPENDED
+      ) {
+        return { ok: false, message: 'Unsupported account status.' };
+      }
+      const target = adminMembers.find((member) => member.id === memberId);
+      if (!target) {
+        return { ok: false, message: 'Demo member record was not found.' };
+      }
+      if (
+        target.role === ROLES.SUPER_ADMIN &&
+        nextStatus === ACCOUNT_STATUSES.SUSPENDED
+      ) {
+        return {
+          ok: false,
+          message: 'The primary SUPER_ADMIN account cannot be suspended.',
+        };
+      }
+
+      setAdminMembers((current) =>
+        current.map((member) =>
+          member.id === memberId ? { ...member, accountStatus: nextStatus } : member,
+        ),
+      );
+
+      const actionLabel =
+        nextStatus === ACCOUNT_STATUSES.SUSPENDED ? 'suspended' : 'reactivated';
+      setAdminActivity((current) => [
+        {
+          id: `act-member-status-${Date.now()}`,
+          category: 'status',
+          title: `Member account ${actionLabel} (demo)`,
+          description: `${target.fullName} was temporarily marked ${nextStatus} in frontend state.`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+
+      return {
+        ok: true,
+        message: `${target.fullName} was temporarily ${actionLabel} for this demonstration.`,
+      };
+    },
+    [adminMembers, currentRole],
+  );
+
   const value = useMemo(
     () => ({
       profile,
@@ -132,9 +247,12 @@ export function MemberProfileProvider({ children }) {
       currentRole,
       setDemoRole,
       adminUsers,
+      adminMembers,
       adminActivity,
       promoteMemberToAdmin,
       revokeAdminRole,
+      updateAdminMember,
+      setAdminMemberStatus,
       notifications,
       setNotifications,
       skills,
@@ -155,9 +273,12 @@ export function MemberProfileProvider({ children }) {
       currentRole,
       setDemoRole,
       adminUsers,
+      adminMembers,
       adminActivity,
       promoteMemberToAdmin,
       revokeAdminRole,
+      updateAdminMember,
+      setAdminMemberStatus,
       notifications,
       skills,
       services,

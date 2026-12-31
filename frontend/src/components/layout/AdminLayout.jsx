@@ -21,7 +21,7 @@ import { ADMIN_DEMO_NOTIFICATIONS } from '../../data/adminDashboard.js';
 
 const ADMIN_NAV_ITEMS = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/admin/members', label: 'Members', icon: Users, end: false, future: true },
+  { to: '/admin/members', label: 'Members', icon: Users, end: false },
   { to: '/admin/events', label: 'Events', icon: CalendarDays, end: false, future: true },
   { to: '/admin/announcements', label: 'Announcements', icon: Megaphone, end: false, future: true },
   { to: '/admin/communications', label: 'Communications', icon: MessageSquare, end: false, future: true },
@@ -175,7 +175,9 @@ function AdminLayout() {
 
   const roleMeta = getRoleMetadata(currentRole);
   const showSuperAdmin = canAccessSuperAdminManagement(currentRole);
-  const pageTitle = ROUTE_TITLES[location.pathname] || 'Administrator Portal';
+  const pageTitle = location.pathname.startsWith('/admin/members/')
+    ? 'Member Profile Review'
+    : ROUTE_TITLES[location.pathname] || 'Administrator Portal';
   const unreadCount = ADMIN_DEMO_NOTIFICATIONS.filter((n) => n.unread).length;
 
   useEffect(() => {

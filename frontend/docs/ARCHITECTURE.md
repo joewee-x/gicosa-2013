@@ -48,7 +48,8 @@ index.html
                                 ├── RoleGuard (ADMIN, SUPER_ADMIN)
                                 │     └── AdminLayout
                                 │           ├── `/admin` → AdminOverviewPage
-                                │           ├── `/admin/members` → AdminSectionPlaceholderPage
+                                │           ├── `/admin/members` → AdminMembersPage
+                                 │           ├── `/admin/members/:memberId` → AdminMemberDetailPage
                                 │           ├── `/admin/events` → AdminSectionPlaceholderPage
                                 │           ├── `/admin/announcements` → AdminSectionPlaceholderPage
                                 │           ├── `/admin/communications` → AdminSectionPlaceholderPage
@@ -80,15 +81,17 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   └── images/.gitkeep        # Reserved for local images
     ├── components/
     │   ├── common/                # Cloudinary image and reusable inner-page blocks
+    │   ├── admin/                 # AdminMemberEditForm, MemberStatusConfirmModal
     │   ├── auth/                  # AuthPageCard, AuthField, RoleGuard, DemoRoleSwitcher
     │   ├── layout/                # MainLayout, AuthLayout, DashboardLayout, AdminLayout, Footer
-    │   ├── member/                # MemberProfileContext (shared profile, modules, demo role state)
+    │   ├── member/                # MemberProfileContext (shared profile, modules, demo role/admin member state)
     │   ├── home/                  # Homepage-only sections
     │   └── navigation/            # Navbar, BrandLink
     ├── data/
     │   ├── routes.js              # Route metadata (public, auth, dashboard, admin)
     │   ├── roles.js               # Role constants, metadata, demo switcher flag
-    │   ├── adminDashboard.js      # Fictional admin stats, activity, notifications, demo users
+    │   ├── adminDashboard.js      # Fictional admin notifications, quick actions, activity, demo users
+    │   ├── adminMembers.js        # Unified 12-record fictional admin member dataset + allowlist
     │   ├── navigation.js          # Primary and footer navigation data
     │   ├── memberDirectory.js     # Fictional member directory dataset
     │   ├── innerPages.js          # Replaceable copy and pending states for inner pages
@@ -102,6 +105,7 @@ Global CSS enters through `src/main.jsx` importing `src/index.css`, which import
     │   ├── .gitkeep
     │   └── tokens.css             # Tailwind v4 @theme static tokens + :root vars
     ├── utils/
+    │   ├── adminMemberHelpers.js     # Search, filters, stats, validation, completion labels
     │   ├── memberDirectoryPrivacy.js # Safe allowlisted directory projection
     │   └── roleAccess.js             # Fail-closed RBAC & mutation policy helpers
     ├── App.jsx                    # Route table
@@ -146,6 +150,8 @@ export const APP_ROUTES = [
 - `/dashboard`, `/dashboard/profile`, and `/dashboard/settings` render dedicated member-dashboard components inside `DashboardLayout` and `MemberProfileProvider`.
 - `/dashboard/directory` renders a privacy-projected fictional member directory inside the same dashboard provider/layout. Previews resolve only against currently visible projected members. `/dashboard/directory/:memberId` renders a generic “unavailable or private” state without looking up or revealing any record.
 - Authentication forms validate in the browser only. They do not send requests, create accounts, persist values, or authenticate users. Registration has a frontend-only welcome and onboarding-preview state; successful validation clears password fields and explicitly reports that no account was created.
+- `/admin` is guarded by `RoleGuard` (`ADMIN`, `SUPER_ADMIN`) and rendered inside `AdminLayout`. It displays live statistics derived from `adminMembers`; `/admin/super-admin` adds an embedded `SUPER_ADMIN`-only `RoleGuard`.
+- `/admin/members` and `/admin/members/:memberId` render `AdminMembersPage` and `AdminMemberDetailPage` inside the admin guard/layout. `/admin/members?view=incomplete` initializes the incomplete-profile filter; all other `/admin/*` sections remain `AdminSectionPlaceholderPage` placeholders.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
 - Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
 - Active route state uses React Router `<NavLink>` (`end={route.path === '/'}`).
@@ -162,6 +168,10 @@ export const APP_ROUTES = [
   - `images.js` — Centralized branding and future page image references, including the verified Cloudinary emblem.
   - `siteConfig.js` — Site-wide identity (`GICOSA`) and neutral footer/fallback copy.
 - `home.js` — Homepage copy and replaceable content.
+- `roles.js` — Role constants, metadata, and demo switcher flag.
+- `adminMembers.js` — Single unified fictional admin roster (12 records), `ACCOUNT_STATUSES`, and `EDITABLE_ADMIN_MEMBER_FIELDS` allowlist.
+- `src/utils/roleAccess.js` — Fail-closed RBAC and promotion/revocation policy helpers.
+- `src/utils/adminMemberHelpers.js` — Pure search, compose filters, stats, field labels, and validation helpers built on the shared `calculateProfileCompletion` utility.
 - `src/utils/memberDirectoryPrivacy.js` — Reusable visibility guard and allowlisted directory projection.
 
 ### Image Delivery
@@ -210,6 +220,8 @@ export const APP_ROUTES = [
 - `LoginPage.jsx` and `RegisterPage.jsx` are the two auth screens registered under `AuthLayout`.
 - `src/components/auth/AuthPageCard.jsx` shares the auth card shell; `AuthField.jsx` supplies labeled inputs, associated hints/errors, and the password visibility toggle.
 - `src/components/common/` contains `InnerPageHero`, `SectionHeading`, `InfoCard`, `EmptyState`, `PendingSearch`, and `CloudinaryImage`.
+- `src/components/admin/AdminMemberEditForm.jsx` provides allowlisted admin profile editing with inline validation; `src/components/admin/MemberStatusConfirmModal.jsx` handles suspend/reactivate confirmation from both roster and detail pages.
+- `src/pages/admin/AdminMembersPage.jsx`, `AdminMemberDetailPage.jsx`, and `AdminOverviewPage.jsx` consume `adminMembers` and `adminActivity` from `MemberProfileContext` so statistics, recent registrations, and activity stay synchronized with simulated admin edits and status changes.
 - `src/data/innerPages.js` holds public-page copy; public `/members` remains a placeholder until verified membership content is supplied. The separate member-platform directory uses clearly labelled fictional data.
 - The About page uses the already verified emblem from `IMAGES.branding.emblem`; other missing inner-page media is represented by an empty state. The shared header and footer also use this centralized emblem.
 - Auth pages reuse `BrandLink`'s inverse color variant and `IMAGES.branding.emblem`; they do not add image or design-token configuration.
