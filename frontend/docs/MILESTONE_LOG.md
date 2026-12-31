@@ -480,7 +480,7 @@ Do not begin Milestone 12 until the user reviews and explicitly approves Milesto
 - **Milestone Number:** 12
 - **Title:** Admin Members Management & Profile Review
 - **Approval Status:** **IMPLEMENTED AND VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** *pending* (recorded immediately after the local commit `feat(frontend): implement admin member management`)
+- **Git Commit:** `400d45b` (full: `400d45b5bbdb1d45fadf42683c3ff56720fff083`)
 - **Detailed Record:** [docs/milestones/12-admin-members-management-and-profile-review.md](./milestones/12-admin-members-management-and-profile-review.md)
 
 ### Objective & Scope

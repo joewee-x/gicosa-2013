@@ -136,4 +136,4 @@ Performed with real browser interaction at desktop `1440×900`, tablet `768×102
 
 ## 8. Actual Git Commit Hash
 
-- Pending — recorded in `PROJECT_STATUS.md`, `docs/MILESTONE_LOG.md`, and this file immediately after the local Milestone 12 commit (`feat(frontend): implement admin member management`) via a short documentation-only follow-up commit, matching the Milestone 11 convention. Never invent a hash.
+- **Milestone 12 commit:** `feat(frontend): implement admin member management` — `400d45b` (full: `400d45b5bbdb1d45fadf42683c3ff56720fff083`).
