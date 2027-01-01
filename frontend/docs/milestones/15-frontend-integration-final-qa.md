@@ -1,7 +1,7 @@
 # Milestone 15 — Frontend Integration & Final QA
 
 - **Status:** Implemented and browser/build verified; awaiting user review.
-- **Implementation commit:** `TO_BE_RECORDED`.
+- **Implementation commit:** `ce6acd401adc9f6eb368121e2523fd8512dc13de`.
 - **Scope:** Frontend integration audit only. No backend, push, or deployment changes.
 
 ## Objective

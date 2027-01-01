@@ -727,7 +727,7 @@ Do not begin Milestone 15. Wait for user approval of this improvement and all pr
 ## Milestone 15 — Frontend Integration & Final QA
 
 - **Status:** Implemented and browser/build verified; awaiting user review.
-- **Implementation commit:** `TO_BE_RECORDED`.
+- **Implementation commit:** `ce6acd401adc9f6eb368121e2523fd8512dc13de`.
 - **Detailed report:** [docs/milestones/15-frontend-integration-final-qa.md](./milestones/15-frontend-integration-final-qa.md).
 
 ### Audit and changes

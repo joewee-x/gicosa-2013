@@ -73,7 +73,7 @@ Brand update commit: `a4a7082` (`feat: adopt green and yellow institutional bran
 | **MILESTONE 13** | Events and Announcements Management | **IMPLEMENTED — awaiting user review** | `8efd4a5` |
 | **MILESTONE 14** | Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings | **IMPLEMENTED — awaiting user review** | `8acdb68` |
 | **PUBLIC EVENTS** | Public Events Page and Homepage Integration (pre-Milestone 15 improvement) | **COMPLETE — awaiting user review** | `c08f3f3` + amendment `f30ab5c` (full: `f30ab5c793b53c9fafcac3aa92471b02f5f134b5`) |
-| **MILESTONE 15** | Frontend Integration & Final QA | **IMPLEMENTED AND VERIFIED — awaiting user review** | `TO_BE_RECORDED` |
+| **MILESTONE 15** | Frontend Integration & Final QA | **IMPLEMENTED AND VERIFIED — awaiting user review** | `ce6acd4` (full: `ce6acd401adc9f6eb368121e2523fd8512dc13de`) |
 | **CLOUDINARY** | Public Image Infrastructure | **COMPLETE** | `e81d2f8` |
 
 ## Current Milestone
