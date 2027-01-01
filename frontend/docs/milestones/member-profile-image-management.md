@@ -2,6 +2,8 @@
 
 ## Status
 
+Implementation commit: `c7cdaaf98b95fff413679fae9bf8ac64352c49c5`.
+
 Implemented and browser-verified. This is a frontend-only demo; no real Cloudinary upload or deletion occurs.
 
 ## Shared Data Model

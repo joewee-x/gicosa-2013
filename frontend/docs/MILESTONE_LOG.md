@@ -664,7 +664,7 @@ Added `/admin/executives` for SUPER_ADMIN appointment and profile management and
 
 - **Improvement:** Shared member profile photographs
 - **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit.
+- **Git Commit:** `c7cdaaf` (full: `c7cdaaf98b95fff413679fae9bf8ac64352c49c5`)
 - **Detailed Record:** [docs/milestones/member-profile-image-management.md](./milestones/member-profile-image-management.md)
 
 ### Summary
