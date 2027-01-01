@@ -4,6 +4,8 @@
 
 Implementation commit: `99eb435630b67551ec9d502b6714b862679269f8`.
 
+Responsive navigation repair commit: `b0e1f2ad0e9c599b387b46178157b8170b168491`.
+
 Implemented and locally verified. This is a frontend-only improvement; it does not add authentication endpoints, persistence, or backend membership screening.
 
 ## Objective
