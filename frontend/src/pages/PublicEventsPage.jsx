@@ -99,7 +99,6 @@ function PublicEventsPage() {
                 <PublicEventCard
                   key={eventItem.id}
                   eventItem={eventItem}
-                  highlighted={Boolean(featuredEvent && eventItem.id === featuredEvent.id)}
                 />
               ))}
             </div>
@@ -157,7 +156,7 @@ function PublicEventsPage() {
             <article
               data-event-spotlight="published"
               data-event-id={featuredEvent.id}
-              className="mt-10 overflow-hidden rounded-3xl border-2 border-brand-yellow bg-white shadow-card"
+              className="mt-10 overflow-hidden rounded-3xl border border-brand-border bg-white shadow-card transition-shadow hover:shadow-card-elevated"
             >
               <EventCoverImage
                 src={featuredEvent.coverImage}

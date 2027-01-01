@@ -548,7 +548,7 @@ function AdminEventsPage() {
               {filteredEvents.map((eventItem) => (
                 <li
                   key={eventItem.id}
-                  className="overflow-hidden rounded-2xl border border-brand-border bg-brand-neutral/40 p-4"
+                  className="overflow-hidden rounded-2xl border border-brand-border bg-white p-4 shadow-card"
                 >
                   <div className="flex items-start gap-3">
                     <EventCoverImage

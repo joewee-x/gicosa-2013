@@ -15,7 +15,7 @@ import {
   isGicosaHangoutEvent,
 } from '../../utils/eventHelpers.js';
 
-function PublicEventCard({ eventItem, highlighted = false }) {
+function PublicEventCard({ eventItem }) {
   const labels = PUBLIC_EVENT_LABELS;
   const timing = classifyMemberEventTiming(eventItem);
   const detailsPath = `/events/${eventItem.id}`;
@@ -23,11 +23,7 @@ function PublicEventCard({ eventItem, highlighted = false }) {
   return (
     <article
       data-event-id={eventItem.id}
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white transition hover:-translate-y-0.5 hover:shadow-card ${
-        highlighted
-          ? 'border-brand-yellow ring-1 ring-brand-yellow/50'
-          : 'border-brand-border hover:border-brand-green/40'
-      }`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-white shadow-card transition hover:-translate-y-0.5 hover:border-brand-green/40 hover:shadow-card-elevated"
     >
       <Link
         to={detailsPath}

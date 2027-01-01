@@ -13,7 +13,9 @@
 
 **Milestone 15 — Frontend Integration & Final QA — Implemented and verified; awaiting user review**
 
-Milestone 15 confirmed that the local Vite server serves the `frontend/` application, exercised public/member/admin routes and role flows in the browser, and resolved duplicate `| GICOSA` document-title suffixes by correcting callers of the shared `useDocumentTitle` hook. No other audited behavior was changed. See [docs/milestones/15-frontend-integration-final-qa.md](./docs/milestones/15-frontend-integration-final-qa.md).
+Milestone 15 confirmed that the local Vite server serves the `frontend/` application, exercised public/member/admin routes and role flows in the browser, and resolved duplicate `| GICOSA` document-title suffixes by correcting callers of the shared `useDocumentTitle` hook. No other behavior was changed as part of that audit. See [docs/milestones/15-frontend-integration-final-qa.md](./docs/milestones/15-frontend-integration-final-qa.md).
+
+**Homepage events preview:** The homepage Events & Gatherings section now shows only the Sample Annual Set Reunion demo event. The full event schedule remains on `/events`.
 
 **Member Directory Cleanup:** The public and dashboard directories share a privacy-aware Featured Profiles section. Statistics cards and Recently Added Profiles have been removed. A persisted local shuffled-cycle algorithm rotates up to three eligible profiles daily and guarantees no profile repeats before the eligible cycle completes.
 

@@ -24,14 +24,12 @@ import {
   isEventVisibleToMembers,
 } from '../utils/eventHelpers.js';
 
-function EventCard({ eventItem, highlighted = false }) {
+function EventCard({ eventItem }) {
   const timing = classifyMemberEventTiming(eventItem);
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white transition hover:-translate-y-0.5 hover:shadow-card ${
-        highlighted ? 'border-brand-yellow ring-1 ring-brand-yellow/50' : 'border-brand-border hover:border-brand-green/40'
-      }`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-white shadow-card transition hover:-translate-y-0.5 hover:border-brand-green/40 hover:shadow-card-elevated"
     >
       <EventCoverImage
         src={eventItem.coverImage}
@@ -207,7 +205,7 @@ function MemberEventsPage() {
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {featuredEvents.map((eventItem) => (
-              <EventCard key={eventItem.id} eventItem={eventItem} highlighted />
+              <EventCard key={eventItem.id} eventItem={eventItem} />
             ))}
           </div>
         </section>

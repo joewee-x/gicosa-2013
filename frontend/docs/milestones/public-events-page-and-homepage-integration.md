@@ -85,3 +85,14 @@ Following user review feedback ("everything is dummy data for now just connect t
 - Copy updates (`src/data/innerPages.js`, `src/data/home.js`, `src/data/events.js`) describe the demo-labelled shared schedule and generalized featured spotlight instead of demo exclusion.
 - Amendment verification (actually executed): pure Node assertions re-ran and passed (`ALL_PUBLIC_EVENTS_ASSERTIONS_PASSED`) — public upcoming list equals `event-demo-001/002/003` soonest-first, public past list equals `event-demo-004/005` most-recent-first, seed spotlight selection returns the featured reunion record as kind `FEATURED`, an authored verified Hangout outranks the reunion record as kind `HANGOUT`, drafts and incomplete/TBD/past-dated Hangouts still fail closed, and member/admin helper statistics are unchanged. Production build re-ran and passed: Vite `8.4.6`, built in `715 ms`, `dist/index.html` `1.15 kB`, CSS `72.34 kB` (`index-_mtmWBrJ.css`), JS `811.07 kB`, with only the pre-existing >500 kB chunk advisory. Live browser/dev-server checks remain unavailable in this environment (server starts blocked) and are still recorded as an honest gap.
 - Updated limitation: public lists now show the labelled demo dataset rather than empty states; verified GICOSA Hangout details (date, times, venue, description, category, organizer, cover image) remain pending from the user, and nothing has been invented.
+
+## 11. Follow-up — Reunion-only Homepage Preview
+
+Following the request to leave only the Sample Annual Set Reunion in the homepage Events & Gatherings section:
+
+- `GatheringsSection.jsx` now selects only upcoming, publicly visible `event-demo-001` and renders it once as the featured card. Other event cards and the duplicate reunion card are removed from the homepage.
+- If the reunion is not upcoming/published, the homepage shows a reunion-specific empty state. The “View All Events” link remains and `/events` continues to show the full published schedule, including other events.
+- Updated homepage copy to explain that the sample is fictional and directs visitors to `/events` for the full schedule.
+- Updated homepage, public, member, and mobile admin event cards to use neutral borders, a restrained card shadow, and a stronger hover shadow instead of yellow card outlines. Yellow remains in badges and action accents, not card outlines.
+- Browser verification at `1440×900`, `768×1024`, and `390×844` found exactly one homepage event (`event-demo-001` / “Sample Annual Set Reunion (Demo)”), no other event cards, and no horizontal overflow. Computed styles confirmed neutral borders and nonzero shadows on homepage, public, and member event cards. The `/events` page still reports three upcoming events. No browser page errors were captured.
+- `npm --prefix frontend run build` passed (Vite `8.4.6`; existing >500 kB chunk advisory only).

@@ -68,10 +68,10 @@ export const HOME_CONTENT = {
     eyebrow: 'Events & Gatherings',
     title: 'Upcoming GICOSA Events',
     description:
-      'Published upcoming activities from the shared association schedule. Entries marked Demo Data are fictional demonstration samples from the frontend dataset, not official GICOSA announcements.',
+      'The Sample Annual Set Reunion is featured here as a fictional demo preview, not an official GICOSA announcement. Visit Events for the full published schedule.',
     featuredLabel: 'Featured Event',
-    emptyTitle: 'No upcoming events published yet',
+    emptyTitle: 'Sample reunion preview unavailable',
     emptyDescription:
-      'No published upcoming events are currently available. Records appear here as soon as an administrator publishes them; drafts are never shown in their place.',
+      'The Sample Annual Set Reunion is not currently published as an upcoming event. Other published events remain available on the full Events page.',
   },
 };

@@ -756,3 +756,12 @@ Do not begin Milestone 15. Wait for user approval of this improvement and all pr
 ## Future Work (Not Yet Authorized)
 
 Milestone 16 and backend work require separate scoping and explicit approval. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content/communication storage, real email/WhatsApp/SMS delivery providers, server-side scheduling, server-enforced RBAC/report field projections, approved association content/media/contact details, deployment publishing and Vercel configuration remain outside the completed frontend-only audit.
+
+## Follow-up — Reunion-only Homepage Events Preview
+
+- **Request:** Show only the Sample Annual Set Reunion in the homepage Events & Gatherings section.
+- `GatheringsSection.jsx` now renders only published/upcoming `event-demo-001` once. Other upcoming events remain on `/events`, which was not changed.
+- The section copy clarifies that the reunion is a fictional demo preview; its empty state explains when the reunion itself is unavailable.
+- Homepage, public, member, and mobile admin event cards now use neutral borders and restrained shadows, with stronger shadows on hover; yellow remains in badges and action accents, not card outlines.
+- Browser verification at 1440×900, 768×1024, and 390×844 confirmed the homepage contains exactly the reunion event, card borders are neutral with nonzero shadows, and there is no horizontal overflow. `/events` retained all three upcoming events. No page errors were captured.
+- Production build passed; only the existing >500 kB JavaScript chunk advisory remains.
