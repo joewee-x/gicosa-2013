@@ -1,5 +1,7 @@
 # Public Header Navigation Update
 
+Implementation commit: `07e4345ee95befaf271c6d3f5099c5ce94b04704`.
+
 ## Summary
 
 - Added Members immediately after Home in `PRIMARY_NAVIGATION`.
