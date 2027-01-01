@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronRight, ImagePlus, Trash2 } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, ImagePlus, Trash2 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../components/member/MemberProfileContext.jsx';
@@ -94,8 +94,10 @@ function MemberProfilePage() {
   const [draft, setDraft] = useState(profile);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('');
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const fileInputRef = useRef(null);
   const activeSection = SECTION_OPTIONS.some((item) => item.id === section) ? section : 'personal';
+  const activeOption = SECTION_OPTIONS.find((item) => item.id === activeSection) || SECTION_OPTIONS[0];
   const completion = calculateProfileCompletion(profile);
 
   useEffect(() => {
@@ -106,6 +108,7 @@ function MemberProfilePage() {
     setDraft(profile);
     setErrors({});
     setStatus('');
+    setProfileMenuOpen(false);
   }, [activeSection]);
 
   function handleChange(event) {
@@ -210,7 +213,53 @@ function MemberProfilePage() {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
-        <nav className="h-fit rounded-2xl border border-brand-border bg-white p-3" aria-label="Profile sections">
+        <div className="lg:hidden">
+          <button
+            type="button"
+            aria-expanded={profileMenuOpen}
+            aria-controls="profile-section-menu"
+            onClick={() => setProfileMenuOpen((open) => !open)}
+            className="flex w-full items-center justify-between rounded-2xl border border-brand-border bg-white px-4 py-3 text-left shadow-card focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
+          >
+            <span className="min-w-0">
+              <span className="block text-xs font-bold uppercase tracking-wider text-brand-muted">Profile section</span>
+              <span className="mt-1 block truncate text-sm font-bold text-brand-text">{activeOption.label}</span>
+            </span>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-brand-green transition-transform ${profileMenuOpen ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+          {profileMenuOpen && (
+            <nav
+              id="profile-section-menu"
+              className="mt-2 rounded-2xl border border-brand-border bg-white p-2 shadow-card"
+              aria-label="Profile sections"
+            >
+              {SECTION_OPTIONS.map((item) => {
+                const itemCompletion = getSectionCompletion(profile, item.id);
+                return (
+                  <Link
+                    key={item.id}
+                    to={`/dashboard/profile/${item.id}`}
+                    onClick={() => setProfileMenuOpen(false)}
+                    className={`mb-1 flex items-center justify-between rounded-xl px-3 py-3 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
+                      activeSection === item.id ? 'bg-brand-light-green' : 'hover:bg-brand-neutral'
+                    }`}
+                  >
+                    <span>
+                      <span className={`block text-sm font-bold ${activeSection === item.id ? 'text-brand-green' : 'text-brand-text'}`}>{item.label}</span>
+                      <span className="mt-1 block text-xs text-brand-muted">{itemCompletion.percentage}% complete</span>
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-brand-muted" aria-hidden="true" />
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
+        </div>
+
+        <nav className="hidden h-fit rounded-2xl border border-brand-border bg-white p-3 lg:block" aria-label="Profile sections">
           {SECTION_OPTIONS.map((item) => {
             const itemCompletion = getSectionCompletion(profile, item.id);
             return (
