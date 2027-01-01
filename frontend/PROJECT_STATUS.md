@@ -19,6 +19,8 @@ Implementation commit: `99eb435630b67551ec9d502b6714b862679269f8`.
 
 **Dashboard navigation/direct login improvement:** Implemented. Dashboard navigation is fixed or sticky according to viewport, the primary six-link order is enforced, and successful login redirects immediately to `/dashboard`.
 
+Implementation commit: `0fa7522599f272169e3404b4d209519420db2a23`.
+
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
 **Cloudinary infrastructure:** COMPLETE — public emblem delivery verified.

@@ -632,7 +632,7 @@ This pre-Milestone 15 improvement is complete and awaiting user review. Mileston
 
 - **Improvement:** Dashboard navigation and authentication flow
 - **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit.
+- **Git Commit:** `0fa7522` (full: `0fa7522599f272169e3404b4d209519420db2a23`)
 - **Detailed Record:** [docs/milestones/dashboard-navigation-direct-login.md](./milestones/dashboard-navigation-direct-login.md)
 
 ### Summary

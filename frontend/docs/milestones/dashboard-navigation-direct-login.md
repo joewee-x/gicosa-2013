@@ -2,6 +2,8 @@
 
 ## Status
 
+Implementation commit: `0fa7522599f272169e3404b4d209519420db2a23`.
+
 Implemented and browser-verified. This remains frontend-only demo authentication; no credentials or accounts are persisted.
 
 ## Summary
