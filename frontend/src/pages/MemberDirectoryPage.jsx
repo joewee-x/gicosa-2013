@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BriefcaseBusiness,
   Building2,
   GraduationCap,
   Grid2X2,
@@ -17,6 +16,10 @@ import { useMemberProfile } from '../components/member/MemberProfileContext.jsx'
 import { INNER_PAGE_COPY } from '../data/innerPages.js';
 import { createCurrentDemoMember, DEMO_DIRECTORY_MEMBERS } from '../data/memberDirectory.js';
 import { getDirectoryVisibleMembers } from '../utils/memberDirectoryPrivacy.js';
+import {
+  getLocalDateKey,
+  selectDailyFeaturedProfiles,
+} from '../utils/memberDirectoryFeatured.js';
 
 const PAGE_SIZE = 6;
 const EMPTY_FILTERS = {
@@ -228,6 +231,17 @@ function MemberDirectoryPage({ publicPage = false }) {
   const [view, setView] = useState('grid');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState(null);
+  const [dailyDateKey, setDailyDateKey] = useState(() => getLocalDateKey());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setDailyDateKey((current) => {
+        const next = getLocalDateKey();
+        return next === current ? current : next;
+      });
+    }, 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const members = useMemo(() => {
     const currentDemoMember = createCurrentDemoMember(profile, skills, services, businesses);
@@ -259,11 +273,14 @@ function MemberDirectoryPage({ publicPage = false }) {
 
   const selectedMember = members.find((member) => member.id === selectedId) || null;
   const hasActiveFilters = search.trim() || Object.values(filters).some(Boolean);
-  const featured = members.filter((member) => member.featured).slice(0, 3);
-  const recentlyAdded = members.filter((member) => member.recentlyAdded).slice(0, 4);
-  const distinctCities = new Set(members.map((member) => member.currentCity).filter(Boolean)).size;
-  const skilledMembers = members.filter((member) => member.skills?.length).length;
-  const businessMembers = members.filter((member) => member.business?.name).length;
+  const featured = useMemo(
+    () =>
+      selectDailyFeaturedProfiles(members, {
+        dateKey: dailyDateKey,
+        storage: typeof window !== 'undefined' ? window.localStorage : null,
+      }),
+    [dailyDateKey, members],
+  );
 
   function clearFilters() {
     setSearch('');
@@ -305,59 +322,33 @@ function MemberDirectoryPage({ publicPage = false }) {
         <p className="mt-1">These names and figures are sample data for interface testing. They do not represent actual GICOSA members or membership statistics.</p>
       </div>
 
-      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Demonstration directory overview">
-        {[
-          { label: 'Visible demo profiles', value: members.length, detail: 'Privacy-filtered records', icon: UsersRound },
-          { label: 'Demo locations', value: distinctCities, detail: 'Cities represented', icon: MapPin },
-          { label: 'Profiles with skills', value: skilledMembers, detail: 'Skills approved for display', icon: BriefcaseBusiness },
-          { label: 'Profiles with businesses', value: businessMembers, detail: 'Business details approved', icon: Building2 },
-        ].map(({ label, value, detail, icon: Icon }) => (
-          <article key={label} className="rounded-2xl border border-brand-border bg-white p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-muted">{label}</p>
-              <Icon className="h-5 w-5 text-brand-green" aria-hidden="true" />
+      {featured.length > 0 && (
+        <section className="rounded-2xl border border-brand-border bg-white p-5" aria-labelledby="featured-profiles-title">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="eyebrow-label">Daily directory selection</p>
+              <h2 id="featured-profiles-title" className="mt-1 text-lg font-bold">Featured Profiles</h2>
             </div>
-            <p className="mt-3 text-3xl font-bold text-brand-green">{value}</p>
-            <p className="mt-1 text-xs text-brand-muted">{detail}</p>
-          </article>
-        ))}
-      </section>
-
-      {(featured.length > 0 || recentlyAdded.length > 0) && (
-        <section className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]" aria-label="Demo member discovery highlights">
-          {featured.length > 0 && (
-            <div className="rounded-2xl border border-brand-border bg-white p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-bold">Featured demo profiles</h2>
-                <span className="rounded-full bg-brand-neutral px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-muted">Fictional selection</span>
-              </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                {featured.map((member) => (
-                  <button key={member.id} type="button" onClick={() => selectMember(member.id)} className="rounded-xl border border-brand-border p-4 text-left transition hover:border-brand-green/40 hover:bg-brand-neutral focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-light-green text-sm font-bold text-brand-green" aria-hidden="true">{initialsFor(member.fullName)}</span>
-                    <span className="mt-3 block font-bold">{member.fullName}</span>
-                    <span className="mt-1 block text-xs text-brand-muted">{member.occupation}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          {recentlyAdded.length > 0 && (
-            <div className="rounded-2xl border border-brand-border bg-white p-5">
-              <h2 className="text-lg font-bold">Recently added demo profiles</h2>
-              <p className="mt-1 text-sm text-brand-muted">Fictional examples added for discovery testing.</p>
-              <ul className="mt-4 space-y-2">
-                {recentlyAdded.map((member) => (
-                  <li key={member.id}>
-                    <button type="button" onClick={() => selectMember(member.id)} className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2 text-left hover:bg-brand-neutral focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20">
-                      <span className="font-semibold">{member.fullName}</span>
-                      <span className="text-xs text-brand-muted">{member.currentCity}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+            <span className="rounded-full bg-brand-pale-yellow px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-text">
+              Rotates daily
+            </span>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {featured.map((member) => (
+              <button
+                key={member.id}
+                type="button"
+                onClick={() => selectMember(member.id)}
+                className="min-w-0 rounded-xl border border-brand-border p-4 text-left transition hover:border-brand-green/40 hover:bg-brand-neutral focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-light-green text-sm font-bold text-brand-green" aria-hidden="true">
+                  {initialsFor(member.fullName)}
+                </span>
+                <span className="mt-3 block truncate font-bold">{member.fullName}</span>
+                <span className="mt-1 block truncate text-xs text-brand-muted">{member.occupation || 'Occupation not shared'}</span>
+              </button>
+            ))}
+          </div>
         </section>
       )}
 

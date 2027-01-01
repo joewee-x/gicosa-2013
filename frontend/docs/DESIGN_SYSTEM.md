@@ -11,6 +11,7 @@ Source of truth for the global visual system. The layout basis was extracted dur
 - Profile editing continues to use the shared two-column desktop and stacked mobile form pattern; section navigation contains all personal, location, career, education, support and directory/privacy routes.
 - Below the `lg` breakpoint, profile section navigation uses a collapsed accessible toggle with the active section label and a dropdown menu; desktop uses the persistent left sidebar.
 - Dashboard primary navigation uses sticky positioning below the header on mobile/tablet and a fixed sidebar on desktop. Keep horizontal overflow inside the mobile navigation strip rather than on the page.
+- Member Directory uses a compact Featured Profiles panel with one card per daily selection, existing initials, green neutral hover states and the pale-yellow daily label. It does not use directory statistics cards or Recently Added Profiles.
 
 ## 1. Provenance & Accuracy Legend
 

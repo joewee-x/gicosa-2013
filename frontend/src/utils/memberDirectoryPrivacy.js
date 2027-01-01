@@ -12,6 +12,9 @@ function cleanEntries(entries, fields) {
 export function projectDirectoryMember(member) {
   if (!member || member.directoryVisibility === 'private') return null;
   if (!['basic', 'extended'].includes(member.directoryVisibility)) return null;
+  if (member.suspended === true || member.isSuspended === true) return null;
+  const accountStatus = String(member.accountStatus || member.status || '').trim().toUpperCase();
+  if (['SUSPENDED', 'INACTIVE', 'DISABLED', 'REMOVED'].includes(accountStatus)) return null;
 
   const fields = member.directoryFields || {};
   const projected = {
@@ -20,8 +23,6 @@ export function projectDirectoryMember(member) {
     currentCity: cleanText(member.currentCity),
     currentStateCountry: cleanText(member.currentStateCountry),
     occupation: cleanText(member.occupation),
-    featured: Boolean(member.featured),
-    recentlyAdded: Boolean(member.recentlyAdded),
   };
 
   if (fields.nickname) projected.nickname = cleanText(member.nickname);

@@ -641,6 +641,17 @@ The desktop dashboard sidebar is fixed, mobile/tablet navigation is sticky below
 
 Browser verification passed at `390×844`, `768×1024`, and `1440×900` for direct login, link order/routes, sticky/fixed positioning, role access, and horizontal overflow.
 
+## Member Directory Cleanup and Daily Featured Profiles
+
+- **Improvement:** Public and dashboard Member Directory cleanup
+- **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending implementation commit.
+- **Detailed Record:** [docs/milestones/member-directory-featured-cycle.md](./milestones/member-directory-featured-cycle.md)
+
+### Summary
+
+Removed directory statistics cards and Recently Added Profiles from both Member Directory surfaces. Added one shared daily Featured Profiles section to `/members` and `/dashboard/directory`, backed by a privacy-filtered shuffled cycle persisted in `localStorage`. The browser-verified 18-profile simulation featured all profiles once across six selections before repetition; private/suspended eligibility guards and zero-overflow responsive checks passed.
+
 ## Pre-Milestone 15 — Registration Form Redesign and Member Profile Integration
 
 - **Improvement Number:** Pre-Milestone 15 registration/profile improvement
