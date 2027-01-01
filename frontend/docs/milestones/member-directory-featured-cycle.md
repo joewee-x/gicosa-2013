@@ -2,6 +2,8 @@
 
 ## Status
 
+Implementation commit: `3fa90336a4e611ffd816568643807d0d2438be7d`.
+
 Implemented and browser-verified. This remains a frontend-only improvement.
 
 ## Summary

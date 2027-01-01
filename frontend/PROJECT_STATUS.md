@@ -15,6 +15,8 @@
 
 **Member Directory Cleanup:** The public and dashboard directories share a privacy-aware Featured Profiles section. Statistics cards and Recently Added Profiles have been removed. A persisted local shuffled-cycle algorithm rotates up to three eligible profiles daily and guarantees no profile repeats before the eligible cycle completes.
 
+Implementation commit: `3fa90336a4e611ffd816568643807d0d2438be7d`.
+
 **Pre-Milestone 15 Registration/Profile Improvement:** Implemented and locally verified. `/register` now collects grouped bio-data Sections A-C, integrates submitted values into the shared member profile, and redirects directly to `/dashboard/profile`. Profile editing now includes education, support, and directory/privacy sections; private directory preference excludes the current demo profile.
 
 Implementation commit: `99eb435630b67551ec9d502b6714b862679269f8`.

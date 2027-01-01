@@ -645,7 +645,7 @@ Browser verification passed at `390×844`, `768×1024`, and `1440×900` for dire
 
 - **Improvement:** Public and dashboard Member Directory cleanup
 - **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit.
+- **Git Commit:** `3fa9033` (full: `3fa90336a4e611ffd816568643807d0d2438be7d`)
 - **Detailed Record:** [docs/milestones/member-directory-featured-cycle.md](./milestones/member-directory-featured-cycle.md)
 
 ### Summary
