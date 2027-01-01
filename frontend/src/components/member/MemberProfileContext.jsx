@@ -29,7 +29,17 @@ import {
   DEFAULT_ADMIN_SETTINGS,
 } from '../../data/adminSettings.js';
 import {
+  INITIAL_EXECUTIVE_APPOINTMENTS,
+} from '../../data/executives.js';
+import {
+  validateExecutiveAppointment,
+  positionForName,
+  findAdminAccountForExecutive,
+  findMemberForExecutive,
+} from '../../utils/executiveHelpers.js';
+import {
   canAccessAdminPortal,
+  canAccessSuperAdminManagement,
   canPromoteToAdmin,
   canRevokeAdmin,
   normalizeRole,
@@ -95,6 +105,8 @@ export function MemberProfileProvider({ children }) {
   const [adminUsers, setAdminUsers] = useState(INITIAL_ADMIN_DEMO_USERS);
   const [adminMembers, setAdminMembers] = useState(INITIAL_ADMIN_MEMBERS);
   const [adminActivity, setAdminActivity] = useState(INITIAL_ADMIN_ACTIVITY);
+  const [executiveAppointments, setExecutiveAppointments] = useState(INITIAL_EXECUTIVE_APPOINTMENTS);
+  const [archivedExecutives, setArchivedExecutives] = useState([]);
   const [events, setEvents] = useState(INITIAL_DEMO_EVENTS);
   const [announcements, setAnnouncements] = useState(INITIAL_DEMO_ANNOUNCEMENTS);
   const [communications, setCommunications] = useState(INITIAL_DEMO_COMMUNICATIONS);
@@ -211,6 +223,148 @@ export function MemberProfileProvider({ children }) {
       };
     },
     [adminUsers, currentRole],
+  );
+
+  const appointExecutive = useCallback(
+    (updates) => {
+      if (!canAccessSuperAdminManagement(currentRole)) {
+        return { ok: false, message: 'Only SUPER_ADMIN may appoint executives.' };
+      }
+      const account = adminUsers.find((user) => user.id === updates.accountId);
+      if (!account || account.role !== ROLES.ADMIN) {
+        return { ok: false, message: 'Select an existing ADMIN account.' };
+      }
+      const member = adminMembers.find((item) =>
+        item.email?.toLocaleLowerCase() === account.email?.toLocaleLowerCase(),
+      );
+      if (!member) {
+        return { ok: false, message: 'The selected administrator does not have a linked member profile.' };
+      }
+      if (member.accountStatus === 'SUSPENDED') {
+        return { ok: false, message: 'Suspended administrators cannot be appointed as executives.' };
+      }
+
+      const normalized = {
+        memberId: member.id,
+        position: updates.position || '',
+        termStart: updates.termStart || '',
+        termEnd: updates.termEnd || '',
+        displayOrder: updates.displayOrder === '' ? '' : String(updates.displayOrder),
+      };
+      const errors = validateExecutiveAppointment(normalized, executiveAppointments);
+      if (Object.keys(errors).length > 0) {
+        return { ok: false, message: Object.values(errors)[0] };
+      }
+
+      const appointment = {
+        id: `executive-${Date.now()}`,
+        memberId: member.id,
+        accountId: account.id,
+        position: normalized.position,
+        biography: String(updates.biography || '').trim(),
+        executivePhoto: String(updates.executivePhoto || '').trim(),
+        message: String(updates.message || '').trim(),
+        termStart: normalized.termStart,
+        termEnd: normalized.termEnd,
+        displayOrder: Number(normalized.displayOrder) || 1,
+        status: updates.status === 'PUBLISHED' ? 'PUBLISHED' : 'UNPUBLISHED',
+        isDemo: true,
+      };
+      setExecutiveAppointments((current) => [...current, appointment]);
+      setAdminActivity((current) => [
+        {
+          id: `act-executive-${Date.now()}`,
+          category: 'role',
+          title: 'Executive appointment created',
+          description: `${account.fullName} was appointed as ${appointment.position} (fictional demo).`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+      return { ok: true, message: `${account.fullName} was appointed as ${appointment.position}.` };
+    },
+    [adminMembers, adminUsers, currentRole, executiveAppointments],
+  );
+
+  const updateExecutive = useCallback(
+    (appointmentId, updates) => {
+      if (!canAccessSuperAdminManagement(currentRole)) {
+        return { ok: false, message: 'Only SUPER_ADMIN may edit executives.' };
+      }
+      const target = executiveAppointments.find((appointment) => appointment.id === appointmentId);
+      if (!target) return { ok: false, message: 'Executive appointment was not found.' };
+
+      const normalized = {
+        memberId: target.memberId,
+        position: updates.position || target.position,
+        termStart: updates.termStart ?? target.termStart,
+        termEnd: updates.termEnd ?? target.termEnd,
+        displayOrder: updates.displayOrder ?? target.displayOrder,
+      };
+      const errors = validateExecutiveAppointment(normalized, executiveAppointments, appointmentId);
+      if (Object.keys(errors).length > 0) {
+        return { ok: false, message: Object.values(errors)[0] };
+      }
+      const safePatch = {
+        position: normalized.position,
+        biography: String(updates.biography ?? target.biography).trim(),
+        executivePhoto: String(updates.executivePhoto ?? target.executivePhoto).trim(),
+        message: String(updates.message ?? target.message).trim(),
+        termStart: normalized.termStart,
+        termEnd: normalized.termEnd,
+        displayOrder: Number(normalized.displayOrder) || 1,
+        status: updates.status || target.status,
+      };
+      setExecutiveAppointments((current) =>
+        current.map((appointment) =>
+          appointment.id === appointmentId ? { ...appointment, ...safePatch } : appointment,
+        ),
+      );
+      const account = findAdminAccountForExecutive(target.accountId, adminUsers);
+      setAdminActivity((current) => [
+        {
+          id: `act-executive-edit-${Date.now()}`,
+          category: 'role',
+          title: 'Executive profile updated',
+          description: `${account?.fullName || 'Executive'} profile was updated (fictional demo).`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+      return { ok: true, message: 'Executive appointment was updated.' };
+    },
+    [adminUsers, currentRole, executiveAppointments],
+  );
+
+  const removeExecutive = useCallback(
+    (appointmentId) => {
+      if (!canAccessSuperAdminManagement(currentRole)) {
+        return { ok: false, message: 'Only SUPER_ADMIN may remove executives.' };
+      }
+      const target = executiveAppointments.find((appointment) => appointment.id === appointmentId);
+      if (!target) return { ok: false, message: 'Executive appointment was not found.' };
+      const account = findAdminAccountForExecutive(target.accountId, adminUsers);
+      const archived = { ...target, status: 'REMOVED', removedAt: todayIsoDate() };
+      setExecutiveAppointments((current) =>
+        current.filter((appointment) => appointment.id !== appointmentId),
+      );
+      setArchivedExecutives((current) => [archived, ...current]);
+      setAdminActivity((current) => [
+        {
+          id: `act-executive-remove-${Date.now()}`,
+          category: 'role',
+          title: 'Executive appointment removed',
+          description: `${account?.fullName || 'Executive'} was removed from ${target.position}. Their account role was preserved.`,
+          timestamp: 'Just now',
+          isDemo: true,
+        },
+        ...current,
+      ]);
+      return { ok: true, message: 'Executive appointment removed. The account role was preserved.' };
+    },
+    [adminUsers, currentRole, executiveAppointments],
   );
 
   const updateAdminMember = useCallback(
@@ -1259,6 +1413,8 @@ export function MemberProfileProvider({ children }) {
       adminUsers,
       adminMembers,
       adminActivity,
+      executiveAppointments,
+      archivedExecutives,
       events,
       announcements,
       communications,
@@ -1267,6 +1423,9 @@ export function MemberProfileProvider({ children }) {
       adminSettings,
       promoteMemberToAdmin,
       revokeAdminRole,
+      appointExecutive,
+      updateExecutive,
+      removeExecutive,
       updateAdminMember,
       setAdminMemberStatus,
       createEvent,
@@ -1308,6 +1467,8 @@ export function MemberProfileProvider({ children }) {
       adminUsers,
       adminMembers,
       adminActivity,
+      executiveAppointments,
+      archivedExecutives,
       events,
       announcements,
       communications,
@@ -1316,6 +1477,9 @@ export function MemberProfileProvider({ children }) {
       adminSettings,
       promoteMemberToAdmin,
       revokeAdminRole,
+      appointExecutive,
+      updateExecutive,
+      removeExecutive,
       updateAdminMember,
       setAdminMemberStatus,
       createEvent,

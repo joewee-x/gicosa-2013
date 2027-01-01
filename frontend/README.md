@@ -93,6 +93,10 @@ Both `/members` and `/dashboard/directory` use the same privacy-projected datase
 
 Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member dashboard (`/dashboard`) using the same demo identity and profile. `ADMIN` and `SUPER_ADMIN` users receive an additional **Administration → Admin Dashboard** navigation entry opening the separate `/admin` portal. Only `SUPER_ADMIN` can access `/admin/super-admin` to temporarily promote eligible demo `MEMBER` accounts to `ADMIN` or revoke ordinary `ADMIN` accounts. Public registration always assigns `MEMBER` by default; the initial `SUPER_ADMIN` will eventually be seeded securely on the backend. Client-side role checks and the clearly labelled **Demo Role Preview** switcher are demonstrations only, not production security.
 
+## Executive Management Demo
+
+`/executives` displays only published fictional executive appointments. `/admin/executives` is available to SUPER_ADMIN and manages appointments, positions, terms, display order, biography/message content and publication status. Appointed executives are existing ADMIN accounts with separate executive positions; removal archives the appointment but preserves the account role and member profile. All state is temporary frontend demo state and resets on reload.
+
 ## Admin Member Management Demo
 
 `/admin/members` and `/admin/members/:memberId` use one unified 12-record fictional roster (`src/data/adminMembers.js`) shared with the live Administrator Overview statistics and recent registrations. Authorized admins can search, compose status/completion/location/sector filters, use the `?view=incomplete` deep link, inspect section-by-section profile completion, make allowlisted simulated edits with validation, and suspend/reactivate non-protected accounts via confirmation modals. Edits, statuses, and activity entries are temporary React state and reset on reload; future backend endpoints must enforce RBAC, protected accounts, audit trails, and safe field projections.

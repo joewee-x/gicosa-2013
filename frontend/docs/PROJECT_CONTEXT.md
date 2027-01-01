@@ -26,7 +26,7 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/` | Home | Association landing showcase | Implemented in Milestone 04 |
 | `/about` | About | Verified association background, mission, and vision | Dedicated page; content placeholders pending approval |
 | `/members` | Members | Alumni/member directory | Directory shell; no member records or backend |
-| `/executives` | Executives | Executive committee profiles | Leadership shell; profiles pending verified information |
+| `/executives` | Executives | Executive committee profiles | Fictional shared executive appointments; only published profiles render |
 | `/gallery` | Gallery | Photo and video archive | Gallery shell; no GICOSA media currently available |
 | `/events` | Events | Public upcoming/past events listing with featured GICOSA Hangout spotlight | Implemented pre-Milestone 15; excludes drafts and fictional demo records |
 | `/events/:eventId` | Event Details | Public full event details (no booking) | Implemented pre-Milestone 15; hides drafts, demo records, unknown IDs |

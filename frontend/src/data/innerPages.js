@@ -36,13 +36,13 @@
   executives: {
     documentTitle: 'Executives',
     eyebrow: 'Leadership',
-    title: 'Executive profiles',
+    title: 'Meet Our Executives',
     description:
-      'Official leadership names, roles, biographies, and portraits will be added after they are confirmed.',
-    sectionTitle: 'GICOSA leadership',
+      'Meet the team serving GICOSA Set 013 and helping strengthen our alumni community.',
+    sectionTitle: 'GICOSA Set 013 leadership',
     sectionDescription:
-      'Profiles are intentionally withheld until the association provides approved leadership information.',
-    emptyTitle: 'Leadership profiles are pending',
+      'Published profiles are shared by the current frontend demonstration leadership system. Do not interpret fictional records as verified association leadership.',
+    emptyTitle: 'No published executive profiles',
     emptyDescription:
       'No names, titles, biographies, or photographs are displayed until they have been verified.',
   },

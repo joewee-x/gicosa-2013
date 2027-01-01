@@ -41,6 +41,7 @@ import AdminCommunicationsPage from './pages/admin/AdminCommunicationsPage.jsx';
 import AdminReportsPage from './pages/admin/AdminReportsPage.jsx';
 import AdminSettingsPage from './pages/admin/AdminSettingsPage.jsx';
 import SuperAdminManagementPage from './pages/admin/SuperAdminManagementPage.jsx';
+import AdminExecutivesPage from './pages/admin/AdminExecutivesPage.jsx';
 import { ADMIN_PORTAL_ALLOWED_ROLES, SUPER_ADMIN_ALLOWED_ROLES } from './data/roles.js';
 
 const PUBLIC_PAGE_COMPONENTS = {
@@ -158,6 +159,21 @@ function App() {
               backLabel="Back to Admin Overview"
             >
               <SuperAdminManagementPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="executives"
+          element={
+            <RoleGuard
+              allowedRoles={SUPER_ADMIN_ALLOWED_ROLES}
+              embedded
+              title="Super Admin Access Required"
+              description="Only the SUPER_ADMIN may appoint, edit, publish or remove executive profiles."
+              backTo="/admin"
+              backLabel="Back to Admin Overview"
+            >
+              <AdminExecutivesPage />
             </RoleGuard>
           }
         />

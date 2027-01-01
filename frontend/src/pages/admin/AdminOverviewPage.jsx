@@ -41,6 +41,7 @@ const STAT_ICONS = {
 };
 
 const QUICK_ACTION_ICONS = {
+  'manage-executives': Users,
   'view-members': Users,
   'incomplete-profiles': ClipboardCheck,
   'manage-announcements': Megaphone,

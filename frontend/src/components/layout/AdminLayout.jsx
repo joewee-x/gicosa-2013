@@ -37,6 +37,7 @@ const ROUTE_TITLES = {
   '/admin/communications': 'Communications Centre',
   '/admin/reports': 'Reports & Insights',
   '/admin/settings': 'Admin Settings',
+  '/admin/executives': 'Executive Management',
   '/admin/super-admin': 'Super Admin Management',
 };
 
@@ -101,6 +102,22 @@ function AdminSidebarContent({ profile, roleMeta, showSuperAdmin, onNavigate }) 
               Super Admin
             </p>
             <ul className="mt-2 space-y-1">
+              <li>
+                <NavLink
+                  to="/admin/executives"
+                  onClick={onNavigate}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow/40 ${
+                      isActive
+                        ? 'bg-brand-yellow text-brand-black shadow-sm'
+                        : 'bg-white/5 text-white hover:bg-white/15'
+                    }`
+                  }
+                >
+                  <Users className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+                  <span>Executive Management</span>
+                </NavLink>
+              </li>
               <li>
                 <NavLink
                   to="/admin/super-admin"

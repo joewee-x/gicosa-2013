@@ -154,6 +154,13 @@ export const ADMIN_DEMO_NOTIFICATIONS = Object.freeze([
 
 export const ADMIN_QUICK_ACTIONS = Object.freeze([
   {
+    id: 'manage-executives',
+    title: 'Executive Management',
+    description: 'Appoint and publish fictional executive profiles in the shared leadership dataset.',
+    to: '/admin/executives',
+    status: 'Super Admin',
+  },
+  {
     id: 'view-members',
     title: 'View Members',
     description: 'Search, filter, review, and manage fictional demonstration member records.',
