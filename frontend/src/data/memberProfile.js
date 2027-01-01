@@ -8,6 +8,11 @@ export const INITIAL_MEMBER_PROFILE = {
   birthMonth: 'October',
   maritalStatus: 'Married',
   photoPreview: '',
+  profileImage: {
+    url: '',
+    publicId: '',
+    updatedAt: '',
+  },
   city: 'Jos',
   stateCountry: 'Plateau, Nigeria',
   hometown: '',

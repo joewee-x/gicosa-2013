@@ -18,6 +18,7 @@ import BrandLink from '../navigation/BrandLink.jsx';
 import { useMemberProfile } from '../member/MemberProfileContext.jsx';
 import { canAccessSuperAdminManagement, getRoleMetadata } from '../../utils/roleAccess.js';
 import { ADMIN_DEMO_NOTIFICATIONS } from '../../data/adminDashboard.js';
+import ProfileAvatar from '../common/ProfileAvatar.jsx';
 
 const ADMIN_NAV_ITEMS = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -151,20 +152,13 @@ function AdminSidebarContent({ profile, roleMeta, showSuperAdmin, onNavigate }) 
 
         <div className="rounded-2xl bg-black/20 p-3.5">
           <div className="flex items-center gap-3">
-            {profile.photoPreview ? (
-              <img
-                src={profile.photoPreview}
-                alt={`${profile.fullName} profile`}
-                className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-white/25"
-              />
-            ) : (
-              <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-xs font-bold text-brand-black"
-                aria-hidden="true"
-              >
-                {initialsFor(profile.fullName)}
-              </div>
-            )}
+            <ProfileAvatar
+              name={profile.fullName}
+              image={profile.profileImage}
+              photoPreview={profile.photoPreview}
+              size="sm"
+              className="h-9 w-9 ring-2 ring-white/25"
+            />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-white">{profile.fullName}</p>
               <p className="truncate text-[11px] text-white/65">{profile.email}</p>

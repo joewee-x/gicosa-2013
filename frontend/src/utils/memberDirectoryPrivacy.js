@@ -23,6 +23,7 @@ export function projectDirectoryMember(member) {
     currentCity: cleanText(member.currentCity),
     currentStateCountry: cleanText(member.currentStateCountry),
     occupation: cleanText(member.occupation),
+    photoPreview: cleanText(member.profileImage?.url || member.photoPreview),
   };
 
   if (fields.nickname) projected.nickname = cleanText(member.nickname);

@@ -372,6 +372,8 @@ export function createCurrentDemoMember(profile, skills, services, businesses) {
     id: 'demo-current-profile',
     fullName: profile.fullName,
     nickname: profile.nickname,
+    photoPreview: profile.profileImage?.url || profile.photoPreview || '',
+    profileImage: profile.profileImage || { url: '', publicId: '', updatedAt: '' },
     currentCity: profile.city,
     currentStateCountry: profile.stateCountry,
     hometown: profile.hometown,

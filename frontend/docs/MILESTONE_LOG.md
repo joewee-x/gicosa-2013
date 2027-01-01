@@ -660,6 +660,17 @@ Browser verification confirmed desktop and mobile link order, `/register` naviga
 
 Added `/admin/executives` for SUPER_ADMIN appointment and profile management and updated `/executives` to render published shared appointments. Executive positions remain separate from account roles and existing member identities supply names, occupation and photographs. Browser verification confirmed public rendering, shared appointment updates, and zero horizontal overflow at desktop, tablet and mobile viewports.
 
+## Member Profile Image Management
+
+- **Improvement:** Shared member profile photographs
+- **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending implementation commit.
+- **Detailed Record:** [docs/milestones/member-profile-image-management.md](./milestones/member-profile-image-management.md)
+
+### Summary
+
+Added 5 MB JPEG/PNG/WebP validation, local readability checks and preview, demo save/removal confirmation, shared `profileImage` metadata and reusable `ProfileAvatar`. Same-session directory verification confirmed the saved photograph appears in the featured directory card. Production build and viewport overflow checks passed.
+
 ## Member Directory Cleanup and Daily Featured Profiles
 
 - **Improvement:** Public and dashboard Member Directory cleanup

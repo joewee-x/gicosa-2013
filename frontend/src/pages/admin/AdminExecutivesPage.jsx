@@ -5,6 +5,7 @@ import { useMemberProfile } from '../../components/member/MemberProfileContext.j
 import { EXECUTIVE_POSITION_DATA, EXECUTIVE_PUBLICATION_STATUS } from '../../data/executives.js';
 import { getEligibleExecutiveAdmins, findMemberForExecutive } from '../../utils/executiveHelpers.js';
 import { canAccessSuperAdminManagement } from '../../utils/roleAccess.js';
+import ProfileAvatar from '../../components/common/ProfileAvatar.jsx';
 
 const EMPTY_FORM = {
   accountId: '',
@@ -58,7 +59,10 @@ function AdminExecutivesPage() {
           ...appointment,
           fullName: member?.fullName || account?.fullName || 'Unknown administrator',
           occupation: member?.occupation || '',
-          photoPreview: appointment.executivePhoto || member?.photoPreview || '',
+          photoPreview: appointment.executivePhoto ||
+            member?.profileImage?.url ||
+            member?.photoPreview ||
+            '',
           accountStatus: member?.accountStatus || account?.accountStatus || 'ACTIVE',
         };
       }).sort((a, b) => (Number(a.displayOrder) || 999) - (Number(b.displayOrder) || 999)),
@@ -206,7 +210,7 @@ function AdminExecutivesPage() {
                     <tr key={row.id} className="hover:bg-brand-neutral/60">
                       <td className="py-4 pr-4">
                         <div className="flex items-center gap-3">
-                          {row.photoPreview ? <img src={row.photoPreview} alt="" className="h-10 w-10 rounded-full object-cover" /> : <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-light-green text-xs font-bold text-brand-green">{initialsFor(row.fullName)}</div>}
+                          <ProfileAvatar name={row.fullName} photoPreview={row.photoPreview} size="sm" className="h-10 w-10" />
                           <div><p className="font-bold">{row.fullName}</p><p className="text-xs text-brand-muted">{row.occupation || 'Occupation pending'}</p></div>
                         </div>
                       </td>
@@ -227,7 +231,7 @@ function AdminExecutivesPage() {
               {rows.map((row) => (
                 <article key={row.id} className="rounded-2xl border border-brand-border p-4">
                   <div className="flex items-start gap-3">
-                    {row.photoPreview ? <img src={row.photoPreview} alt="" className="h-12 w-12 rounded-full object-cover" /> : <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-light-green text-sm font-bold text-brand-green">{initialsFor(row.fullName)}</div>}
+                    <ProfileAvatar name={row.fullName} photoPreview={row.photoPreview} size="md" className="h-12 w-12" />
                     <div className="min-w-0"><p className="font-bold">{row.fullName}</p><p className="text-sm text-brand-green">{row.position}</p><p className="mt-1 text-xs text-brand-muted">{row.status}</p></div>
                   </div>
                   <div className="mt-4 flex gap-2">
@@ -302,6 +306,11 @@ function AdminExecutivesPage() {
               <div>
                 <label htmlFor="executive-photo" className="mb-2 block text-sm font-semibold">Official executive photo URL <span className="font-normal text-brand-muted">(optional)</span></label>
                 <input id="executive-photo" name="executivePhoto" type="url" value={form.executivePhoto} onChange={handleChange} placeholder="https://..." className="w-full rounded-xl border border-brand-border px-4 py-3" />
+                {form.executivePhoto && (
+                  <button type="button" onClick={() => setForm((current) => ({ ...current, executivePhoto: '' }))} className="mt-2 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-brand-muted">
+                    Remove official portrait and use member photograph
+                  </button>
+                )}
               </div>
               <div>
                 <label htmlFor="executive-biography" className="mb-2 block text-sm font-semibold">Short biography <span className="font-normal text-brand-muted">(optional)</span></label>

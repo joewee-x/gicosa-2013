@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { INITIAL_MEMBER_PROFILE } from '../../data/memberProfile.js';
 import { DEFAULT_REGISTRATION_ROLE, ROLES } from '../../data/roles.js';
 import { INITIAL_ADMIN_ACTIVITY, INITIAL_ADMIN_DEMO_USERS } from '../../data/adminDashboard.js';
@@ -33,9 +33,7 @@ import {
 } from '../../data/executives.js';
 import {
   validateExecutiveAppointment,
-  positionForName,
   findAdminAccountForExecutive,
-  findMemberForExecutive,
 } from '../../utils/executiveHelpers.js';
 import {
   canAccessAdminPortal,
@@ -140,6 +138,24 @@ export function MemberProfileProvider({ children }) {
   const [communitySupport, setCommunitySupport] = useState([
     { id: 'community-demo-1', area: 'Mentorship', description: 'Available to review CVs and discuss career direction.', availability: 'Available', demo: true },
   ]);
+
+  useEffect(() => {
+    setAdminMembers((current) =>
+      current.map((member) =>
+        member.email?.toLocaleLowerCase() === profile.email?.toLocaleLowerCase()
+          ? {
+              ...member,
+              photoPreview: profile.profileImage?.url || profile.photoPreview || '',
+              profileImage: profile.profileImage || {
+                url: '',
+                publicId: '',
+                updatedAt: '',
+              },
+            }
+          : member,
+      ),
+    );
+  }, [profile.email, profile.profileImage, profile.photoPreview]);
 
   const setDemoRole = useCallback((nextRole) => {
     const valid = normalizeRole(nextRole);
@@ -366,6 +382,30 @@ export function MemberProfileProvider({ children }) {
     },
     [adminUsers, currentRole, executiveAppointments],
   );
+
+  const updateProfileImage = useCallback((profileImage) => {
+    setProfile((current) => ({
+      ...current,
+      profileImage: profileImage
+        ? {
+            url: profileImage.url || '',
+            publicId: profileImage.publicId || '',
+            updatedAt: profileImage.updatedAt || new Date().toISOString(),
+          }
+        : {
+            url: '',
+            publicId: '',
+            updatedAt: new Date().toISOString(),
+          },
+      photoPreview: profileImage?.url || '',
+    }));
+    return {
+      ok: true,
+      message: profileImage
+        ? 'Profile photograph saved to the frontend demo session.'
+        : 'Profile photograph removed from the frontend demo session.',
+    };
+  }, []);
 
   const updateAdminMember = useCallback(
     (memberId, updates) => {
@@ -1408,6 +1448,7 @@ export function MemberProfileProvider({ children }) {
     () => ({
       profile,
       setProfile,
+      updateProfileImage,
       currentRole,
       setDemoRole,
       adminUsers,
@@ -1462,6 +1503,7 @@ export function MemberProfileProvider({ children }) {
     }),
     [
       profile,
+      updateProfileImage,
       currentRole,
       setDemoRole,
       adminUsers,

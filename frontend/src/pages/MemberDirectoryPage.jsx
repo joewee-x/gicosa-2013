@@ -20,6 +20,7 @@ import {
   getLocalDateKey,
   selectDailyFeaturedProfiles,
 } from '../utils/memberDirectoryFeatured.js';
+import ProfileAvatar from '../components/common/ProfileAvatar.jsx';
 
 const PAGE_SIZE = 6;
 const EMPTY_FILTERS = {
@@ -61,9 +62,12 @@ function MemberCard({ member, view, onSelect }) {
   return (
     <article className={`rounded-2xl border border-brand-border bg-white p-5 transition hover:border-brand-green/40 hover:shadow-card ${isList ? 'sm:flex sm:items-start sm:gap-5' : ''}`}>
       <div className={`flex min-w-0 flex-1 gap-4 ${isList ? 'items-start' : 'items-start'}`}>
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-light-green text-lg font-bold text-brand-green" aria-hidden="true">
-          {initialsFor(member.fullName)}
-        </div>
+        <ProfileAvatar
+          name={member.fullName}
+          photoPreview={member.photoPreview}
+          size="md"
+          className="h-14 w-14 rounded-2xl"
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-bold leading-tight">{member.fullName}</h3>
@@ -157,9 +161,12 @@ function MemberPreview({ member, onClose }) {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-light-green text-lg font-bold text-brand-green" aria-hidden="true">
-              {initialsFor(member.fullName)}
-            </div>
+            <ProfileAvatar
+              name={member.fullName}
+              photoPreview={member.photoPreview}
+              size="md"
+              className="h-14 w-14 rounded-2xl"
+            />
             <div className="min-w-0">
               <p className="eyebrow-label">Fictional demo profile</p>
               <h2 id="member-preview-title" className="mt-1 text-2xl font-bold">{member.fullName}</h2>
@@ -341,9 +348,12 @@ function MemberDirectoryPage({ publicPage = false }) {
                 onClick={() => selectMember(member.id)}
                 className="min-w-0 rounded-xl border border-brand-border p-4 text-left transition hover:border-brand-green/40 hover:bg-brand-neutral focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-light-green text-sm font-bold text-brand-green" aria-hidden="true">
-                  {initialsFor(member.fullName)}
-                </span>
+                <ProfileAvatar
+                  name={member.fullName}
+                  photoPreview={member.photoPreview}
+                  size="sm"
+                  className="h-10 w-10 rounded-xl"
+                />
                 <span className="mt-3 block truncate font-bold">{member.fullName}</span>
                 <span className="mt-1 block truncate text-xs text-brand-muted">{member.occupation || 'Occupation not shared'}</span>
               </button>

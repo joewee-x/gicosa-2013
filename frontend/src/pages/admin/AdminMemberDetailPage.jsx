@@ -29,6 +29,7 @@ import {
   getInitials,
   getMemberCompletionSummary,
 } from '../../utils/adminMemberHelpers.js';
+import ProfileAvatar from '../../components/common/ProfileAvatar.jsx';
 
 function DetailRow({ label, value }) {
   return (
@@ -121,20 +122,13 @@ function AdminMemberDetailPage() {
       <section className="rounded-3xl border border-brand-border bg-white p-5 shadow-card sm:p-7">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
-            {member.photoPreview ? (
-              <img
-                src={member.photoPreview}
-                alt={`${member.fullName} profile`}
-                className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-2 ring-brand-light-green"
-              />
-            ) : (
-              <div
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-light-green text-xl font-bold text-brand-green"
-                aria-hidden="true"
-              >
-                {getInitials(member.fullName)}
-              </div>
-            )}
+            <ProfileAvatar
+              name={member.fullName}
+              image={member.profileImage}
+              photoPreview={member.photoPreview}
+              size="md"
+              className="rounded-2xl ring-2 ring-brand-light-green"
+            />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-bold tracking-tight text-brand-text sm:text-3xl">

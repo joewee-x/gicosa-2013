@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronRight, ImagePlus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Check, ChevronRight, ImagePlus, Trash2, X } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../components/member/MemberProfileContext.jsx';
 import { calculateProfileCompletion, getSectionCompletion } from '../utils/profileCompletion.js';
 import { PROFILE_SECTION_OPTIONS as SECTION_OPTIONS } from '../data/memberProfile.js';
+import ProfileAvatar from '../components/common/ProfileAvatar.jsx';
+import {
+  createProfileImagePreview,
+  readImageDimensions,
+  revokeProfileImagePreview,
+  simulateProfileImageUpload,
+  validateProfileImageFile,
+} from '../utils/profileImageUpload.js';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -82,10 +90,14 @@ function Field({
 function MemberProfilePage() {
   useDocumentTitle('My Profile | GICOSA');
   const { section = 'personal' } = useParams();
-  const { profile, setProfile } = useMemberProfile();
+  const { profile, setProfile, updateProfileImage } = useMemberProfile();
   const [draft, setDraft] = useState(profile);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('');
+  const [pendingProfileFile, setPendingProfileFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [uploadingProfileImage, setUploadingProfileImage] = useState(false);
+  const [removePhotoModalOpen, setRemovePhotoModalOpen] = useState(false);
   const fileInputRef = useRef(null);
   const activeSection = SECTION_OPTIONS.some((item) => item.id === section) ? section : 'personal';
   const completion = calculateProfileCompletion(profile);
@@ -93,6 +105,10 @@ function MemberProfilePage() {
   useEffect(() => {
     setDraft(profile);
   }, [profile]);
+
+  useEffect(() => () => {
+    revokeProfileImagePreview(previewUrl);
+  }, [previewUrl]);
 
   useEffect(() => {
     setDraft(profile);
@@ -147,38 +163,90 @@ function MemberProfilePage() {
   }
 
   function handleCancel() {
+    revokeProfileImagePreview(previewUrl);
+    setPreviewUrl('');
+    setPendingProfileFile(null);
     setDraft(profile);
     setErrors({});
     setStatus('Changes cancelled.');
   }
 
-  function handlePhotoChange(event) {
+  async function handlePhotoChange(event) {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setErrors((current) => ({ ...current, photoPreview: 'Choose a JPEG, PNG, or WebP image.' }));
+    const validationError = validateProfileImageFile(file);
+    if (validationError) {
+      setErrors((current) => ({ ...current, photoPreview: validationError }));
       event.target.value = '';
       return;
     }
-    if (file.size > 2 * 1024 * 1024) {
-      setErrors((current) => ({ ...current, photoPreview: 'Choose an image smaller than 2 MB.' }));
-      event.target.value = '';
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setDraft((current) => ({ ...current, photoPreview: String(reader.result) }));
+    try {
+      await readImageDimensions(file);
+      revokeProfileImagePreview(previewUrl);
+      const nextPreviewUrl = createProfileImagePreview(file);
+      setPreviewUrl(nextPreviewUrl);
+      setPendingProfileFile(file);
       setErrors((current) => ({ ...current, photoPreview: undefined }));
-      setStatus('Photo preview updated. Save the section to keep it.');
-    };
-    reader.readAsDataURL(file);
+      setStatus('Preview ready. Save the photograph to update the shared profile.');
+    } catch (error) {
+      setErrors((current) => ({
+        ...current,
+        photoPreview: error.message || 'The selected file could not be read as an image.',
+      }));
+      event.target.value = '';
+    }
   }
 
   function removePhoto() {
-    setDraft((current) => ({ ...current, photoPreview: '' }));
-    setErrors((current) => ({ ...current, photoPreview: undefined }));
+    setRemovePhotoModalOpen(true);
+  }
+
+  function cancelPhotoSelection() {
+    revokeProfileImagePreview(previewUrl);
+    setPreviewUrl('');
+    setPendingProfileFile(null);
+    setStatus('Image selection cancelled. The saved photograph was preserved.');
+  }
+
+  async function saveProfileImage() {
+    if (!pendingProfileFile) return;
+    setUploadingProfileImage(true);
+    try {
+      const profileImage = await simulateProfileImageUpload(pendingProfileFile);
+      updateProfileImage(profileImage);
+      setDraft((current) => ({
+        ...current,
+        photoPreview: profileImage.url,
+        profileImage,
+      }));
+      revokeProfileImagePreview(previewUrl);
+      setPreviewUrl('');
+      setPendingProfileFile(null);
+      setStatus('Profile photograph saved in this frontend demo. No Cloudinary upload occurred.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    } catch (error) {
+      setErrors((current) => ({
+        ...current,
+        photoPreview: error.message || 'The image could not be prepared.',
+      }));
+    } finally {
+      setUploadingProfileImage(false);
+    }
+  }
+
+  function confirmRemovePhoto() {
+    revokeProfileImagePreview(previewUrl);
+    setPreviewUrl('');
+    setPendingProfileFile(null);
+    updateProfileImage(null);
+    setDraft((current) => ({
+      ...current,
+      photoPreview: '',
+      profileImage: { url: '', publicId: '', updatedAt: new Date().toISOString() },
+    }));
+    setRemovePhotoModalOpen(false);
+    setStatus('Profile photograph removed from the frontend demo.');
     if (fileInputRef.current) fileInputRef.current.value = '';
-    setStatus('Photo removed from the demo preview.');
   }
 
   const sectionCompletion = getSectionCompletion(profile, activeSection);
@@ -237,22 +305,32 @@ function MemberProfilePage() {
           {activeSection === 'personal' && (
             <div className="space-y-5">
               <div className="flex flex-col gap-4 rounded-2xl border border-brand-border p-4 sm:flex-row sm:items-center">
-                {draft.photoPreview ? (
-                  <img src={draft.photoPreview} alt="Selected profile preview" className="h-24 w-24 rounded-full object-cover" />
-                ) : (
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-brand-light-green text-2xl font-bold text-brand-green">
-                    {initialsFor(draft.fullName)}
-                  </div>
-                )}
+                <ProfileAvatar
+                  name={draft.fullName}
+                  photoPreview={previewUrl || draft.profileImage?.url || draft.photoPreview}
+                  size="lg"
+                  imageClassName="ring-2 ring-brand-light-green"
+                  alt="Selected profile preview"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="font-bold">Profile photo</p>
-                  <p className="mt-1 text-sm text-brand-muted">JPEG, PNG or WebP. Maximum 2 MB. Preview only; no upload.</p>
+                  <p className="mt-1 text-sm text-brand-muted">JPEG, PNG or WebP. Maximum 5 MB. Preview is local; saving is a frontend demo only.</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" onClick={() => fileInputRef.current?.click()} className="btn btn-outline-green rounded-xl px-4 py-2.5 text-sm">
                       <ImagePlus className="h-4 w-4" aria-hidden="true" />
-                      {draft.photoPreview ? 'Replace photo' : 'Choose photo'}
+                      {previewUrl || draft.profileImage?.url || draft.photoPreview ? 'Replace photo' : 'Choose photo'}
                     </button>
-                    {draft.photoPreview && (
+                    {pendingProfileFile && (
+                      <>
+                        <button type="button" onClick={saveProfileImage} disabled={uploadingProfileImage} className="btn btn-primary rounded-xl px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60">
+                          {uploadingProfileImage ? 'Saving preview...' : 'Save photograph'}
+                        </button>
+                        <button type="button" onClick={cancelPhotoSelection} disabled={uploadingProfileImage} className="rounded-xl border border-brand-border px-4 py-2.5 text-sm font-semibold text-brand-muted">
+                          Cancel selection
+                        </button>
+                      </>
+                    )}
+                    {!pendingProfileFile && (draft.profileImage?.url || draft.photoPreview) && (
                       <button type="button" onClick={removePhoto} className="inline-flex items-center gap-2 rounded-xl border border-brand-border px-4 py-2.5 text-sm font-semibold text-brand-muted hover:text-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20">
                         <Trash2 className="h-4 w-4" aria-hidden="true" /> Remove
                       </button>
@@ -361,6 +439,38 @@ function MemberProfilePage() {
           </div>
         </form>
       </div>
+
+      {removePhotoModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-brand-black/50 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => event.target === event.currentTarget && setRemovePhotoModalOpen(false)}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="remove-profile-photo-title"
+            className="w-full max-w-md rounded-3xl border border-brand-border bg-white p-6 shadow-card-elevated"
+          >
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="h-6 w-6 shrink-0 text-red-700" aria-hidden="true" />
+              <div>
+                <h2 id="remove-profile-photo-title" className="text-lg font-bold">Remove profile photograph?</h2>
+                <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                  This removes the photograph from this frontend demo and restores the default avatar. No Cloudinary asset is deleted from the browser.
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button type="button" onClick={() => setRemovePhotoModalOpen(false)} className="rounded-xl border border-brand-border px-4 py-3 text-sm font-bold">
+                Cancel
+              </button>
+              <button type="button" onClick={confirmRemovePhoto} className="rounded-xl bg-red-700 px-4 py-3 text-sm font-bold text-white">
+                Remove Photograph
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

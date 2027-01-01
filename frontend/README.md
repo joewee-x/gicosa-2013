@@ -97,6 +97,10 @@ Every user (`MEMBER`, `ADMIN`, `SUPER_ADMIN`) keeps access to the normal member 
 
 `/executives` displays only published fictional executive appointments. `/admin/executives` is available to SUPER_ADMIN and manages appointments, positions, terms, display order, biography/message content and publication status. Appointed executives are existing ADMIN accounts with separate executive positions; removal archives the appointment but preserves the account role and member profile. All state is temporary frontend demo state and resets on reload.
 
+## Member Profile Image Demo
+
+Member profiles use a shared `profileImage` object (`url`, `publicId`, `updatedAt`) alongside temporary compatibility with `photoPreview`. Profile photo selection validates JPEG/PNG/WebP format and a 5 MB limit, previews locally, supports cancel/save/remove, and updates shared dashboard/directory/admin/executive appearances in the current frontend session. Actual Cloudinary upload is not enabled because no approved signed-upload backend or preset exists. Preview Blob URLs are revoked and never stored as permanent image metadata.
+
 ## Admin Member Management Demo
 
 `/admin/members` and `/admin/members/:memberId` use one unified 12-record fictional roster (`src/data/adminMembers.js`) shared with the live Administrator Overview statistics and recent registrations. Authorized admins can search, compose status/completion/location/sector filters, use the `?view=incomplete` deep link, inspect section-by-section profile completion, make allowlisted simulated edits with validation, and suspend/reactivate non-protected accounts via confirmation modals. Edits, statuses, and activity entries are temporary React state and reset on reload; future backend endpoints must enforce RBAC, protected accounts, audit trails, and safe field projections.

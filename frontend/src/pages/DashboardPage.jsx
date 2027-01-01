@@ -18,6 +18,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../components/member/MemberProfileContext.jsx';
 import { calculateProfileCompletion } from '../utils/profileCompletion.js';
 import { getRoleShortLabel } from '../utils/roleAccess.js';
+import ProfileAvatar from '../components/common/ProfileAvatar.jsx';
 
 const QUICK_ACCESS = [
   { title: 'My profile', description: 'View and edit member information', to: '/dashboard/profile', icon: UserRound },
@@ -62,17 +63,13 @@ function DashboardPage() {
         <div className="bg-brand-dark-green px-5 py-6 text-white sm:px-7">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
-              {profile.photoPreview ? (
-                <img
-                  src={profile.photoPreview}
-                  alt={`${profile.fullName} profile`}
-                  className="h-16 w-16 rounded-full object-cover ring-4 ring-white/20"
-                />
-              ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-yellow text-xl font-bold text-brand-black ring-4 ring-white/20">
-                  {initialsFor(profile.fullName)}
-                </div>
-              )}
+              <ProfileAvatar
+                name={profile.fullName}
+                image={profile.profileImage}
+                photoPreview={profile.photoPreview}
+                size="md"
+                className="ring-4 ring-white/20"
+              />
               <div>
                 <p className="text-sm font-medium text-brand-light-green">Welcome back</p>
                 <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{profile.fullName}</h1>

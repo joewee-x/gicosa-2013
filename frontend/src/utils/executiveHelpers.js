@@ -73,7 +73,10 @@ export function getPublicExecutives(executives = [], adminMembers = [], adminUse
       return {
         ...appointment,
         fullName: member.fullName || account.fullName,
-        photoPreview: appointment.executivePhoto || member.photoPreview || '',
+        photoPreview: appointment.executivePhoto ||
+          member.profileImage?.url ||
+          member.photoPreview ||
+          '',
         occupation: member.occupation || '',
         city: member.city || '',
         stateCountry: member.stateCountry || '',

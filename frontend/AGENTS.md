@@ -138,6 +138,7 @@ Supporting references:
 - Dashboard primary navigation order is Overview, Member Directory, My Skills, My Business, Services Offered, Events. Preserve remaining routes in secondary member tools/quick access rather than duplicating them.
 - Profile editing owns Sections D-E (education and supporting-one-another) plus directory/privacy preference. Directory visibility is separate from terms/privacy consent. Public registration must always assign `MEMBER` by default.
 - Executive accounts remain ordinary `ADMIN` or protected `SUPER_ADMIN` roles; executive positions are separate appointment records in `MemberProfileContext`. Only SUPER_ADMIN may manage `/admin/executives`; public `/executives` displays only published active appointments linked to existing member/admin records.
+- Profile photographs use the shared `profileImage` model (`url`, `publicId`, `updatedAt`) with `photoPreview` retained only for compatibility. Local file previews must be revoked; demo saves must not fake or persist Cloudinary uploads. API secrets, unsigned presets and browser-side asset deletion are prohibited.
 - Do not add unnecessary dependencies. Ask or document clearly in `docs/DECISIONS.md` before adding any package.
 
 ## 7. Styling Conventions (Tailwind CSS v4)

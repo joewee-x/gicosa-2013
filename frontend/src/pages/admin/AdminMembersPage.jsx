@@ -28,6 +28,7 @@ import {
   getMemberLocationOptions,
   getMemberSectorOptions,
 } from '../../utils/adminMemberHelpers.js';
+import ProfileAvatar from '../../components/common/ProfileAvatar.jsx';
 
 function statusPillClass(status) {
   return status === ACCOUNT_STATUSES.SUSPENDED
@@ -399,20 +400,13 @@ function AdminMembersPage() {
                       <tr key={member.id} className="hover:bg-brand-neutral/60">
                         <td className="py-4 pr-4">
                           <div className="flex items-center gap-3">
-                            {member.photoPreview ? (
-                              <img
-                                src={member.photoPreview}
-                                alt={`${member.fullName} profile`}
-                                className="h-10 w-10 shrink-0 rounded-full object-cover"
-                              />
-                            ) : (
-                              <div
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light-green text-xs font-bold text-brand-green"
-                                aria-hidden="true"
-                              >
-                                {getInitials(member.fullName)}
-                              </div>
-                            )}
+                            <ProfileAvatar
+                              name={member.fullName}
+                              image={member.profileImage}
+                              photoPreview={member.photoPreview}
+                              size="sm"
+                              className="h-10 w-10"
+                            />
                             <div className="min-w-0">
                               <p className="font-bold text-brand-text">{member.fullName}</p>
                               {member.nickname && (

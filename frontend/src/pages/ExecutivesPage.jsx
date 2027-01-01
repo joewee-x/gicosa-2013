@@ -6,6 +6,7 @@ import { INNER_PAGE_COPY } from '../data/innerPages.js';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 import { useMemberProfile } from '../components/member/MemberProfileContext.jsx';
 import { getPublicExecutives } from '../utils/executiveHelpers.js';
+import ProfileAvatar from '../components/common/ProfileAvatar.jsx';
 
 function initialsFor(name) {
   return String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
@@ -49,11 +50,13 @@ function ExecutivesPage() {
               {president?.message && (
                 <article className="grid gap-6 rounded-3xl border border-brand-yellow/30 bg-white p-5 md:grid-cols-[240px_1fr] md:p-7">
                   <div className="flex min-h-56 items-center justify-center overflow-hidden rounded-2xl bg-brand-light-green">
-                    {president.photoPreview ? (
-                      <img src={president.photoPreview} alt={`${president.fullName}, ${president.position}`} className="h-full max-h-72 w-full object-cover" />
-                    ) : (
-                      <span className="text-3xl font-bold text-brand-green" aria-hidden="true">{initialsFor(president.fullName)}</span>
-                    )}
+                    <ProfileAvatar
+                      name={president.fullName}
+                      photoPreview={president.photoPreview}
+                      size="lg"
+                      className="h-40 w-40 max-h-72"
+                      alt={`${president.fullName}, ${president.position}`}
+                    />
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-yellow">President&apos;s message</p>
@@ -68,11 +71,13 @@ function ExecutivesPage() {
                 {[...otherExecutives, ...(president && !president.message ? [president] : [])].map((executive) => (
                   <article key={executive.id} className="overflow-hidden rounded-3xl border border-white/10 bg-white text-brand-text shadow-card">
                     <div className="flex h-52 items-center justify-center overflow-hidden bg-brand-light-green">
-                      {executive.photoPreview ? (
-                        <img src={executive.photoPreview} alt={`${executive.fullName}, ${executive.position}`} className="h-full w-full object-cover" />
-                      ) : (
-                        <span className="text-3xl font-bold text-brand-green" aria-hidden="true">{initialsFor(executive.fullName)}</span>
-                      )}
+                      <ProfileAvatar
+                        name={executive.fullName}
+                        photoPreview={executive.photoPreview}
+                        size="lg"
+                        className="h-40 w-40"
+                        alt={`${executive.fullName}, ${executive.position}`}
+                      />
                     </div>
                     <div className="p-5">
                       <p className="text-xs font-bold uppercase tracking-wider text-brand-green">{executive.position}</p>
