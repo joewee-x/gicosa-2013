@@ -1,8 +1,8 @@
 export const PRIMARY_NAVIGATION = [
   { path: '/', label: 'Home' },
+  { path: '/members', label: 'Members' },
   { path: '/about', label: 'About' },
   { path: '/events', label: 'Events' },
-  { path: '/members', label: 'Members' },
   { path: '/executives', label: 'Executives' },
   { path: '/gallery', label: 'Gallery' },
   { path: '/impact', label: 'Impact' },

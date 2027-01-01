@@ -17,6 +17,8 @@
 
 Implementation commit: `3fa90336a4e611ffd816568643807d0d2438be7d`.
 
+**Public header navigation:** Members follows Home immediately, and the former Magazine action has been replaced with a Registration link to `/register`.
+
 **Pre-Milestone 15 Registration/Profile Improvement:** Implemented and locally verified. `/register` now collects grouped bio-data Sections A-C, integrates submitted values into the shared member profile, and redirects directly to `/dashboard/profile`. Profile editing now includes education, support, and directory/privacy sections; private directory preference excludes the current demo profile.
 
 Implementation commit: `99eb435630b67551ec9d502b6714b862679269f8`.

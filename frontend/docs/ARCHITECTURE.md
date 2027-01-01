@@ -244,6 +244,7 @@ export const APP_ROUTES = [
 ### Implemented Navigation Components (`src/components/navigation/`)
 
 - `Navbar` â€” fixed `96px` header, scroll state, desktop navigation, mobile drawer, Escape handling, body scroll lock, and active link state.
+- Public `Navbar` primary links place Members immediately after Home. Desktop and mobile action areas use Registration (`/register`) instead of the former Magazine action.
 - `BrandLink` â€” replaceable neutral association brand lockup reused by the header and footer.
 
 ### Implemented Page Components

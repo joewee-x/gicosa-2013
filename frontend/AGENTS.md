@@ -134,6 +134,7 @@ Supporting references:
 - Keep auth frontend-only until a backend/security scope is approved: never fake success, persist credentials in browser storage, or introduce authentication endpoints/tokens. Public registration must always assign `MEMBER` by default.
 - `/register` is a focused frontend demo registration form for Sections A-C. Successful submission may update shared `MemberProfileContext` and redirect directly to `/dashboard/profile`; it must not show a welcome/onboarding/confirmation intermediate screen.
 - `/login` is frontend-only. Successful demo validation redirects immediately to `/dashboard`; do not restore a welcome or intermediate success screen.
+- Public header navigation places Members immediately after Home and uses a Registration action linking to `/register`; do not restore the former Magazine action.
 - Dashboard primary navigation order is Overview, Member Directory, My Skills, My Business, Services Offered, Events. Preserve remaining routes in secondary member tools/quick access rather than duplicating them.
 - Profile editing owns Sections D-E (education and supporting-one-another) plus directory/privacy preference. Directory visibility is separate from terms/privacy consent. Public registration must always assign `MEMBER` by default.
 - Do not add unnecessary dependencies. Ask or document clearly in `docs/DECISIONS.md` before adding any package.

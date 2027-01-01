@@ -73,6 +73,10 @@ No Vercel environment variable is required for Cloudinary delivery: the public c
 
 The existing `/login` and `/register` routes render dedicated responsive forms. Login remains frontend-only. `/register` collects Sections A-C, validates locally, applies the default `MEMBER` role in frontend state, updates the shared member profile, and redirects directly to `/dashboard/profile` after successful submission. No real account or credential persistence is created and passwords are not stored. Section D education and Section E support/privacy fields remain editable in the profile. Password recovery and backend authentication remain unavailable.
 
+## Public Header Navigation
+
+The shared public header places Members immediately after Home. It replaces the former Magazine action with a Registration link to `/register` on desktop and mobile.
+
 Successful login validation also redirects immediately to `/dashboard`; demo roles remain unchanged and `ADMIN`/`SUPER_ADMIN` users retain their existing Admin Dashboard access.
 
 ## Dashboard Navigation

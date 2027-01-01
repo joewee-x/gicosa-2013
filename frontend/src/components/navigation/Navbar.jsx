@@ -73,9 +73,12 @@ function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
-          <span className="btn btn-pill border border-brand-yellow/50 bg-brand-yellow text-brand-black shadow-nav-yellow">
-            Magazine
-          </span>
+          <NavLink
+            to="/register"
+            className="btn btn-pill border border-brand-yellow/50 bg-brand-yellow text-brand-black shadow-nav-yellow"
+          >
+            Registration
+          </NavLink>
           <NavLink
             to="/login"
             className="btn btn-pill bg-brand-green text-white shadow-nav-green hover:bg-brand-dark-green"
@@ -126,9 +129,13 @@ function Navbar() {
             ))}
           </ul>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <span className="btn btn-pill border border-brand-yellow/50 bg-brand-yellow text-brand-black">
-              Magazine
-            </span>
+            <NavLink
+              to="/register"
+              className="btn btn-pill border border-brand-yellow/50 bg-brand-yellow text-brand-black"
+              tabIndex={isMenuOpen ? 0 : -1}
+            >
+              Registration
+            </NavLink>
             <NavLink
               to="/login"
               className="btn btn-pill bg-brand-green text-white"

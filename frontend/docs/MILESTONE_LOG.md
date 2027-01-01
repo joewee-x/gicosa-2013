@@ -641,6 +641,14 @@ The desktop dashboard sidebar is fixed, mobile/tablet navigation is sticky below
 
 Browser verification passed at `390×844`, `768×1024`, and `1440×900` for direct login, link order/routes, sticky/fixed positioning, role access, and horizontal overflow.
 
+## Public Header Navigation Update
+
+- **Change:** Members appears immediately after Home; the former Magazine action is replaced with Registration linking to `/register`.
+- **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED**
+- **Git Commit:** Pending implementation commit.
+
+Browser verification confirmed desktop and mobile link order, `/register` navigation, and no horizontal overflow at `1440×900` and `390×844`.
+
 ## Member Directory Cleanup and Daily Featured Profiles
 
 - **Improvement:** Public and dashboard Member Directory cleanup
