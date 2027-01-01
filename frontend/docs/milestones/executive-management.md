@@ -2,6 +2,8 @@
 
 ## Status
 
+Implementation commit: `31bffd3367b5e90db9cef53015314780e284c00f`.
+
 Implemented and browser-verified. This is a frontend-only demonstration; no backend, database or real authorization is added.
 
 ## Summary

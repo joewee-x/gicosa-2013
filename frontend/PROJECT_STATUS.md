@@ -23,6 +23,8 @@ Implementation commit: `07e4345ee95befaf271c6d3f5099c5ce94b04704`.
 
 **Executive Management:** `/admin/executives` and `/executives` are implemented with shared fictional context state. SUPER_ADMIN may appoint existing ADMIN accounts, edit positions/profile data and publication, and remove appointments while preserving account roles.
 
+Implementation commit: `31bffd3367b5e90db9cef53015314780e284c00f`.
+
 **Pre-Milestone 15 Registration/Profile Improvement:** Implemented and locally verified. `/register` now collects grouped bio-data Sections A-C, integrates submitted values into the shared member profile, and redirects directly to `/dashboard/profile`. Profile editing now includes education, support, and directory/privacy sections; private directory preference excludes the current demo profile.
 
 Implementation commit: `99eb435630b67551ec9d502b6714b862679269f8`.

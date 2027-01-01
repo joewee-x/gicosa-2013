@@ -653,7 +653,7 @@ Browser verification confirmed desktop and mobile link order, `/register` naviga
 
 - **Improvement:** Shared executive appointment and public leadership system
 - **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit.
+- **Git Commit:** `31bffd3` (full: `31bffd3367b5e90db9cef53015314780e284c00f`)
 - **Detailed Record:** [docs/milestones/executive-management.md](./milestones/executive-management.md)
 
 ### Summary
