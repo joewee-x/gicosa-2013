@@ -633,7 +633,7 @@ This pre-Milestone 15 improvement is complete and awaiting user review. Mileston
 - **Improvement Number:** Pre-Milestone 15 registration/profile improvement
 - **Title:** Registration Form Redesign and Member Profile Integration
 - **Approval Status:** **IMPLEMENTED AND LOCALLY VERIFIED — AWAITING USER REVIEW**
-- **Git Commit:** Pending implementation commit; record the actual commit hash after the focused commit.
+- **Git Commit:** `99eb435` (full: `99eb435630b67551ec9d502b6714b862679269f8`)
 - **Detailed Record:** [docs/milestones/registration-form-profile-integration.md](./milestones/registration-form-profile-integration.md)
 
 ### Objective & Scope

@@ -2,6 +2,8 @@
 
 ## Status
 
+Implementation commit: `99eb435630b67551ec9d502b6714b862679269f8`.
+
 Implemented and locally verified. This is a frontend-only improvement; it does not add authentication endpoints, persistence, or backend membership screening.
 
 ## Objective
