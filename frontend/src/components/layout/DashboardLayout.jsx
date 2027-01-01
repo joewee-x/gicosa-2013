@@ -2,12 +2,14 @@ import {
   Bell,
   BellRing,
   BriefcaseBusiness,
+  ChevronDown,
   CalendarDays,
   ContactRound,
   Handshake,
   HeartHandshake,
   LayoutDashboard,
   LogOut,
+  Menu,
   Megaphone,
   Settings,
   ShieldCheck,
@@ -15,12 +17,15 @@ import {
   UserRound,
   UsersRound,
 } from 'lucide-react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import BrandLink from '../navigation/BrandLink.jsx';
 import DemoRoleSwitcher from '../auth/DemoRoleSwitcher.jsx';
 import { useMemberProfile } from '../member/MemberProfileContext.jsx';
 import { canAccessAdminPortal, getRoleMetadata } from '../../utils/roleAccess.js';
 import { countUnreadNotifications, getViewerSectors } from '../../utils/communicationHelpers.js';
+import { PROFILE_SECTION_OPTIONS } from '../../data/memberProfile.js';
+import { getSectionCompletion } from '../../utils/profileCompletion.js';
 
 const DASHBOARD_LINKS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -39,8 +44,91 @@ const DASHBOARD_LINKS = [
   { to: '/dashboard/notifications', label: 'Notifications', icon: Bell, end: true, badge: 'unread' },
 ];
 
+function ProfileSectionMobileMenu({ profile }) {
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const sectionParam = location.pathname.startsWith('/dashboard/profile/')
+    ? location.pathname.split('/dashboard/profile/')[1].split('/')[0]
+    : 'personal';
+  const activeSection = PROFILE_SECTION_OPTIONS.some((item) => item.id === sectionParam)
+    ? sectionParam
+    : 'personal';
+  const activeOption = PROFILE_SECTION_OPTIONS.find((item) => item.id === activeSection);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') setOpen(false);
+    }
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [open]);
+
+  return (
+    <div className="px-4 py-3 lg:hidden">
+      <button
+        type="button"
+        aria-label={`Profile section menu. Current section: ${activeOption.label}`}
+        aria-expanded={open}
+        aria-controls="profile-section-mobile-menu"
+        onClick={() => setOpen((current) => !current)}
+        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-brand-border bg-white px-4 py-3 text-left shadow-card focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          <Menu className="h-5 w-5 shrink-0 text-brand-green" aria-hidden="true" />
+          <span className="min-w-0">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-brand-muted">Profile section</span>
+            <span className="mt-0.5 block truncate text-sm font-bold text-brand-text">{activeOption.label}</span>
+          </span>
+        </span>
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 text-brand-green transition-transform ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+      {open && (
+        <nav
+          id="profile-section-mobile-menu"
+          className="mt-2 rounded-2xl border border-brand-border bg-white p-2 shadow-card"
+          aria-label="Profile sections"
+        >
+          {PROFILE_SECTION_OPTIONS.map((item) => {
+            const itemCompletion = getSectionCompletion(profile, item.id);
+            const selected = item.id === activeSection;
+            return (
+              <Link
+                key={item.id}
+                to={`/dashboard/profile/${item.id}`}
+                onClick={() => setOpen(false)}
+                aria-current={selected ? 'page' : undefined}
+                className={`mb-1 flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 py-3 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
+                  selected ? 'bg-brand-light-green' : 'hover:bg-brand-neutral'
+                }`}
+              >
+                <span>
+                  <span className={`block text-sm font-bold ${selected ? 'text-brand-green' : 'text-brand-text'}`}>
+                    {item.label}
+                  </span>
+                  <span className="mt-1 block text-xs text-brand-muted">{itemCompletion.percentage}% complete</span>
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+    </div>
+  );
+}
+
 function DashboardLayout() {
   const { profile, currentRole, memberNotifications, adminMembers } = useMemberProfile();
+  const location = useLocation();
+  const isProfileRoute = location.pathname === '/dashboard/profile' ||
+    location.pathname.startsWith('/dashboard/profile/');
   const showAdminLink = canAccessAdminPortal(currentRole);
   const roleMeta = getRoleMetadata(currentRole);
   const unreadCount = countUnreadNotifications(
@@ -150,40 +238,46 @@ function DashboardLayout() {
           </div>
         </header>
 
-        <nav className="border-b border-brand-border bg-white px-4 lg:hidden" aria-label="Member dashboard mobile">
-          <div className="flex gap-2 overflow-x-auto py-2">
-            {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  `flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
-                    isActive ? 'bg-brand-light-green text-brand-green' : 'text-brand-muted'
-                  }`
-                }
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                {label}
-                {badge === 'unread' && unreadCount > 0 && (
-                  <span className="rounded-full bg-brand-green px-1.5 py-0.5 text-[10px] font-bold text-white">
-                    {unreadCount}
-                  </span>
-                )}
-              </NavLink>
-            ))}
-
-            {showAdminLink && (
-              <NavLink
-                to="/admin"
-                className="flex shrink-0 items-center gap-2 rounded-full border border-brand-green/30 bg-brand-dark-green px-3 py-2 text-xs font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
-              >
-                <ShieldCheck className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
-                Admin Dashboard
-              </NavLink>
-            )}
+        {isProfileRoute ? (
+          <div className="border-b border-brand-border bg-white lg:hidden">
+            <ProfileSectionMobileMenu profile={profile} />
           </div>
-        </nav>
+        ) : (
+          <nav className="border-b border-brand-border bg-white px-4 lg:hidden" aria-label="Member dashboard mobile">
+            <div className="flex gap-2 overflow-x-auto py-2">
+              {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={end}
+                  className={({ isActive }) =>
+                    `flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
+                      isActive ? 'bg-brand-light-green text-brand-green' : 'text-brand-muted'
+                    }`
+                  }
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {label}
+                  {badge === 'unread' && unreadCount > 0 && (
+                    <span className="rounded-full bg-brand-green px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      {unreadCount}
+                    </span>
+                  )}
+                </NavLink>
+              ))}
+
+              {showAdminLink && (
+                <NavLink
+                  to="/admin"
+                  className="flex shrink-0 items-center gap-2 rounded-full border border-brand-green/30 bg-brand-dark-green px-3 py-2 text-xs font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20"
+                >
+                  <ShieldCheck className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
+                  Admin Dashboard
+                </NavLink>
+              )}
+            </div>
+          </nav>
+        )}
 
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />

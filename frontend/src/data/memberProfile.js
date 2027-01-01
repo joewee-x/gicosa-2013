@@ -29,31 +29,43 @@ export const PROFILE_SECTIONS = [
   {
     id: 'personal',
     label: 'Personal information',
+    description: 'Identity and contact details',
     fields: ['fullName', 'nickname', 'whatsapp', 'alternativePhone', 'email', 'birthDay', 'birthMonth', 'maritalStatus', 'photoPreview'],
   },
   {
     id: 'location',
     label: 'Location',
+    description: 'Current location and hometown',
     fields: ['city', 'stateCountry', 'hometown', 'lga'],
   },
   {
     id: 'career',
     label: 'Career and occupation',
+    description: 'Work and employment',
     fields: ['occupation', 'workplace', 'employmentSector', 'businessDescription'],
   },
   {
     id: 'education',
     label: 'Education',
+    description: 'Institution and qualification',
     fields: ['institution', 'course', 'qualification'],
   },
   {
     id: 'support',
     label: 'Supporting one another',
+    description: 'Skills and opportunities',
     fields: ['supportOffer', 'opportunityNeeded'],
   },
   {
     id: 'privacy',
     label: 'Directory and privacy',
+    description: 'Directory visibility preference',
     fields: ['directoryPreference'],
   },
 ];
+
+export const PROFILE_SECTION_OPTIONS = PROFILE_SECTIONS.map(({ id, label, description }) => ({
+  id,
+  label,
+  description,
+}));

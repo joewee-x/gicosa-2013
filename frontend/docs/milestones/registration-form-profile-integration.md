@@ -51,6 +51,7 @@ Directory visibility is independent of terms/privacy acceptance. A private prefe
 - Support text and private directory preference saved from profile sections.
 - Private current profile was absent from `/dashboard/directory`.
 - At `390×844` and `768×1024`, the member profile uses a collapsed Profile Section toggle instead of a long visible section sidebar; each profile section is available in the opened menu and selection closes it.
+- The profile route replaces the dashboard layout's mobile horizontal link strip with a Profile Section toggle. Desktop retains the profile sidebar.
 - At `1440×900`, the desktop profile section sidebar remains visible and the mobile toggle is hidden.
 - Registration/profile/directory viewports at `1440×900`, `768×1024` and `390×844` had no horizontal overflow.
 - Production build passed with Vite; only the pre-existing bundle-size advisory remained.
