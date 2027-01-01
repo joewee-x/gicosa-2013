@@ -231,7 +231,7 @@ function MemberPreview({ member, onClose }) {
 
 function MemberDirectoryPage({ publicPage = false }) {
   const publicMembersCopy = INNER_PAGE_COPY.members;
-  useDocumentTitle(publicPage ? publicMembersCopy.documentTitle : 'Member Directory | GICOSA');
+  useDocumentTitle(publicPage ? publicMembersCopy.documentTitle : 'Member Directory');
   const { profile, skills, services, businesses } = useMemberProfile();
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -479,7 +479,7 @@ function MemberDirectoryPage({ publicPage = false }) {
 }
 
 export function DirectoryProfileUnavailablePage() {
-  useDocumentTitle('Profile unavailable | GICOSA');
+  useDocumentTitle('Profile unavailable');
 
   return (
     <section className="mx-auto max-w-2xl rounded-3xl border border-brand-border bg-white px-5 py-12 text-center shadow-card sm:px-8">

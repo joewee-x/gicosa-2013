@@ -4,7 +4,7 @@ Frontend recreation of an alumni/class association website built with React, Vit
 
 - **Reference Website:** https://msgoba-2-k13.vercel.app/
 - **Package Name:** `gicosa2013-frontend`
-- **Current Stage:** Milestones 01–14 are implemented. Milestone 14 adds the Communications Centre, Member Notification Centre, Notification Preferences, Reports & Insights (with CSV export), and Admin Settings on shared frontend-only state with simulated-only delivery; Milestones 13 and 14 are awaiting review.
+- **Current Stage:** Milestones 01–15 are implemented. Milestone 15 completed the frontend integration and final QA audit; see [the M15 report](./docs/milestones/15-frontend-integration-final-qa.md). Milestones 13–15 are awaiting review.
 
 ## Technology Stack
 

@@ -54,7 +54,8 @@ No TypeScript, ESLint, Prettier, state management library, or automated test run
 - **Milestone 13 (`8efd4a5`):** Events and Announcements Management — **IMPLEMENTED; awaiting user review**.
 - **Milestone 14 (`8acdb68`):** Communications Centre, Member Notifications, Notification Preferences, Reports & Insights, and Admin Settings — **IMPLEMENTED; awaiting user review** (recovered and completed from interrupted Antigravity work).
 - **Pre-Milestone 15 improvement:** Public Events Page and Homepage Integration — **COMPLETE; awaiting user review**. `/events` (+ `/events/:eventId`) replaces the public News & Articles page, `/news` redirects to `/events`, the homepage gained an upcoming-events section, and public surfaces exclude drafts and fictional demo records (ADR-037/ADR-038).
-- **Next milestone:** Milestone 15 — Do not begin Milestone 15 (or any backend, real delivery provider, deployment, or push work) until Milestone 14, the pre-Milestone 15 public Events improvement, and prior unreviewed milestones are reviewed and explicitly approved.
+- **Milestone 15:** Frontend Integration & Final QA — **IMPLEMENTED AND VERIFIED; awaiting user review**. See [docs/milestones/15-frontend-integration-final-qa.md](./docs/milestones/15-frontend-integration-final-qa.md).
+- **Next work:** Stop for user review. Backend authentication, real delivery providers, deployment, and push work remain separately scoped and require explicit approval.
 
 ## 4. Documentation Map
 
@@ -87,6 +88,7 @@ Supporting references:
 - [docs/milestones/13-events-and-announcements-management.md](./docs/milestones/13-events-and-announcements-management.md) — Milestone 13 record.
 - [docs/milestones/14-communications-reports-insights-admin-settings.md](./docs/milestones/14-communications-reports-insights-admin-settings.md) — Milestone 14 record (includes recovery findings, preserved Antigravity work, repairs, and test evidence).
 - [docs/milestones/public-events-page-and-homepage-integration.md](./docs/milestones/public-events-page-and-homepage-integration.md) — Pre-Milestone 15 public Events page and homepage integration record (recovery findings, preserved prior-agent work, repairs, Hangout findings, and test evidence).
+- [docs/milestones/15-frontend-integration-final-qa.md](./docs/milestones/15-frontend-integration-final-qa.md) — Milestone 15 route, responsive, interaction, build, and known-limitations report.
 - [docs/milestones/cloudinary-image-infrastructure.md](./docs/milestones/cloudinary-image-infrastructure.md) — Cloudinary configuration and usage.
 - [README.md](./README.md) — Developer setup, commands, and overview.
 

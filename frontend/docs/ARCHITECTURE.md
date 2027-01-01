@@ -175,7 +175,7 @@ export const APP_ROUTES = [
 - /events renders PublicEventsPage and /events/:eventId renders PublicEventDetailPage inside MainLayout; the former /news route client-redirects to /events.
 - `/dashboard/notifications` renders `MemberNotificationsPage` and `/dashboard/settings/notifications` renders `NotificationPreferencesPage` inside `DashboardLayout` for all three demo roles (`MEMBER`, `ADMIN`, `SUPER_ADMIN`); notification item visibility inside the Notification Centre is further scoped per viewer role/audience/sectors via `isNotificationVisibleToMember`.
 - Any unmatched path (`*`) renders `PlaceholderPage` with `isNotFound={true}`.
-- Inner pages use `useDocumentTitle`; the placeholder also updates `document.title`.
+- Inner pages use `useDocumentTitle`, which appends the configured site name. Callers pass the page title without a brand suffix so the rendered document title contains exactly one `| GICOSA`.
 - Active route state uses React Router `<NavLink>` (`end={route.path === '/'}`).
 
 ## 4. Data Organization

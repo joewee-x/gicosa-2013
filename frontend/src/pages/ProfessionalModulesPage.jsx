@@ -62,7 +62,7 @@ function ProfessionalModulesPage({ kind: kindProp }) {
   const { module = 'skills' } = useParams();
   const kind = MODULES[kindProp] ? kindProp : MODULES[module] ? module : 'skills';
   const moduleConfig = MODULES[kind];
-  useDocumentTitle(`${moduleConfig.title} | GICOSA`);
+  useDocumentTitle(moduleConfig.title);
   const {
     skills, setSkills, services, setServices, businesses, setBusinesses,
   } = useMemberProfile();

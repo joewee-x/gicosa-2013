@@ -88,7 +88,7 @@ function Field({
 }
 
 function MemberProfilePage() {
-  useDocumentTitle('My Profile | GICOSA');
+  useDocumentTitle('My Profile');
   const { section = 'personal' } = useParams();
   const { profile, setProfile, updateProfileImage } = useMemberProfile();
   const [draft, setDraft] = useState(profile);

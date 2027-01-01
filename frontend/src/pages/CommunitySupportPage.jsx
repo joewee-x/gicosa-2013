@@ -15,7 +15,7 @@ const CONTRIBUTION_AREAS = [
 ];
 
 export function OpportunitiesPage() {
-  useDocumentTitle('Opportunities Needed | GICOSA');
+  useDocumentTitle('Opportunities Needed');
   const { supportRequests, setSupportRequests } = useMemberProfile();
   const [draft, setDraft] = useState({ category: '', need: '', active: true });
   const [editingId, setEditingId] = useState(null);
@@ -136,7 +136,7 @@ export function OpportunitiesPage() {
 }
 
 export function MentorshipPage() {
-  useDocumentTitle('Mentorship | GICOSA');
+  useDocumentTitle('Mentorship');
   const { mentorship, setMentorship } = useMemberProfile();
   const [draft, setDraft] = useState(mentorship);
   const [status, setStatus] = useState('');
@@ -182,7 +182,7 @@ export function MentorshipPage() {
 }
 
 export function CommunitySupportPage() {
-  useDocumentTitle('Community Support | GICOSA');
+  useDocumentTitle('Community Support');
   const { communitySupport, setCommunitySupport } = useMemberProfile();
   const [draft, setDraft] = useState({ area: '', description: '', availability: 'Available' });
   const [editingId, setEditingId] = useState(null);

@@ -624,7 +624,7 @@ Following user review feedback that everything is intentionally dummy data for n
 - Verification re-run: pure Node assertions passed (`ALL_PUBLIC_EVENTS_ASSERTIONS_PASSED`) covering demo record ordering on public upcoming/past lists, reunion spotlight selection, Hangout precedence over the featured record, draft exclusion, fail-closed Hangout gates, and unchanged member/admin helper statistics; production build passed (Vite `8.4.6`, `715 ms`, `dist/index.html` `1.15 kB`, CSS `72.34 kB`, JS `811.07 kB`; only the pre-existing chunk advisory).
 
 ### Next Milestone
-This pre-Milestone 15 improvement is complete and awaiting user review. Milestone 15 remains pending and must not start until explicitly approved.
+This pre-Milestone 15 improvement is complete and awaiting user review. Milestone 15 frontend integration and final QA is now complete; see the entry below.
 
 ---
 
@@ -724,6 +724,35 @@ Do not begin Milestone 15. Wait for user approval of this improvement and all pr
 
 ---
 
-## Future Work (Not Authorized)
+## Milestone 15 — Frontend Integration & Final QA
 
-Milestone 15 and later work require explicit Milestone 14 review/approval and separate scoping (Milestones 06–14 also remain marked as awaiting user review). Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content/communication storage, real email/WhatsApp/SMS delivery providers, server-side scheduling, server-enforced RBAC/report field projections, approved association content/media/contact details, deployment publishing and Vercel configuration remain outside the current frontend-only milestone.
+- **Status:** Implemented and browser/build verified; awaiting user review.
+- **Implementation commit:** `TO_BE_RECORDED`.
+- **Detailed report:** [docs/milestones/15-frontend-integration-final-qa.md](./milestones/15-frontend-integration-final-qa.md).
+
+### Audit and changes
+
+- Confirmed Vite at `http://localhost:5173/` serves the `frontend/` application and registered public, auth, member, and admin routes render the intended components.
+- Corrected duplicate document titles. `useDocumentTitle` appends the configured site name; profile, directory, professional-module, and community-support callers had redundantly included `| GICOSA`.
+- No navigation, routing, auth, role, privacy, or profile data behavior needed code changes. Completion status is based on the seven currently required registration/profile fields; all 12 seeded admin profiles satisfy them. Optional fields account for partial completion percentages. The older M12 6/6 baseline predates the changed required-field set and was retained as historical documentation rather than treated as current behavior.
+
+### Verification
+
+- Browser route sweep: 29 routes at 1440×900, 768×1024, and 390×844 (87 route/viewport checks); all returned HTTP 200, rendered an `h1`, had no horizontal overflow, and contained no broken images.
+- Responsive profile navigation: mobile/tablet toggle and six links, active Location section, successful Career navigation and auto-close; desktop sidebar visible and mobile toggle hidden.
+- Dashboard navigation remained sticky below the existing header; the desktop sidebar remained intact.
+- Demo login navigated to `/dashboard`; valid registration navigated directly to `/dashboard/profile`.
+- `MEMBER`, `ADMIN`, and `SUPER_ADMIN` navigation and role guards were exercised; privileged admin routes remained restricted to the appropriate role.
+- Post-fix browser title checks passed for `/dashboard/profile`, `/dashboard/directory`, the unavailable directory profile, skills, services, businesses, opportunities, mentorship, and community support. Each title had exactly one `| GICOSA`; no page errors were captured.
+- `npm --prefix frontend run build`: **PASSED** — Vite 8.4.6, 2,355 modules, 845.08 kB JavaScript, 73.12 kB CSS; existing Vite advisory for the >500 kB JavaScript chunk only.
+
+### Limitations and remaining observations
+
+- No automated test runner, ESLint, or Prettier is configured; verification used the live browser and production build.
+- The >500 kB JS chunk advisory and `/favicon.ico` 404 remain. Deployment/Vercel configuration was not changed or verified as part of this local-only audit.
+- Authentication, persistence, RBAC, and directory privacy remain frontend demonstrations. No backend work, push, or deployment was performed.
+- **Next action:** Await user review and approval before starting any further work.
+
+## Future Work (Not Yet Authorized)
+
+Milestone 16 and backend work require separate scoping and explicit approval. Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content/communication storage, real email/WhatsApp/SMS delivery providers, server-side scheduling, server-enforced RBAC/report field projections, approved association content/media/contact details, deployment publishing and Vercel configuration remain outside the completed frontend-only audit.
