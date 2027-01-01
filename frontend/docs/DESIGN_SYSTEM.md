@@ -2,6 +2,14 @@
 
 Source of truth for the global visual system. The layout basis was extracted during **Milestone 02** from `https://msgoba-2-k13.vercel.app/`; the official GICOSA institutional brand palette was updated from `src/assets/images/gicosa.jpg` and is implemented in `src/styles/tokens.css`, `src/index.css`, and `index.html`.
 
+## Registration and Profile Form Patterns
+
+- Authentication cards use the existing green/yellow institutional palette, border, neutral surface, rounded card and shadow tokens.
+- Registration uses grouped section headings, restrained pale-yellow membership notice, accessible labels, inline red validation states and green primary actions.
+- Optional fields are visually labelled `(optional)` and remain outside required-field submission validation.
+- Password fields reuse `AuthField` password visibility controls with a keyboard-visible icon action.
+- Profile editing continues to use the shared two-column desktop and stacked mobile form pattern; section navigation contains all personal, location, career, education, support and directory/privacy routes.
+
 ## 1. Provenance & Accuracy Legend
 
 - **Exact (CSS bundle):** Read directly from the reference site's compiled stylesheet (`/_next/static/chunks/16tm3pw5dsxjz.css`) and HTML `<head>`.

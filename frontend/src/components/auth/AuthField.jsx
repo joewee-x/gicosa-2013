@@ -17,6 +17,7 @@ function AuthField({
   placeholder,
   inputMode,
   pattern,
+  options,
 }) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const isPassword = type === 'password';
@@ -37,26 +38,48 @@ function AuthField({
         ) : null}
       </label>
       <div className="relative">
-        <input
-          id={id}
-          name={name}
-          type={inputType}
-          value={value}
-          onChange={onChange}
-          autoComplete={autoComplete}
-          required={required}
-          minLength={minLength}
-          placeholder={placeholder}
-          inputMode={inputMode}
-          pattern={pattern}
-          aria-invalid={error ? 'true' : undefined}
-          aria-describedby={describedBy}
-          className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-brand-text outline-none transition placeholder:text-brand-muted/70 focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
-            error
-              ? 'border-red-700 focus-visible:border-red-700'
-              : 'border-brand-border focus-visible:border-brand-green'
-          } ${isPassword ? 'pr-14' : ''}`}
-        />
+        {options ? (
+          <select
+            id={id}
+            name={name}
+            value={value}
+            onChange={onChange}
+            required={required}
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={describedBy}
+            className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-brand-text outline-none transition focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
+              error
+                ? 'border-red-700 focus-visible:border-red-700'
+                : 'border-brand-border focus-visible:border-brand-green'
+            }`}
+          >
+            <option value="">Select...</option>
+            {options.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            id={id}
+            name={name}
+            type={inputType}
+            value={value}
+            onChange={onChange}
+            autoComplete={autoComplete}
+            required={required}
+            minLength={minLength}
+            placeholder={placeholder}
+            inputMode={inputMode}
+            pattern={pattern}
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={describedBy}
+            className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-brand-text outline-none transition placeholder:text-brand-muted/70 focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
+              error
+                ? 'border-red-700 focus-visible:border-red-700'
+                : 'border-brand-border focus-visible:border-brand-green'
+            } ${isPassword ? 'pr-14' : ''}`}
+          />
+        )}
         {isPassword && (
           <button
             type="button"

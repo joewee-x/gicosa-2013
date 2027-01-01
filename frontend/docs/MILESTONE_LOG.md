@@ -628,6 +628,48 @@ This pre-Milestone 15 improvement is complete and awaiting user review. Mileston
 
 ---
 
+## Pre-Milestone 15 — Registration Form Redesign and Member Profile Integration
+
+- **Improvement Number:** Pre-Milestone 15 registration/profile improvement
+- **Title:** Registration Form Redesign and Member Profile Integration
+- **Approval Status:** **IMPLEMENTED AND LOCALLY VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending implementation commit; record the actual commit hash after the focused commit.
+- **Detailed Record:** [docs/milestones/registration-form-profile-integration.md](./milestones/registration-form-profile-integration.md)
+
+### Objective & Scope
+
+Redesign `/register` for a focused frontend-only registration experience, collect Sections A-C of the Set 013 bio-data form, integrate values with the shared member profile, remove welcome/onboarding intermediates, and make Sections D-E plus directory/privacy preferences available through profile editing. Preserve role architecture and all prior work.
+
+### Summary of Completed Work
+
+- Replaced the old welcome/onboarding registration flow with a grouped, minimal form.
+- Added full name, nickname, WhatsApp, alternative phone, email, birth day/month, marital status, location, hometown/LGA, occupation, workplace, sector, conditional business offering, password, confirmation and terms acceptance.
+- Added inline validation, password visibility toggles, phone/email/password checks and terms acceptance enforcement.
+- Registration now writes the existing shared profile object and defaults the demo role to `MEMBER`.
+- Successful registration navigates directly to `/dashboard/profile`.
+- Added profile support and directory/privacy sections, with education fields remaining editable and optional.
+- Separated directory inclusion preference from terms/privacy acceptance and keep private contact/birth fields out of directory projections.
+
+### Testing & Build Results
+
+- Valid registration and direct profile redirect were verified in the browser.
+- Empty required fields, invalid email, short password and mismatched confirmation produced inline errors.
+- Own-business conditional field appeared and submitted profile data was visible.
+- Private preference excluded the current member from the directory.
+- Desktop/tablet/mobile viewports `1440×900`, `768×1024`, `390×844` had no horizontal overflow.
+- `npm --prefix frontend run build` passed; only the existing >500 kB chunk advisory remained.
+
+### Known Limitations
+
+- Frontend-only demo only; no real account, credentials persistence or membership screening.
+- Directory privacy remains client-side presentation filtering, not server-side access control.
+
+### Next Milestone
+
+Do not begin Milestone 15. Wait for user approval of this improvement and all prior awaiting-review milestones.
+
+---
+
 ## Future Work (Not Authorized)
 
 Milestone 15 and later work require explicit Milestone 14 review/approval and separate scoping (Milestones 06–14 also remain marked as awaiting user review). Backend authentication, initial `SUPER_ADMIN` backend seed script, persistent member/content/communication storage, real email/WhatsApp/SMS delivery providers, server-side scheduling, server-enforced RBAC/report field projections, approved association content/media/contact details, deployment publishing and Vercel configuration remain outside the current frontend-only milestone.

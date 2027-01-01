@@ -364,7 +364,9 @@ export const DEMO_DIRECTORY_MEMBERS = [
 ];
 
 export function createCurrentDemoMember(profile, skills, services, businesses) {
-  const extended = profile.visibility === 'extended';
+  const directoryPreference = profile.directoryPreference ||
+    (profile.visibility === 'private' ? 'private' : 'directory');
+  const directoryVisibility = directoryPreference === 'directory' ? 'basic' : 'private';
 
   return {
     id: 'demo-current-profile',
@@ -386,15 +388,15 @@ export function createCurrentDemoMember(profile, skills, services, businesses) {
           location: businesses[0].location,
         }
       : null,
-    directoryVisibility: profile.visibility,
+    directoryVisibility,
     directoryFields: {
       ...basicFields,
-      nickname: extended,
-      employmentSector: extended,
-      description: extended,
-      skills: extended,
-      services: extended,
-      business: extended,
+      nickname: false,
+      employmentSector: false,
+      description: false,
+      skills: false,
+      services: false,
+      business: false,
       education: false,
     },
     description: profile.businessDescription || '',

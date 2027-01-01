@@ -7,6 +7,8 @@ function AuthPageCard({
   children,
   footer,
   className = 'max-w-lg',
+  hideInactiveNotice = false,
+  hideEyebrow = false,
 }) {
   useDocumentTitle(title);
 
@@ -23,21 +25,23 @@ function AuthPageCard({
           </span>
         </div>
 
-        <header className="mb-7">
-          <p className="eyebrow-label">GICOSA · Set 2013</p>
+        <header className={description ? 'mb-7' : 'mb-6'}>
+          {!hideEyebrow && description && <p className="eyebrow-label">GICOSA · Set 2013</p>}
           <h1
             id="auth-page-title"
-            className="mt-3 text-3xl font-bold tracking-tight text-brand-text md:text-4xl"
+            className={`${description ? 'mt-3' : 'mt-2'} text-3xl font-bold tracking-tight text-brand-text md:text-4xl`}
           >
             {title}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-brand-muted">{description}</p>
+          {description && <p className="mt-3 text-base leading-relaxed text-brand-muted">{description}</p>}
         </header>
 
-        <p className="mb-6 rounded-xl border border-brand-yellow/60 bg-brand-pale-yellow px-4 py-3 text-sm leading-relaxed text-brand-text">
-          Authentication is not active yet. Do not enter a password you use elsewhere;
-          form details stay in this page and are not sent or saved.
-        </p>
+        {!hideInactiveNotice && (
+          <p className="mb-6 rounded-xl border border-brand-yellow/60 bg-brand-pale-yellow px-4 py-3 text-sm leading-relaxed text-brand-text">
+            Authentication is not active yet. Do not enter a password you use elsewhere;
+            form details stay in this page and are not sent or saved.
+          </p>
+        )}
 
         {children}
 

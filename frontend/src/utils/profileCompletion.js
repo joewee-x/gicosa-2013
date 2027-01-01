@@ -1,17 +1,21 @@
 import { PROFILE_SECTIONS } from '../data/memberProfile.js';
 
 const REQUIRED_FIELDS = {
-  personal: ['fullName', 'whatsapp', 'email', 'birthDay', 'birthMonth', 'maritalStatus'],
-  location: ['city', 'stateCountry', 'hometown', 'lga'],
+  personal: ['fullName', 'whatsapp', 'email'],
+  location: ['city', 'stateCountry'],
   career: ['occupation', 'employmentSector'],
-  education: ['institution', 'course', 'qualification'],
+  education: [],
+  support: [],
+  privacy: [],
 };
 
 const OPTIONAL_FIELDS = {
-  personal: ['nickname', 'alternativePhone', 'photoPreview'],
-  location: [],
+  personal: ['nickname', 'alternativePhone', 'photoPreview', 'birthDay', 'birthMonth', 'maritalStatus'],
+  location: ['hometown', 'lga'],
   career: ['workplace', 'businessDescription'],
-  education: [],
+  education: ['institution', 'course', 'qualification'],
+  support: ['supportOffer', 'opportunityNeeded'],
+  privacy: ['directoryPreference'],
 };
 
 export function getSectionCompletion(profile, sectionId) {

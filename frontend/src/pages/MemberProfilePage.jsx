@@ -10,6 +10,8 @@ const SECTION_OPTIONS = [
   { id: 'location', label: 'Location', description: 'Current location and hometown' },
   { id: 'career', label: 'Career and occupation', description: 'Work and employment' },
   { id: 'education', label: 'Education', description: 'Institution and qualification' },
+  { id: 'support', label: 'Supporting one another', description: 'Skills and opportunities' },
+  { id: 'privacy', label: 'Directory and privacy', description: 'Directory visibility preference' },
 ];
 
 const MONTHS = [
@@ -118,29 +120,22 @@ function MemberProfilePage() {
     if (activeSection === 'personal') {
       if (!draft.fullName.trim()) nextErrors.fullName = 'Enter your full name.';
       if (!draft.whatsapp.trim()) nextErrors.whatsapp = 'Enter your WhatsApp number.';
+      else if (!/^\+[1-9]\d{6,14}$/.test(draft.whatsapp.replace(/[()\s.-]/g, ''))) {
+        nextErrors.whatsapp = 'Enter a valid international WhatsApp number beginning with +.';
+      }
       if (!draft.email.trim()) nextErrors.email = 'Enter your email address.';
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email)) nextErrors.email = 'Enter a valid email address.';
-      if (!draft.birthDay) nextErrors.birthDay = 'Select your birth day.';
-      if (!draft.birthMonth) nextErrors.birthMonth = 'Select your birth month.';
-      if (!draft.maritalStatus) nextErrors.maritalStatus = 'Select a marital status.';
+      if (draft.alternativePhone.trim() && !/^\+[1-9]\d{6,14}$/.test(draft.alternativePhone.replace(/[()\s.-]/g, ''))) {
+        nextErrors.alternativePhone = 'Enter a valid international phone number or leave this field blank.';
+      }
     }
     if (activeSection === 'location') {
       if (!draft.city.trim()) nextErrors.city = 'Enter your current city or town.';
       if (!draft.stateCountry.trim()) nextErrors.stateCountry = 'Enter your current state or country.';
-      if (!draft.hometown.trim()) nextErrors.hometown = 'Enter your hometown.';
-      if (!draft.lga.trim()) nextErrors.lga = 'Enter your local government area.';
     }
     if (activeSection === 'career') {
       if (!draft.occupation.trim()) nextErrors.occupation = 'Enter your current occupation.';
       if (!draft.employmentSector) nextErrors.employmentSector = 'Select an employment sector.';
-      if (draft.employmentSector === 'Own business' && !draft.businessDescription.trim()) {
-        nextErrors.businessDescription = 'Describe your own business.';
-      }
-    }
-    if (activeSection === 'education') {
-      if (!draft.institution.trim()) nextErrors.institution = 'Enter an institution.';
-      if (!draft.course.trim()) nextErrors.course = 'Enter a course or programme.';
-      if (!draft.qualification) nextErrors.qualification = 'Select a qualification.';
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -149,7 +144,13 @@ function MemberProfilePage() {
   function handleSave(event) {
     event.preventDefault();
     if (!validateSection()) return;
-    setProfile((current) => ({ ...current, ...draft }));
+    setProfile((current) => ({
+      ...current,
+      ...draft,
+      visibility: draft.directoryPreference === 'private'
+        ? 'private'
+        : 'basic',
+    }));
     setStatus('Changes saved in this demo.');
   }
 
@@ -274,14 +275,14 @@ function MemberProfilePage() {
                 <Field id="fullName" label="Full name" value={draft.fullName} onChange={handleChange} required autoComplete="name" error={errors.fullName} />
                 <Field id="nickname" label="Nickname in school" value={draft.nickname} onChange={handleChange} optional autoComplete="nickname" />
                 <Field id="whatsapp" label="WhatsApp number" value={draft.whatsapp} onChange={handleChange} required type="tel" autoComplete="tel" inputMode="tel" error={errors.whatsapp} />
-                <Field id="alternativePhone" label="Alternative phone number" value={draft.alternativePhone} onChange={handleChange} optional type="tel" autoComplete="tel" inputMode="tel" />
+                <Field id="alternativePhone" label="Alternative phone number" value={draft.alternativePhone} onChange={handleChange} optional type="tel" autoComplete="tel" inputMode="tel" error={errors.alternativePhone} />
                 <Field id="email" label="Email address" value={draft.email} onChange={handleChange} required type="email" autoComplete="email" error={errors.email} />
               </div>
 
               <div className="grid gap-5 sm:grid-cols-3">
-                <Field id="birthDay" label="Birth day" value={draft.birthDay} onChange={handleChange} required options={Array.from({ length: 31 }, (_, index) => String(index + 1))} error={errors.birthDay} />
-                <Field id="birthMonth" label="Birth month" value={draft.birthMonth} onChange={handleChange} required options={MONTHS} error={errors.birthMonth} />
-                <Field id="maritalStatus" label="Marital status" value={draft.maritalStatus} onChange={handleChange} required options={['Single', 'Married', 'Other', 'Prefer not to say']} error={errors.maritalStatus} />
+                <Field id="birthDay" label="Birth day" value={draft.birthDay} onChange={handleChange} optional options={Array.from({ length: 31 }, (_, index) => String(index + 1))} />
+                <Field id="birthMonth" label="Birth month" value={draft.birthMonth} onChange={handleChange} optional options={MONTHS} />
+                <Field id="maritalStatus" label="Marital status" value={draft.maritalStatus} onChange={handleChange} optional options={['Single', 'Married', 'Other', 'Prefer not to say']} />
               </div>
             </div>
           )}
@@ -290,8 +291,8 @@ function MemberProfilePage() {
             <div className="grid gap-5 sm:grid-cols-2">
               <Field id="city" label="Current city/town" value={draft.city} onChange={handleChange} required autoComplete="address-level2" error={errors.city} />
               <Field id="stateCountry" label="Current state/country" value={draft.stateCountry} onChange={handleChange} required autoComplete="address-level1" error={errors.stateCountry} />
-              <Field id="hometown" label="Hometown" value={draft.hometown} onChange={handleChange} required error={errors.hometown} />
-              <Field id="lga" label="Local Government Area (LGA)" value={draft.lga} onChange={handleChange} required error={errors.lga} />
+              <Field id="hometown" label="Hometown" value={draft.hometown} onChange={handleChange} optional />
+              <Field id="lga" label="Local Government Area (LGA)" value={draft.lga} onChange={handleChange} optional />
             </div>
           )}
 
@@ -302,7 +303,7 @@ function MemberProfilePage() {
               <Field id="employmentSector" label="Employment sector" value={draft.employmentSector} onChange={handleChange} required options={['Government', 'Private company', 'Own business', 'NGO', 'Teaching', 'Farming', 'Student', 'Job-seeking', 'Other']} error={errors.employmentSector} />
               {draft.employmentSector === 'Own business' && (
                 <div className="sm:col-span-2">
-                  <label htmlFor="businessDescription" className="mb-2 block text-sm font-semibold text-brand-text">Business description <span className="font-normal text-brand-muted">(required)</span></label>
+                  <label htmlFor="businessDescription" className="mb-2 block text-sm font-semibold text-brand-text">What do you sell or offer? <span className="font-normal text-brand-muted">(optional)</span></label>
                   <textarea id="businessDescription" name="businessDescription" value={draft.businessDescription} onChange={handleChange} rows={4} aria-invalid={errors.businessDescription ? 'true' : undefined} aria-describedby={errors.businessDescription ? 'businessDescription-error' : undefined} className={`w-full resize-y rounded-xl border px-4 py-3 text-base outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${errors.businessDescription ? 'border-red-700' : 'border-brand-border focus-visible:border-brand-green'}`} />
                   {errors.businessDescription && <p id="businessDescription-error" className="mt-2 text-sm font-medium text-red-800">{errors.businessDescription}</p>}
                 </div>
@@ -312,10 +313,44 @@ function MemberProfilePage() {
 
           {activeSection === 'education' && (
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="institution" label="Institution attended or currently attending" value={draft.institution} onChange={handleChange} required error={errors.institution} />
-              <Field id="course" label="Course studied or currently studying" value={draft.course} onChange={handleChange} required error={errors.course} />
-              <Field id="qualification" label="Qualification" value={draft.qualification} onChange={handleChange} required options={['OND', 'NCE', 'HND', 'BSc', 'BA', 'MSc', 'Other', 'In progress']} error={errors.qualification} />
+              <Field id="institution" label="Institution attended or currently attending" value={draft.institution} onChange={handleChange} optional />
+              <Field id="course" label="Course studied or currently studying" value={draft.course} onChange={handleChange} optional />
+              <Field id="qualification" label="Qualification" value={draft.qualification} onChange={handleChange} optional options={['OND', 'NCE', 'HND', 'BSc', 'BA', 'MSc', 'Other', 'In progress']} />
             </div>
+          )}
+
+          {activeSection === 'support' && (
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label htmlFor="supportOffer" className="mb-2 block text-sm font-semibold text-brand-text">
+                  What skill or service can you offer fellow set mates? <span className="font-normal text-brand-muted">(optional)</span>
+                </label>
+                <textarea id="supportOffer" name="supportOffer" value={draft.supportOffer} onChange={handleChange} rows={4} className="w-full resize-y rounded-xl border border-brand-border px-4 py-3 text-base outline-none focus-visible:border-brand-green focus-visible:ring-4 focus-visible:ring-brand-green/20" />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="opportunityNeeded" className="mb-2 block text-sm font-semibold text-brand-text">
+                  What opportunity or help are you currently looking for? <span className="font-normal text-brand-muted">(optional)</span>
+                </label>
+                <textarea id="opportunityNeeded" name="opportunityNeeded" value={draft.opportunityNeeded} onChange={handleChange} rows={4} className="w-full resize-y rounded-xl border border-brand-border px-4 py-3 text-base outline-none focus-visible:border-brand-green focus-visible:ring-4 focus-visible:ring-brand-green/20" />
+              </div>
+            </div>
+          )}
+
+          {activeSection === 'privacy' && (
+            <fieldset className="space-y-3">
+              <legend className="mb-2 text-sm font-bold text-brand-text">Directory visibility preference</legend>
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-border p-4">
+                <input type="radio" name="directoryPreference" value="directory" checked={draft.directoryPreference === 'directory'} onChange={handleChange} className="mt-1 h-4 w-4 accent-brand-green" />
+                <span className="text-sm leading-relaxed">Yes, include my name, location and occupation in the Set 013 directory.</span>
+              </label>
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-border p-4">
+                <input type="radio" name="directoryPreference" value="private" checked={draft.directoryPreference === 'private'} onChange={handleChange} className="mt-1 h-4 w-4 accent-brand-green" />
+                <span className="text-sm leading-relaxed">No, keep my details with the executives only.</span>
+              </label>
+              <p className="rounded-xl border border-brand-yellow/60 bg-brand-pale-yellow px-4 py-3 text-sm leading-relaxed text-brand-text">
+                Directory visibility is separate from acceptance of the platform privacy notice and terms. Private contact details, phone numbers, email addresses and date of birth are never included in the public directory projection.
+              </p>
+            </fieldset>
           )}
 
           {status && (

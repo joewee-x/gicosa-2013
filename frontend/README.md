@@ -71,7 +71,7 @@ No Vercel environment variable is required for Cloudinary delivery: the public c
 
 ## Authentication Page Behavior
 
-The existing `/login` and `/register` routes render dedicated responsive forms. Login remains frontend-only. Registration collects full name, optional nickname, WhatsApp number, email, city/town, state/country, password, confirmation, and required consent. It validates locally, then shows a personalized welcome and a profile-completion preview. No account is created; credentials are neither sent nor persisted in browser storage. Password recovery and detailed profile management remain unavailable until future approved milestones.
+The existing `/login` and `/register` routes render dedicated responsive forms. Login remains frontend-only. `/register` collects Sections A-C, validates locally, applies the default `MEMBER` role in frontend state, updates the shared member profile, and redirects directly to `/dashboard/profile` after successful submission. No real account or credential persistence is created and passwords are not stored. Section D education and Section E support/privacy fields remain editable in the profile. Password recovery and backend authentication remain unavailable.
 
 ## Member Directory Demo
 

@@ -132,6 +132,8 @@ Supporting references:
 - Reports & Insights (`/admin/reports`) must derive metrics from live context datasets (`src/utils/reportHelpers.js`), label `registrationsByMonth` as a demo registration-date snapshot (not growth), and export RFC 4180 CSVs of filtered rows only with no passwords, tokens, emails, phones, or WhatsApp contacts. Do not remove M11's `ADMIN_DEMO_STATS` or `ADMIN_DEMO_NOTIFICATIONS` sample bell items without explicit approval (see ADR-026 through ADR-036 in `docs/DECISIONS.md`). Also keep Tailwind arbitrary-value class examples out of Markdown files (Tailwind v4 scans `.md` files).
 - Use **semantic HTML** (`header`, `nav`, `main`, `section`, `article`, `footer`, proper heading hierarchy) and preserve keyboard/ARIA accessibility.
 - Keep auth frontend-only until a backend/security scope is approved: never fake success, persist credentials in browser storage, or introduce authentication endpoints/tokens. Public registration must always assign `MEMBER` by default.
+- `/register` is a focused frontend demo registration form for Sections A-C. Successful submission may update shared `MemberProfileContext` and redirect directly to `/dashboard/profile`; it must not show a welcome/onboarding/confirmation intermediate screen.
+- Profile editing owns Sections D-E (education and supporting-one-another) plus directory/privacy preference. Directory visibility is separate from terms/privacy consent. Public registration must always assign `MEMBER` by default.
 - Do not add unnecessary dependencies. Ask or document clearly in `docs/DECISIONS.md` before adding any package.
 
 ## 7. Styling Conventions (Tailwind CSS v4)

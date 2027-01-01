@@ -37,7 +37,7 @@ The reference site represents a graduating class old-boys/alumni association por
 | `/login` | Login | Member portal sign-in UI | Dedicated responsive form; frontend validation only, authentication inactive |
 | `/register` | Register | Member registration UI | Dedicated responsive form; frontend validation only, account creation inactive |
 | `/dashboard` | Dashboard | Simulated member dashboard | Implemented in Milestone 08; React state only |
-| `/dashboard/profile` | My Profile | Member profile editing | Personal, location, career and education sections |
+| `/dashboard/profile` | My Profile | Member profile editing | Personal, location, career, education, support and directory/privacy sections |
 | `/dashboard/profile/:section` | Profile Section | Direct profile-section route | Personal, location, career or education |
 | `/dashboard/settings` | Account Settings | Profile/privacy demo settings and live read-only notification preference summary | No credential changes or persistence; links to Notification Preferences (summary updated in Milestone 14) |
 | `/dashboard/settings/notifications` | Notification Preferences | 4-channel Ã— 5-category notification preference toggles | Implemented in Milestone 14; shared React state (`notificationPreferences`), simulation only |

@@ -19,6 +19,9 @@ export const INITIAL_MEMBER_PROFILE = {
   institution: 'University of Jos',
   course: 'Accounting',
   qualification: 'BSc',
+  supportOffer: '',
+  opportunityNeeded: '',
+  directoryPreference: 'directory',
   visibility: 'basic',
 };
 
@@ -42,5 +45,15 @@ export const PROFILE_SECTIONS = [
     id: 'education',
     label: 'Education',
     fields: ['institution', 'course', 'qualification'],
+  },
+  {
+    id: 'support',
+    label: 'Supporting one another',
+    fields: ['supportOffer', 'opportunityNeeded'],
+  },
+  {
+    id: 'privacy',
+    label: 'Directory and privacy',
+    fields: ['directoryPreference'],
   },
 ];

@@ -13,6 +13,8 @@
 
 **Pre-Milestone 15 Public Events Improvement Complete — Awaiting Review (Milestone 15 pending)**
 
+**Pre-Milestone 15 Registration/Profile Improvement:** Implemented and locally verified. `/register` now collects grouped bio-data Sections A-C, integrates submitted values into the shared member profile, and redirects directly to `/dashboard/profile`. Profile editing now includes education, support, and directory/privacy sections; private directory preference excludes the current demo profile.
+
 **Deployment audit:** The live Vercel homepage is behind the current `frontend/` source. Live registered-route requests return 404, and the latest Vercel check on `e3fcf12` failed. A local SPA rewrite is now defined in `frontend/vercel.json`; the Vercel dashboard Root Directory and build settings remain unverified. See [the deployment audit](../docs/deployment/live-vs-local-homepage-audit.md).
 
 **Cloudinary infrastructure:** COMPLETE — public emblem delivery verified.
