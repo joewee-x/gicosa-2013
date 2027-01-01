@@ -10,6 +10,7 @@ Source of truth for the global visual system. The layout basis was extracted dur
 - Password fields reuse `AuthField` password visibility controls with a keyboard-visible icon action.
 - Profile editing continues to use the shared two-column desktop and stacked mobile form pattern; section navigation contains all personal, location, career, education, support and directory/privacy routes.
 - Below the `lg` breakpoint, profile section navigation uses a collapsed accessible toggle with the active section label and a dropdown menu; desktop uses the persistent left sidebar.
+- Dashboard primary navigation uses sticky positioning below the header on mobile/tablet and a fixed sidebar on desktop. Keep horizontal overflow inside the mobile navigation strip rather than on the page.
 
 ## 1. Provenance & Accuracy Legend
 

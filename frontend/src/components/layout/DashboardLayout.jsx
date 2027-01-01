@@ -27,19 +27,22 @@ import { countUnreadNotifications, getViewerSectors } from '../../utils/communic
 import { PROFILE_SECTION_OPTIONS } from '../../data/memberProfile.js';
 import { getSectionCompletion } from '../../utils/profileCompletion.js';
 
-const DASHBOARD_LINKS = [
+const PRIMARY_DASHBOARD_LINKS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/dashboard/directory', label: 'Member Directory', icon: ContactRound, end: true },
+  { to: '/dashboard/skills', label: 'My Skills', icon: Sparkles, end: true },
+  { to: '/dashboard/businesses', label: 'My Business', icon: BriefcaseBusiness, end: true },
+  { to: '/dashboard/services', label: 'Services Offered', icon: BriefcaseBusiness, end: true },
+  { to: '/dashboard/events', label: 'Events', icon: CalendarDays, end: false },
+];
+
+const SECONDARY_DASHBOARD_LINKS = [
   { to: '/dashboard/profile', label: 'My profile', icon: UserRound, end: false },
   { to: '/dashboard/settings', label: 'Account settings', icon: Settings, end: true },
   { to: '/dashboard/settings/notifications', label: 'Notification Preferences', icon: BellRing, end: true },
-  { to: '/dashboard/skills', label: 'My skills', icon: Sparkles, end: false },
-  { to: '/dashboard/services', label: 'Services offered', icon: BriefcaseBusiness, end: true },
-  { to: '/dashboard/businesses', label: 'My business', icon: BriefcaseBusiness, end: true },
   { to: '/dashboard/opportunities', label: 'Opportunities needed', icon: Handshake, end: true },
   { to: '/dashboard/mentorship', label: 'Mentorship', icon: UsersRound, end: true },
   { to: '/dashboard/community', label: 'Community support', icon: HeartHandshake, end: true },
-  { to: '/dashboard/directory', label: 'Member Directory', icon: ContactRound, end: true },
-  { to: '/dashboard/events', label: 'Events', icon: CalendarDays, end: false },
   { to: '/dashboard/announcements', label: 'Announcements', icon: Megaphone, end: false },
   { to: '/dashboard/notifications', label: 'Notifications', icon: Bell, end: true, badge: 'unread' },
 ];
@@ -143,7 +146,7 @@ function DashboardLayout() {
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 overflow-y-auto border-r border-brand-border bg-white px-5 py-6 lg:flex lg:flex-col">
         <BrandLink inverse />
         <nav className="mt-8 space-y-1.5" aria-label="Member dashboard">
-          {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
+          {PRIMARY_DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
             <NavLink
               key={to}
               to={to}
@@ -167,6 +170,39 @@ function DashboardLayout() {
               )}
             </NavLink>
           ))}
+
+          <div className="mt-5 border-t border-brand-border pt-4" role="group" aria-labelledby="dashboard-tools-heading">
+            <p
+              id="dashboard-tools-heading"
+              className="mb-2 px-4 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-muted"
+            >
+              Member tools
+            </p>
+            {SECONDARY_DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  `mt-1 flex items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green/20 ${
+                    isActive
+                      ? 'bg-brand-light-green text-brand-green'
+                      : 'text-brand-muted hover:bg-brand-neutral hover:text-brand-green'
+                  }`
+                }
+              >
+                <span className="flex items-center gap-3">
+                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  {label}
+                </span>
+                {badge === 'unread' && unreadCount > 0 && (
+                  <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-brand-green px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    {unreadCount}
+                  </span>
+                )}
+              </NavLink>
+            ))}
+          </div>
 
           {showAdminLink && (
             <div className="mt-6 border-t border-brand-border pt-5" role="group" aria-labelledby="sidebar-admin-heading">
@@ -212,7 +248,7 @@ function DashboardLayout() {
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-10 border-b border-brand-border bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-brand-border bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
             <div className="lg:hidden">
               <BrandLink inverse />
@@ -239,13 +275,13 @@ function DashboardLayout() {
         </header>
 
         {isProfileRoute ? (
-          <div className="border-b border-brand-border bg-white lg:hidden">
+          <div className="sticky top-[64px] z-20 border-b border-brand-border bg-white lg:hidden">
             <ProfileSectionMobileMenu profile={profile} />
           </div>
         ) : (
-          <nav className="border-b border-brand-border bg-white px-4 lg:hidden" aria-label="Member dashboard mobile">
+          <nav className="sticky top-[64px] z-20 border-b border-brand-border bg-white px-4 lg:hidden" aria-label="Member dashboard mobile">
             <div className="flex gap-2 overflow-x-auto py-2">
-              {DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
+              {PRIMARY_DASHBOARD_LINKS.map(({ to, label, icon: Icon, end, badge }) => (
                 <NavLink
                   key={to}
                   to={to}

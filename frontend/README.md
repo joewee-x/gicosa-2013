@@ -73,6 +73,12 @@ No Vercel environment variable is required for Cloudinary delivery: the public c
 
 The existing `/login` and `/register` routes render dedicated responsive forms. Login remains frontend-only. `/register` collects Sections A-C, validates locally, applies the default `MEMBER` role in frontend state, updates the shared member profile, and redirects directly to `/dashboard/profile` after successful submission. No real account or credential persistence is created and passwords are not stored. Section D education and Section E support/privacy fields remain editable in the profile. Password recovery and backend authentication remain unavailable.
 
+Successful login validation also redirects immediately to `/dashboard`; demo roles remain unchanged and `ADMIN`/`SUPER_ADMIN` users retain their existing Admin Dashboard access.
+
+## Dashboard Navigation
+
+The dashboard sidebar is fixed on desktop, while the dashboard header and mobile/tablet primary navigation remain at the top while content scrolls. The primary member navigation appears in this order: Overview, Member Directory, My Skills, My Business, Services Offered and Events. Additional member tools remain available in the desktop Member tools section and dashboard quick-access areas. Profile routes use the responsive profile-section toggle instead of the general mobile dashboard link strip.
+
 ## Member Directory Demo
 
 The member portal includes `/dashboard/directory`, a discovery interface populated exclusively with fictional sample profiles. Search, privacy-aware filters, grid/list layouts, load-more pagination and in-page profile previews are client-side only. Private records are excluded before display, and profile fields are allowlisted according to each demo member's visibility choice. This UI is not real access control; a future backend must enforce visibility server-side.

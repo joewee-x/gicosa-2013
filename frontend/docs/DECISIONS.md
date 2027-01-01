@@ -249,3 +249,9 @@ This document records verified architectural decisions made in the repository. I
 - **Reason:** A member must control directory disclosure independently and be able to change it later. Private phone, email, birth and account fields must never enter public directory projections.
 - **Alternatives Considered:** Reusing terms consent as directory consent (rejected — mixes separate legal/privacy choices); exposing the profile in basic mode unless explicitly private (rejected — the private option must fail closed).
 - **Consequences:** Registration defaults to a directory preference that can be changed in profile privacy settings. Client-side filtering remains a demonstration and server-side authorization remains required in a backend phase.
+
+### ADR-042: Direct Demo Login and Primary Dashboard Navigation *(Dashboard Navigation Improvement)*
+- **Decision:** Keep login frontend-only but navigate immediately to `/dashboard` after valid demo form submission. Use one `DashboardLayout` navigation system with a fixed desktop sidebar and sticky mobile/tablet header navigation. Define primary links in the exact order Overview, Member Directory, My Skills, My Business, Services Offered, Events; retain other routes as secondary member tools and dashboard quick access.
+- **Reason:** The dashboard should be the direct login destination, and the most-used member navigation should remain consistent and visible without duplicating route implementations.
+- **Alternatives Considered:** Retaining all dashboard routes in the primary mobile strip (rejected — loses the requested concise order and creates a crowded horizontal menu); adding duplicate links for every route (rejected).
+- **Consequences:** Existing role guards and `/admin` access remain unchanged. ADMIN and SUPER_ADMIN users retain the Admin Dashboard entry. Secondary routes remain directly available in the desktop member-tools section and existing dashboard quick-access cards.

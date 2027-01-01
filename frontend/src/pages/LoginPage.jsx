@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AuthField from '../components/auth/AuthField.jsx';
 import AuthPageCard from '../components/auth/AuthPageCard.jsx';
 
@@ -10,9 +10,9 @@ const INITIAL_VALUES = {
 
 function LoginPage() {
   const formRef = useRef(null);
+  const navigate = useNavigate();
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('');
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -22,7 +22,6 @@ function LoginPage() {
       delete next[name];
       return next;
     });
-    setStatus('');
   }
 
   function handleSubmit(event) {
@@ -41,15 +40,13 @@ function LoginPage() {
     }
 
     setErrors(nextErrors);
-    setStatus('');
-
     const firstInvalidField = Object.keys(nextErrors)[0];
     if (firstInvalidField) {
       formRef.current?.querySelector(`[name="${firstInvalidField}"]`)?.focus();
       return;
     }
 
-    setStatus('Authentication is not connected. Your information was not sent or saved.');
+    navigate('/dashboard', { replace: true });
   }
 
   return (
@@ -112,19 +109,6 @@ function LoginPage() {
           Log in
         </button>
 
-        {status && (
-          <div role="status" aria-live="polite" className="space-y-3">
-            <p className="rounded-lg border border-brand-light-green bg-brand-light-green px-4 py-3 text-sm font-medium text-brand-dark-green">
-              {status}
-            </p>
-            <Link
-              to="/dashboard"
-              className="btn btn-primary w-full justify-center rounded-xl py-3 text-sm"
-            >
-              Open demo dashboard
-            </Link>
-          </div>
-        )}
       </form>
     </AuthPageCard>
   );

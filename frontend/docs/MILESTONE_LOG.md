@@ -628,6 +628,19 @@ This pre-Milestone 15 improvement is complete and awaiting user review. Mileston
 
 ---
 
+## Dashboard Navigation and Direct Login Improvement
+
+- **Improvement:** Dashboard navigation and authentication flow
+- **Approval Status:** **IMPLEMENTED AND BROWSER-VERIFIED — AWAITING USER REVIEW**
+- **Git Commit:** Pending implementation commit.
+- **Detailed Record:** [docs/milestones/dashboard-navigation-direct-login.md](./milestones/dashboard-navigation-direct-login.md)
+
+### Summary
+
+The desktop dashboard sidebar is fixed, mobile/tablet navigation is sticky below the header, and profile routes use the existing responsive profile-section menu. Primary navigation is ordered Overview, Member Directory, My Skills, My Business, Services Offered, Events. Remaining member tools remain in the secondary desktop section and dashboard quick access. Valid demo login now redirects immediately to `/dashboard`.
+
+Browser verification passed at `390×844`, `768×1024`, and `1440×900` for direct login, link order/routes, sticky/fixed positioning, role access, and horizontal overflow.
+
 ## Pre-Milestone 15 — Registration Form Redesign and Member Profile Integration
 
 - **Improvement Number:** Pre-Milestone 15 registration/profile improvement
